@@ -15,7 +15,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 7000,
+      "h": 8250,
       "title": "Erkam ana sayfa",
       "expand": "fill",
       "is_interactive": true
@@ -24,13 +24,13 @@
       "x": 1560,
       "y": 0,
       "w": 390,
-      "h": 8480,
+      "h": 9820,
       "title": "Erkam mobil görünüm",
       "is_interactive": true
     },
     "Hesap.dc.html": {
       "x": 0,
-      "y": 8540,
+      "y": 9960,
       "w": 1440,
       "h": 1300,
       "title": "Hesabım",
@@ -39,7 +39,7 @@
     },
     "Yasal.dc.html": {
       "x": 1560,
-      "y": 8540,
+      "y": 9960,
       "w": 1440,
       "h": 5200,
       "title": "Yasal metinler",

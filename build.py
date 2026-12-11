@@ -32,6 +32,8 @@ BLOBS = {
     '43284324925924abbb7c1620b7d1d79d': 'img/atolye-okul.jpg',
 }
 
+IMECE_LIVE = False  # 2. aşamada veritabanı bağlanınca True olur
+
 LEGAL = ['kosul', 'kvkk', 'cerez', 'hizmet', 'imece', 'iade']
 
 HEAD = '''<!doctype html>
@@ -91,6 +93,10 @@ def page(name, title, desc, helmet, body, script, extra):
 def build_home():
     helmet, body, script = split(SRC / 'Main.dc.html')
     body = body.replace('href="Imece.dc.html"', 'href="imece.html"')
+    # İmece testçi grafiği gerçek veriye (2. aşama, Supabase) bağlanana kadar canlı sitede gösterilmez
+    if not IMECE_LIVE:
+        a = body.find('<section id="imece-sayac"'); b = body.find('</section>', a) + len('</section>')
+        body = body[:a] + body[b:]
     # Alt bilgideki yasal bağlantılar sırayla belgelere gider
     n = [0]
     def legal(m):

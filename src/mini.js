@@ -94,11 +94,28 @@
       a = to.attributes[i];
       if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
     }
-    var fk = from.childNodes, tk = to.childNodes;
-    var n = Math.min(fk.length, tk.length);
-    for (i = 0; i < n; i++) morph(fk[i], tk[i]);
+    var fk = from.childNodes, tk = Array.prototype.slice.call(to.childNodes);
+    for (i = 0; i < tk.length; i++) {
+      var t = tk[i], f = fk[i];
+      if (!f) { from.appendChild(t.cloneNode(true)); continue; }
+      if (!same(f, t)) {
+        // Bir blok eklendi ya da kalktıysa: id'si tutan düğümü ileride ara, aradakileri kaldır
+        var hit = -1;
+        if (t.nodeType === 1 && t.id) {
+          for (var j = i + 1; j < fk.length; j++) { if (same(fk[j], t)) { hit = j; break; } }
+        }
+        if (hit > 0) { for (var r = hit - i; r > 0; r--) from.removeChild(fk[i]); f = fk[i]; }
+        else if (f.nodeType === 1 && f.id) { from.insertBefore(t.cloneNode(true), f); continue; }
+      }
+      morph(f, t);
+    }
     while (fk.length > tk.length) from.removeChild(fk[fk.length - 1]);
-    for (i = fk.length; i < tk.length; i++) from.appendChild(tk[i].cloneNode(true));
+  }
+  // Aynı tür düğüm mü? id'si olanlar yalnızca aynı id ile eşleşir.
+  function same(a, b) {
+    if (!a || !b || a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return false;
+    if (a.nodeType !== 1) return true;
+    return (a.id || '') === (b.id || '');
   }
 
   function DCLogic() {}
