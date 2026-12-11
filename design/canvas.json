@@ -1,0 +1,95 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T19:50:00Z"
+  },
+  "title": "Erkam web sitesi tasarımı",
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 7000,
+      "title": "Erkam ana sayfa",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Mobile.dc.html": {
+      "x": 1560,
+      "y": 0,
+      "w": 390,
+      "h": 8480,
+      "title": "Erkam mobil görünüm",
+      "is_interactive": true
+    },
+    "Hesap.dc.html": {
+      "x": 0,
+      "y": 8540,
+      "w": 1440,
+      "h": 1300,
+      "title": "Hesabım",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Yasal.dc.html": {
+      "x": 1560,
+      "y": 8540,
+      "w": 1440,
+      "h": 5200,
+      "title": "Yasal metinler",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Imece.dc.html": {
+      "x": 2030,
+      "y": 0,
+      "w": 1440,
+      "h": 4000,
+      "title": "Erkam İmece",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ImeceMobil.dc.html": {
+      "x": 3550,
+      "y": 0,
+      "w": 390,
+      "h": 6250,
+      "title": "İmece mobil görünüm",
+      "is_interactive": true
+    },
+    "ImeceEposta.dc.html": {
+      "x": 4020,
+      "y": 0,
+      "w": 640,
+      "h": 980,
+      "title": "İmece hatırlatma e-postası"
+    },
+    "Yonetim.dc.html": {
+      "x": 4740,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "İmece yönetim paneli",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Mobile.dc.html",
+    "Hesap.dc.html",
+    "Yasal.dc.html",
+    "Imece.dc.html",
+    "ImeceMobil.dc.html",
+    "ImeceEposta.dc.html",
+    "Yonetim.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

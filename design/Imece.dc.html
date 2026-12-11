@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Erkam İmece</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F1}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #10B981;outline-offset:3px}
+.btn{transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.bg-em:hover{background:#34D399 !important}
+.bg-ink:hover{background:#1B2A44 !important}
+.tab{transition:background .2s,color .2s}
+.tab:hover{background:rgba(242,244,241,.08)}
+.chip{transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:#0A1220 !important}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(10,18,32,.12) !important}
+.ea{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ea:hover{transform:translateY(-4px)}
+.cell{transition:background .35s,box-shadow .35s}
+.pane{animation:pin .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dr-back{animation:fd .25s ease both}
+.dr{animation:drin .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes drin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.spin{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pop{animation:pp .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pp{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+input,textarea,select{font:inherit}
+.fld{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(10,18,32,.22);background:#FFFFFF;color:#0A1220;font-size:17px}
+.fld:focus{border-color:#0A1220}
+@media (prefers-reduced-motion:reduce){.pane,.dr,.dr-back,.pop,.spin,.card,.ea,.btn,.cell{animation:none !important;transition:none !important}}
+@container (max-width:760px){
+.nav-mid{display:none !important}
+.hero{flex-direction:column !important;align-items:stretch !important}.hero>div{flex:none !important}.pw{display:none}.wm{font-size:20px !important}.topnav{padding:16px 16px 14px !important;gap:10px !important}.brand{gap:9px !important}.lg{width:34px !important;height:34px !important;border-radius:10px !important}.jl{display:none !important}.js{display:inline !important}.jb{height:40px !important;padding:0 14px !important;font-size:15px !important}.av{width:38px !important;height:38px !important;font-size:16px !important}.pchip{height:40px !important;padding:0 12px !important;font-size:16px !important}.mtabs-gap{display:block !important}.lsw{display:none !important}.lsw-m{display:block !important}.acts{gap:8px !important}.stats4{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.two>section{flex:none !important;width:100%}
+.grid3{grid-template-columns:1fr !important}
+.steps3{grid-template-columns:1fr !important}
+.two{flex-direction:column !important}
+.erk{grid-template-columns:repeat(3,1fr) !important}
+.stp-l{font-size:13px}
+.mtabs{display:grid !important}
+}
+</style>
+</helmet>
+<div style="container-type:inline-size;position:relative;width:100%;max-width:1440px;margin:0 auto;background:#F2F4F1;color:#0A1220;font-family:'Source Serif 4',Georgia,serif">
+
+<header style="background:#0A1220;color:#F2F4F1">
+<nav class="topnav" style="display:flex;gap:16px;align-items:center;justify-content:space-between;padding:clamp(18px,2.2cqw,30px) clamp(20px,5.2cqw,72px);font-family:'Bricolage Grotesque',sans-serif">
+  <a href="Main.dc.html" class="brand" style="display:flex;align-items:center;gap:12px;min-width:0"><img class="lg" src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="40" height="40" style="flex:none;width:40px;height:40px;border-radius:11px;display:block;box-shadow:0 6px 18px rgba(16,185,129,.25)"><span style="display:flex;align-items:baseline;gap:7px;white-space:nowrap"><span class="wm" style="font-size:28px;font-weight:700;letter-spacing:-0.025em">erkam</span><span class="wm" style="font-size:28px;font-weight:300;letter-spacing:-0.025em;color:#E9B949">imece</span></span></a>
+  <div class="nav-mid" style="display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(242,244,241,.06);box-shadow:inset 0 0 0 1px rgba(242,244,241,.06)">
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button type="button" class="tab" onClick="{{tb.go}}" aria-current="{{tb.cur}}" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer;{{tb.st}}"><sc-if value="{{tb.i0}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></sc-if><sc-if value="{{tb.i1}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg></sc-if><sc-if value="{{tb.i2}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg></sc-if>{{tb.label}}</button></sc-for>
+  </div>
+  <div class="acts" style="flex:none;display:flex;align-items:center;gap:10px">
+    <button type="button" class="lsw-m" onClick="{{toggleLang}}" aria-label="{{langAria}}" style="display:none;flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(242,244,241,.08);box-shadow:inset 0 0 0 1.5px rgba(242,244,241,.25);color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:700;cursor:pointer">{{otherLang}}</button>
+    <div class="lsw" role="group" aria-label="{{tx.lang}}" style="display:flex;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(242,244,241,.28)">
+      <button type="button" aria-pressed="{{trOn}}" onClick="{{setTr}}" style="height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;cursor:pointer;{{trSt}}">TR</button>
+      <button type="button" aria-pressed="{{enOn}}" onClick="{{setEn}}" style="height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;cursor:pointer;{{enSt}}">EN</button>
+    </div>
+    <sc-if value="{{member}}" hint-placeholder-val="{{ false }}">
+    <span class="pchip" title="{{tx.a0}}" aria-label="{{puanAria}}" style="display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;background:rgba(233,185,73,.14);color:#F3D27A;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 22V7"/><path d="M12 7c-2-1-3-3-3-5 2 1 3 3 3 5zM12 7c2-1 3-3 3-5-2 1-3 3-3 5z"/><path d="M12 12.5c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 12.5c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/><path d="M12 18c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 18c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/></svg>{{puan}}<span class="pw" style="font-weight:500;color:rgba(243,210,122,.8)">{{tx.k2}}</span></span>
+    </sc-if>
+    <sc-if value="{{notMember}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bg-em jb" onClick="{{goKatil}}" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"/></svg><span class="jl">{{tx.k3}}</span><span class="js" style="display:none">{{tx.k4}}</span></button></sc-if>
+    <a href="Hesap.dc.html" class="av" aria-label="{{tx.a1}}" style="flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#34D399,#059669);color:#0A1220;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 0 0 2px #0A1220,0 0 0 4px rgba(52,211,153,.35)">M</a>
+  </div>
+</nav>
+<div class="mtabs" style="display:none;margin:0 16px;padding:4px;border-radius:18px;background:rgba(242,244,241,.07);box-shadow:inset 0 0 0 1px rgba(242,244,241,.06);grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+  <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button type="button" class="tab" onClick="{{tb.go}}" aria-current="{{tb.cur}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;height:58px;padding:0 4px;border:0;border-radius:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;{{tb.st}}"><sc-if value="{{tb.i0}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></sc-if><sc-if value="{{tb.i1}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg></sc-if><sc-if value="{{tb.i2}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg></sc-if><span style="overflow:hidden;text-overflow:ellipsis;max-width:100%">{{tb.label}}</span></button></sc-for>
+</div>
+<div class="mtabs-gap" style="display:none;height:16px"></div>
+
+<sc-if value="{{isVitrin}}" hint-placeholder-val="{{ true }}">
+<section class="hero" style="display:flex;gap:clamp(40px,6cqw,96px);align-items:center;padding:clamp(40px,5cqw,72px) clamp(20px,5.2cqw,72px) clamp(56px,7cqw,104px)">
+  <div style="flex:1 1 520px;min-width:0">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(46px,6.2cqw,92px);line-height:.98;letter-spacing:-0.04em;max-width:640px">{{tx.k6}}</h1>
+    <p style="margin:clamp(20px,2.2cqw,30px) 0 0;max-width:520px;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;color:rgba(242,244,241,.8)">{{tx.k7}}</p>
+    <div style="margin-top:clamp(28px,3cqw,40px);display:flex;flex-wrap:wrap;gap:12px">
+      <button type="button" class="btn bg-em" onClick="{{heroGo}}" style="height:58px;padding:0 30px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer">{{heroLabel}}</button>
+      <a class="btn" href="#topluluk" style="display:inline-flex;align-items:center;height:58px;padding:0 28px;border-radius:999px;border:1px solid rgba(242,244,241,.3);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600">{{tx.k8}}</a>
+    </div>
+  </div>
+  <div style="flex:1 1 520px;min-width:0;width:100%">
+    <div style="padding:clamp(20px,2.4cqw,32px);border-radius:22px;background:#0F1B2E;box-shadow:inset 0 0 0 1px rgba(242,244,241,.08)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:'Bricolage Grotesque',sans-serif">
+        <span style="font-size:17px;font-weight:600">{{tx.k9}}</span>
+        <span style="font-size:15px;color:rgba(242,244,241,.65);font-variant-numeric:tabular-nums">{{heroDayLbl}}</span>
+      </div>
+      <div role="img" aria-label="{{tx.a2}}" style="margin-top:18px;display:flex;flex-direction:column;gap:clamp(4px,.45cqw,6px)">
+        <sc-for list="{{heroRows}}" as="r" hint-placeholder-count="15">
+          <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(4px,.45cqw,6px)">
+            <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="14"><span class="cell" style="aspect-ratio:1;border-radius:4px;{{c.st}}"></span></sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px">
+        <span style="display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(242,244,241,.7)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#10B981;vertical-align:-1px"></span> {{tx.k10}}</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#0E9F6E;vertical-align:-1px"></span> {{tx.k11}}</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(248,113,113,.5);vertical-align:-1px"></span> {{tx.k12}}</span></span>
+        <span style="{{heroDoneSt}}">{{tx.k13}}</span>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+</header>
+
+<sc-if value="{{isVitrin}}" hint-placeholder-val="{{ true }}">
+<main class="pane">
+<section style="padding:clamp(64px,8cqw,112px) clamp(20px,5.2cqw,72px) 0">
+  <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4.6cqw,64px);line-height:1;letter-spacing:-0.035em">{{tx.k14}}</h2>
+  <div class="steps3" style="margin-top:clamp(32px,4cqw,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4cqw,32px)">
+    <sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+      <div style="padding-top:20px;border-top:2px solid #0A1220">
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;color:#047857">{{h.n}}</div>
+        <h3 style="margin:10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,2.2cqw,30px);font-weight:600;letter-spacing:-0.02em;line-height:1.15">{{h.t}}</h3>
+        <p style="margin:12px 0 0;font-size:18px;line-height:1.55;color:rgba(10,18,32,.78)">{{h.p}}</p>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:clamp(28px,3cqw,40px) 0 0;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:#FBF3DD;color:#5C3F00;font-size:17px;line-height:1.45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 22V7"/><path d="M12 7c-2-1-3-3-3-5 2 1 3 3 3 5zM12 7c2-1 3-3 3-5-2 1-3 3-3 5z"/><path d="M12 12.5c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 12.5c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/><path d="M12 18c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 18c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/></svg><span>{{tx.k15}}</span></p>
+</section>
+
+<section style="padding:clamp(64px,8cqw,112px) clamp(20px,5.2cqw,72px) 0">
+  <div style="display:flex;flex-wrap:wrap;gap:32px clamp(40px,6cqw,96px);padding:clamp(28px,4cqw,56px);border-radius:24px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)">
+    <div style="flex:1 1 300px;min-width:0">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4cqw,56px);line-height:1;letter-spacing:-0.035em">{{tx.k16}}</h2>
+      <p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:rgba(10,18,32,.75);max-width:400px">{{tx.k17}}</p>
+    </div>
+    <ul style="flex:1.4 1 460px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+      <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+        <li style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(10,18,32,.1)">
+          <span style="flex:none;width:40px;height:40px;border-radius:12px;background:#ECFDF5;color:#047857;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600;line-height:1.25">{{r.t}}</span><span style="font-size:17px;line-height:1.5;color:rgba(10,18,32,.75)">{{r.p}}</span></span>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+</section>
+
+<section style="padding:clamp(64px,8cqw,112px) clamp(20px,5.2cqw,72px) 0">
+  <div style="display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between">
+    <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4.6cqw,64px);line-height:1;letter-spacing:-0.035em">{{tx.k18}}</h2>
+    <p style="margin:0;max-width:420px;font-size:18px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k19}}</p>
+  </div>
+  <div class="erk" style="margin-top:clamp(28px,3.5cqw,48px);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2cqw,28px)">
+    <sc-for list="{{erkam}}" as="e" hint-placeholder-count="6">
+      <button type="button" class="ea" onClick="{{e.open}}" aria-label="{{e.aria}}" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0A1220">
+        <img src="{{e.ic}}" alt="" width="120" height="120" style="width:100%;max-width:120px;height:auto;border-radius:23%;box-shadow:0 12px 28px rgba(10,18,32,.16),0 0 0 1px rgba(10,18,32,.06)">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(17px,1.5cqw,20px);font-weight:600;line-height:1.15">{{e.n}}</span>
+        <span style="width:100%;max-width:120px;height:5px;border-radius:3px;background:rgba(10,18,32,.1)"><span style="display:block;height:100%;border-radius:3px;background:#10B981;width:{{e.pct}}"></span></span>
+        <span style="margin-top:-4px;font-size:15px;color:rgba(10,18,32,.7);font-variant-numeric:tabular-nums">{{e.lbl}}</span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+
+<section id="topluluk" style="padding:clamp(64px,8cqw,112px) clamp(20px,5.2cqw,72px) clamp(72px,9cqw,128px)">
+  <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
+    <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4.6cqw,64px);line-height:1;letter-spacing:-0.035em">{{tx.k20}}</h2>
+    <div role="group" aria-label="{{tx.a3}}" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{cats}}" as="k" hint-placeholder-count="6"><button type="button" class="chip" onClick="{{k.go}}" aria-pressed="{{k.on}}" style="height:44px;padding:0 18px;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer;{{k.st}}">{{k.label}}</button></sc-for>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:clamp(28px,3.5cqw,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8cqw,24px)">
+    <sc-for list="{{comm}}" as="a" hint-placeholder-count="6">
+      <button type="button" class="card" onClick="{{a.open}}" aria-label="{{a.aria}}" style="display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2cqw,28px);border:0;border-radius:18px;background:#FFFFFF;box-shadow:0 1px 0 rgba(10,18,32,.06),0 0 0 1px rgba(10,18,32,.07);text-align:left;cursor:pointer;color:#0A1220;font:inherit">
+        <span style="display:flex;align-items:center;gap:14px">
+          <span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span>
+          <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:600;line-height:1.15">{{a.n}}</span><span style="font-size:15px;color:rgba(10,18,32,.65)">{{a.d}} · {{a.c}}</span></span>
+        </span>
+        <span style="font-size:17px;line-height:1.5;color:rgba(10,18,32,.8)">{{a.what}}</span>
+        <span style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+          <span style="height:6px;border-radius:3px;background:rgba(10,18,32,.08)"><span style="display:block;height:100%;border-radius:3px;background:{{a.bar}};width:{{a.pct}}"></span></span>
+          <span style="display:flex;justify-content:space-between;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:500"><span style="color:rgba(10,18,32,.7)">{{a.state}}</span><span style="color:#047857;font-weight:600">{{tx.k21}}</span></span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isKatil}}" hint-placeholder-val="{{ false }}">
+<main class="pane" style="padding:clamp(40px,5cqw,72px) clamp(20px,5.2cqw,72px) clamp(72px,9cqw,128px)">
+  <div style="max-width:820px;margin:0 auto">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.8cqw,68px);line-height:1;letter-spacing:-0.035em">{{tx.k3}}</h1>
+    <p style="margin:14px 0 0;font-size:19px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k22}}</p>
+    <ol style="margin:clamp(28px,3cqw,40px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <sc-for list="{{kSteps}}" as="s" hint-placeholder-count="3"><li style="display:flex;flex-direction:column;gap:10px"><span style="height:5px;border-radius:3px;{{s.bar}}"></span><span style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;{{s.txt}}"><span>{{s.n}}</span><span class="stp-l">{{s.label}}</span></span></li></sc-for>
+    </ol>
+    <div style="margin-top:clamp(28px,3cqw,40px);padding:clamp(22px,3cqw,40px);border-radius:22px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)">
+      <sc-if value="{{k1}}" hint-placeholder-val="{{ true }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
+          <div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k23}}</h2><p style="margin:8px 0 0;font-size:17px;line-height:1.5;color:rgba(10,18,32,.75)">{{tx.k24}}</p></div>
+          <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px" class="grid3">
+            <sc-for list="{{kRules}}" as="r" hint-placeholder-count="4"><li style="padding:18px;border-radius:16px;background:#F7F8F6;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;line-height:1.25">{{r.t}}</span><span style="font-size:16px;line-height:1.5;color:rgba(10,18,32,.75)">{{r.p}}</span></li></sc-for>
+          </ul>
+          <label style="display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.5;cursor:pointer"><input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="flex:none;width:22px;height:22px;margin:0;accent-color:#10B981">{{tx.k25}}</label>
+        </div>
+      </sc-if>
+      <sc-if value="{{k2}}" hint-placeholder-val="{{ false }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:20px">
+          <div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k26}}</h2><p style="margin:8px 0 0;font-size:17px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k27}}</p></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:16px;background:#0A1220;color:#F2F4F1"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;color:rgba(242,244,241,.65)">{{tx.k28}}</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(17px,1.8cqw,21px);overflow-wrap:anywhere">erkam-imece@googlegroups.com</span></span>
+            <sc-if value="{{gIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bg-em" onClick="{{joinGroup}}" style="height:50px;padding:0 24px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k30}}</button></sc-if>
+            <sc-if value="{{gBusy}}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:10px;height:50px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600"><span class="spin" style="width:20px;height:20px;border-radius:50%;border:3px solid rgba(242,244,241,.2);border-top-color:#F2F4F1"></span>{{tx.k31}}</span></sc-if>
+            <sc-if value="{{gOk}}" hint-placeholder-val="{{ false }}"><span class="pop" style="display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 18px;border-radius:999px;background:rgba(52,211,153,.16);color:#6EE7B7;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k32}}</span></sc-if>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(10,18,32,.7)">{{tx.k33}}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{k3}}" hint-placeholder-val="{{ false }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:18px">
+          <div><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k34}}</h2><p style="margin:8px 0 0;font-size:17px;line-height:1.5;color:rgba(10,18,32,.75)">{{tx.k35}}</p></div>
+          <sc-for list="{{ready}}" as="r" hint-placeholder-count="3"><label style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:#F7F8F6;font-size:17px;line-height:1.5;cursor:pointer"><input type="checkbox" checked="{{r.on}}" onChange="{{r.tog}}" style="flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#10B981"><span><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:600">{{r.t}}</span><span style="display:block;font-size:15px;color:rgba(10,18,32,.65)">{{r.p}}</span></span></label></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{kDone}}" hint-placeholder-val="{{ false }}">
+        <div class="pop" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+          <span style="width:64px;height:64px;border-radius:50%;background:#FBF3DD;color:#7A5300;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 22V7"/><path d="M12 7c-2-1-3-3-3-5 2 1 3 3 3 5zM12 7c2-1 3-3 3-5-2 1-3 3-3 5z"/><path d="M12 12.5c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 12.5c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/><path d="M12 18c-2.5-.5-4-2.5-4-4.5 2.5.5 4 2.5 4 4.5zM12 18c2.5-.5 4-2.5 4-4.5-2.5.5-4 2.5-4 4.5z"/></svg></span>
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:600;letter-spacing:-0.02em">{{tx.k36}}</h2>
+          <p style="margin:0;max-width:560px;font-size:18px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k37}}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn bg-em" onClick="{{goVitrin}}" style="height:54px;padding:0 26px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k8}}</button><button type="button" class="btn" onClick="{{goEkle}}" style="height:54px;padding:0 24px;border:1px solid rgba(10,18,32,.25);border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k38}}</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{kNav}}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(10,18,32,.1);display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <button type="button" class="btn" onClick="{{kBack}}" style="height:52px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer;{{kBackSt}}">{{tx.k39}}</button>
+          <button type="button" class="btn bg-ink" onClick="{{kNext}}" style="height:52px;padding:0 28px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer;{{kNextSt}}">{{kNextLabel}}</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{isEkle}}" hint-placeholder-val="{{ false }}">
+<main class="pane" style="padding:clamp(40px,5cqw,72px) clamp(20px,5.2cqw,72px) clamp(72px,9cqw,128px)">
+  <div style="max-width:880px;margin:0 auto">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.8cqw,68px);line-height:1;letter-spacing:-0.035em">{{tx.k38}}</h1>
+    <p style="margin:14px 0 0;font-size:19px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k40}}</p>
+    <ol style="margin:clamp(28px,3cqw,40px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <sc-for list="{{addSteps}}" as="s" hint-placeholder-count="4"><li style="display:flex;flex-direction:column;gap:10px"><span style="height:5px;border-radius:3px;{{s.bar}}"></span><span style="display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;{{s.txt}}"><span style="font-variant-numeric:tabular-nums">{{s.n}}</span><span class="stp-l">{{s.label}}</span></span></li></sc-for>
+    </ol>
+
+    <div style="margin-top:clamp(28px,3cqw,40px);padding:clamp(22px,3cqw,40px);border-radius:22px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)">
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k41}}</h2>
+          <div class="two" style="display:flex;gap:22px">
+            <div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k42}}</span><button type="button" style="width:120px;height:120px;border-radius:23%;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>512×512</button></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
+              <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k43}}</span><input class="fld" type="text" placeholder="{{tx.a4}}"></label>
+              <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k44}}</span><select class="fld"><option>{{tx.k45}}</option><option>{{tx.k46}}</option><option>{{tx.k47}}</option><option>{{tx.k48}}</option><option>{{tx.k49}}</option><option>{{tx.k50}}</option></select></label>
+            </div>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k51}}</span><input class="fld" type="text" placeholder="{{tx.a5}}"></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k52}}</span><textarea class="fld" rows="3" placeholder="{{tx.a6}}" style="height:auto;padding:14px 16px;line-height:1.5;resize:vertical"></textarea></label>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k53}} <span style="font-weight:400;color:rgba(10,18,32,.6)">{{tx.k54}}</span></span>
+            <div style="display:flex;gap:12px;flex-wrap:wrap"><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#0E7A5A,#06281F)"></span><button type="button" style="width:96px;height:180px;border-radius:14px;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{tx.k55}}</button></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k56}}</h2>
+          <p style="margin:-8px 0 0;font-size:17px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k57}}</p>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k58}}</span><input class="fld" type="url" value="https://play.google.com/apps/testing/com.mehmetk.hesapdefteri"></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k59}}</span><input class="fld" type="text" value="com.mehmetk.hesapdefteri" style="font-family:ui-monospace,Menlo,monospace;font-size:16px"></label>
+          <div style="padding:18px 20px;border-radius:14px;background:#0A1220;color:#F2F4F1;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{tx.k60}}</span><span style="font-size:15px;line-height:1.5;color:rgba(242,244,241,.75)">{{tx.k61}}</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:18px;color:#6EE7B7;overflow-wrap:anywhere">erkam-imece@googlegroups.com</span></div>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k62}}</span><input class="fld" type="url" value="https://mehmetk.github.io/hesapdefteri/gizlilik"></label>
+          <ul style="margin:0;padding:16px 18px;list-style:none;border-radius:14px;background:#ECFDF5;display:flex;flex-direction:column;gap:10px;font-size:16px;color:#064E3B">
+            <li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k63}}</li>
+            <li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k64}}</li>
+            <li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k65}}</li>
+            <li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k66}}</li>
+          </ul>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k67}}</h2>
+          <p style="margin:-8px 0 0;font-size:17px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k68}}</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:16px;background:#0A1220;color:#F2F4F1">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(26px,3cqw,36px);font-weight:600;letter-spacing:.08em">ERKAM-7F3K</span>
+            <button type="button" class="btn" onClick="{{copy}}" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border:1px solid rgba(242,244,241,.3);border-radius:999px;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>{{copyLabel}}</button>
+          </div>
+          <div aria-live="polite">
+            <sc-if value="{{vIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bg-ink" onClick="{{verify}}" style="height:54px;padding:0 26px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k70}}</button></sc-if>
+            <sc-if value="{{vBusy}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px;height:54px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600"><span class="spin" style="width:22px;height:22px;border-radius:50%;border:3px solid rgba(10,18,32,.15);border-top-color:#0A1220"></span>{{tx.k71}}</div></sc-if>
+            <sc-if value="{{vOk}}" hint-placeholder-val="{{ false }}"><div class="pop" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:#ECFDF5;color:#064E3B;font-size:17px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{tx.k72}}</div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
+          <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+            <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k73}}</h2>
+            <div style="display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:#F7F8F6">
+              <span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:23%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700">H</span>
+              <span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:600">Hesap Defteri</span><span style="font-size:15px;color:rgba(10,18,32,.65);font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere">com.mehmetk.hesapdefteri</span></span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:12px 24px;font-size:18px;line-height:1.4">
+              <span>{{tx.k77}} <span style="color:rgba(10,18,32,.6)">{{tx.k78}}</span></span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{tx.k79}}</span>
+              <span>{{tx.k80}}</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{puanLbl}}</span>
+            </div>
+            <p style="margin:0;padding:14px 16px;border-radius:12px;background:#FBF3DD;color:#5C3F00;font-size:17px;line-height:1.5">{{seatsMsg}}</p>
+            <label style="display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5;cursor:pointer"><input type="checkbox" checked="{{rulesOk}}" onChange="{{toggleRules}}" style="flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#10B981">{{tx.k81}}</label>
+          </sc-if>
+          <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+            <div class="pop" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0">
+              <span style="width:64px;height:64px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A1220" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:600;letter-spacing:-0.02em">{{tx.k82}}</h2>
+              <p style="margin:0;max-width:560px;font-size:18px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k83}}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn bg-em" onClick="{{goVitrin}}" style="height:54px;padding:0 26px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k8}}</button><button type="button" class="btn" onClick="{{goTest}}" style="height:54px;padding:0 24px;border:1px solid rgba(10,18,32,.25);border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k84}}</button></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(10,18,32,.1);display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <button type="button" class="btn" onClick="{{back}}" style="height:52px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer;{{backSt}}">{{tx.k39}}</button>
+          <button type="button" class="btn bg-ink" onClick="{{next}}" style="height:52px;padding:0 28px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer;{{nextSt}}">{{nextLabel}}</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{isTest}}" hint-placeholder-val="{{ false }}">
+<main class="pane" style="padding:clamp(40px,5cqw,72px) clamp(20px,5.2cqw,72px) clamp(72px,9cqw,128px)">
+  <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.8cqw,68px);line-height:1;letter-spacing:-0.035em">{{tx.k85}}</h1>
+    <dl class="stats4" style="margin:0;display:flex;flex-wrap:wrap;gap:10px">
+      <div style="padding:12px 18px;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)"><dt style="font-size:14px;color:rgba(10,18,32,.65)">{{tx.k86}}</dt><dd style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#7A5300">{{puan}}</dd></div>
+      <div style="padding:12px 18px;border-radius:14px;background:#FBF3DD"><dt style="font-size:14px;color:#5C3F00">{{tx.k87}}</dt><dd style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#7A5300">{{emanet}}</dd></div>
+      <div style="padding:12px 18px;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)"><dt style="font-size:14px;color:rgba(10,18,32,.65)">{{tx.k88}}</dt><dd style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#047857">{{trustV}}</dd></div>
+      <div style="padding:12px 18px;border-radius:14px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07)"><dt style="font-size:14px;color:rgba(10,18,32,.65)">{{tx.k89}}</dt><dd style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600">2</dd></div>
+    </dl>
+  </div>
+  <div class="two" style="margin-top:clamp(28px,3.5cqw,48px);display:flex;gap:clamp(20px,2.4cqw,32px);align-items:flex-start">
+    <section style="flex:1.25 1 0;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600">{{tx.k90}}</h2>
+      <sc-for list="{{mine}}" as="m" hint-placeholder-count="2">
+        <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07);display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:600">{{m.n}}</span><span style="font-size:15px;color:rgba(10,18,32,.65)">{{m.sub}}</span></span>
+            <span style="flex:none;text-align:right;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;color:#7A5300">{{m.emL}}</span>
+          </div>
+          <sc-if value="{{m.upd}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#EFF6FF;color:#1E3A8A;font-size:15px;line-height:1.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600">{{nx.updT}}</b> · {{nx.updP}}</span></div></sc-if>
+          <sc-if value="{{m.rej}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#FEF3C7;color:#713F12;font-size:15px;line-height:1.5"><span style="flex:1 1 240px"><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600">{{m.rejT}}</b><br>{{m.rejP}}</span><sc-if value="{{m.canAppeal}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{m.appeal}}" style="flex:none;height:42px;padding:0 18px;border:0;border-radius:999px;background:#713F12;color:#FEF3C7;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{nx.apBtn}}</button></sc-if></div></sc-if>
+          <div>
+            <div role="img" aria-label="{{m.aria}}" style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px">
+              <sc-for list="{{m.cells}}" as="c" hint-placeholder-count="14"><span class="cell" title="{{c.tip}}" style="aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:600;{{c.st}}">{{c.n}}</span></sc-for>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:rgba(10,18,32,.7)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#10B981;vertical-align:-1px"></span> {{tx.k91}}</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F4C7C0;vertical-align:-1px"></span> {{tx.k92}}</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 2px #0A1220;vertical-align:-1px"></span> {{tx.k93}}</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <button type="button" class="btn" onClick="{{m.proof}}" disabled="{{m.checked}}" style="display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer;{{m.checkSt}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{m.checkLabel}}</button>
+            <sc-if value="{{m.fbDone}}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;font-size:16px;color:#047857"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k94}}</span></sc-if>
+            <sc-if value="{{m.fbAsk}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{m.openFb}}" style="height:48px;padding:0 20px;border:1px solid rgba(10,18,32,.25);border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{tx.k95}}</button></sc-if>
+          </div>
+          <sc-if value="{{m.fbOpen}}" hint-placeholder-val="{{ false }}">
+            <div class="pane" style="display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k96}}</span><textarea class="fld" rows="3" placeholder="{{tx.a7}}" style="height:auto;padding:14px 16px;line-height:1.5;resize:vertical"></textarea></label>
+              <button type="button" class="btn bg-ink" onClick="{{m.sendFb}}" style="align-self:flex-start;height:48px;padding:0 22px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{tx.k73}}</button>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+      <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07);display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:#2563EB">H</span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:600">Hesap Defteri</span><span style="font-size:15px;color:rgba(10,18,32,.65)">{{tx.k97}}</span></span>
+          <span style="flex:none;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums">8/15</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px"><sc-for list="{{waitBar}}" as="b" hint-placeholder-count="15"><span style="height:10px;border-radius:3px;{{b.st}}"></span></sc-for></div>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(10,18,32,.75)">{{tx.k98}}</p>
+      </article>
+      <p style="margin:4px 0 0;font-size:16px;line-height:1.55;color:rgba(10,18,32,.7)">{{tx.k99}}</p>
+    </section>
+
+    <section style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600">{{tx.k100}}</h2>
+      <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#0A1220;color:#F2F4F1;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:23%">
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:600">Erkam</span><span style="font-size:15px;color:rgba(242,244,241,.65)">{{tx.k102}}</span></span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:10px;font-family:'Bricolage Grotesque',sans-serif"><span style="font-size:56px;font-weight:600;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums">{{ok}}</span><span style="font-size:22px;color:rgba(242,244,241,.6)">{{tx.k103}}</span></div>
+        <div style="display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px"><sc-for list="{{seatBar}}" as="b" hint-placeholder-count="15"><span style="height:10px;border-radius:3px;{{b.st}}"></span></sc-for></div>
+        <div style="display:flex;gap:16px;font-size:14px;color:rgba(242,244,241,.7)"><span>{{tx.k104}}</span><span>{{tx.k105}}</span></div>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(242,244,241,.78)">{{seatNote}}</p>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(52,211,153,.1);color:#A7F3D0;font-size:15px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{tx.k106}}</span></div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+          <sc-for list="{{testers}}" as="t" hint-placeholder-count="7">
+            <li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-top:1px solid rgba(242,244,241,.1)">
+              <span style="display:flex;align-items:center;gap:10px;font-size:16px"><span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(242,244,241,.1);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600">{{t.ini}}</span>{{t.name}}</span>
+              <span style="flex:none;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;color:rgba(242,244,241,.7)">{{t.gL}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:rgba(242,244,241,.6)">{{tx.k107}}</p>
+      </article>
+      <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <img src="/_blob/2dfe7e6a36e6f537377b8655f25c746d" alt="" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:23%">
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:600">Fer</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#047857"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{nx.ferS}}</span></span>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(10,18,32,.75)">{{nx.ferP}}</p>
+        <button type="button" class="btn bg-ink" onClick="{{openSum}}" style="align-self:flex-start;height:50px;padding:0 22px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{nx.ferB}}</button>
+      </article>
+
+      <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07);display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:600">{{tx.k108}}</h2>
+        <button type="button" role="switch" aria-checked="{{remOnA}}" onClick="{{toggleRem}}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:#0A1220;font:inherit"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600">{{tx.k109}}</span><span style="font-size:15px;color:rgba(10,18,32,.65)">s***@gmail.com</span></span><span style="flex:none;width:52px;height:30px;border-radius:999px;position:relative;transition:background .2s;{{remTrack}}"><span style="position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s;{{remKnob}}"></span></span></button>
+        <div role="group" aria-label="{{tx.a8}}" style="display:flex;flex-wrap:wrap;gap:8px;{{remDim}}"><sc-for list="{{hours}}" as="h" hint-placeholder-count="3"><button type="button" class="chip" onClick="{{h.go}}" aria-pressed="{{h.on}}" style="height:44px;padding:0 18px;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;{{h.st}}">{{h.label}}</button></sc-for></div>
+        <button type="button" role="switch" aria-checked="{{rem2A}}" onClick="{{toggleRem2}}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 0 0;border:0;border-top:1px solid rgba(10,18,32,.1);background:transparent;text-align:left;cursor:pointer;color:#0A1220;font:inherit"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600">{{tx.k111}}</span><span style="font-size:15px;color:rgba(10,18,32,.65)">{{tx.k112}}</span></span><span style="flex:none;width:52px;height:30px;border-radius:999px;position:relative;transition:background .2s;{{rem2Track}}"><span style="position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s;{{rem2Knob}}"></span></span></button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid rgba(10,18,32,.1);font-size:15px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600">{{nx.tzT}}</span><span style="color:rgba(10,18,32,.65)">{{nx.tzP}}</span></span><span style="flex:none;padding:8px 12px;border-radius:10px;background:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-weight:600">{{nx.tzV}}</span></div>
+        <a href="ImeceEposta.dc.html" style="align-self:flex-start;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px">{{tx.k113}}</a>
+      </article>
+
+      <article style="padding:clamp(20px,2.2cqw,28px);border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,18,32,.07);display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:600">{{nx.acT}}</h2>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(10,18,32,.7)">{{nx.acP}}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn" style="height:44px;padding:0 18px;border:1px solid rgba(10,18,32,.25);border-radius:999px;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{nx.acDl}}</button>
+          <sc-if value="{{delIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{askDel}}" style="height:44px;padding:0 18px;border:1px solid #FDA4AF;border-radius:999px;background:transparent;color:#9F1239;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{nx.acDel}}</button></sc-if>
+        </div>
+        <sc-if value="{{delAsk}}" hint-placeholder-val="{{ false }}"><div class="pane" role="alert" style="padding:14px 16px;border-radius:14px;background:#FFF1F2;color:#881337;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:10px"><span>{{nx.dlQ}}</span><span style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" onClick="{{confirmDel}}" style="height:42px;padding:0 16px;border:0;border-radius:999px;background:#9F1239;color:#FFF1F2;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{nx.dlY}}</button><button type="button" onClick="{{cancelDel}}" style="height:42px;padding:0 16px;border:1px solid rgba(136,19,55,.35);border-radius:999px;background:transparent;color:#881337;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{nx.dlN}}</button></span></div></sc-if>
+        <sc-if value="{{delDone}}" hint-placeholder-val="{{ false }}"><p class="pop" role="status" style="margin:0;padding:12px 14px;border-radius:12px;background:#F2F4F1;font-size:15px;line-height:1.5">{{nx.dlD}}</p></sc-if>
+      </article>
+    </section>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{fbModal}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" style="position:fixed;inset:0;z-index:96;background:rgba(4,7,13,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto">
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="fb-title" style="position:relative;width:min(600px,calc(100% - 32px));margin:min(6vh,56px) auto 40px;padding:clamp(22px,3vw,32px);border-radius:22px;background:#FFFFFF;color:#0A1220;box-shadow:0 40px 120px rgba(0,0,0,.45);box-sizing:border-box">
+      <button type="button" onClick="{{closeFb}}" aria-label="{{tx.a9}}" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F2F4F1;color:#0A1220;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="font-size:15px;color:rgba(10,18,32,.65)">{{fbApp}}</div>
+      <h2 id="fb-title" style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{nx.fbT}}</h2>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.5;color:rgba(10,18,32,.7)">{{nx.fbS}}</p>
+      <fieldset style="margin:22px 0 0;padding:0;border:0"><legend style="padding:0;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{nx.fbR}}</legend>
+        <div style="margin-top:10px;display:flex;gap:8px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><button type="button" onClick="{{st.pick}}" aria-label="{{st.aria}}" aria-pressed="{{st.on}}" style="width:48px;height:48px;border:0;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;{{st.bg}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z" style="{{st.fill}}" stroke-linejoin="round" stroke-width="1.6"/></svg></button></sc-for></div>
+      </fieldset>
+      <fieldset style="margin:20px 0 0;padding:0;border:0"><legend style="padding:0;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{nx.fbTg}}</legend>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{tags}}" as="g" hint-placeholder-count="6"><button type="button" class="chip" onClick="{{g.tog}}" aria-pressed="{{g.on}}" style="height:42px;padding:0 16px;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer;{{g.st}}">{{g.label}}</button></sc-for></div>
+      </fieldset>
+      <label style="margin-top:20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{nx.fbW}}</span><textarea class="fld" rows="2" style="height:auto;padding:12px 14px;line-height:1.5;resize:vertical"></textarea></label>
+      <label style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{nx.fbB}}</span><textarea class="fld" rows="3" placeholder="{{tx.a7}}" style="height:auto;padding:12px 14px;line-height:1.5;resize:vertical"></textarea></label>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:rgba(10,18,32,.65)"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:#F2F4F1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>Samsung Galaxy A35 · Android 14</span><span>{{nx.fbAuto}}</span></div>
+      <button type="button" class="btn bg-em" onClick="{{sendFb}}" style="margin-top:22px;width:100%;height:56px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer;{{fbSendSt}}">{{nx.fbGo}}</button>
+      <sc-if value="{{fbWarn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:10px 0 0;font-size:15px;color:#9F1239">{{nx.fbWarnT}}</p></sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{apModal}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" style="position:fixed;inset:0;z-index:96;background:rgba(4,7,13,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto">
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="ap-t" style="position:relative;width:min(560px,calc(100% - 32px));margin:min(7vh,64px) auto 40px;padding:clamp(22px,3vw,32px);border-radius:22px;background:#FFFFFF;color:#0A1220;box-shadow:0 40px 120px rgba(0,0,0,.45);box-sizing:border-box">
+      <button type="button" onClick="{{closeAppeal}}" aria-label="{{tx.a9}}" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F2F4F1;color:#0A1220;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="font-size:15px;color:rgba(10,18,32,.65)">{{nx.apSub}}</div>
+      <h2 id="ap-t" style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{nx.apT}}</h2>
+      <div style="margin-top:18px;display:flex;gap:16px;align-items:center;padding:14px;border-radius:16px;background:#FEF3C7;color:#713F12">
+        <span style="flex:none;width:64px;height:124px;border-radius:12px;background:linear-gradient(170deg,#B45309,#0A1220);position:relative;overflow:hidden"><span style="position:absolute;left:6px;top:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:9px;font-weight:600;color:#FFFFFF">21.40</span></span>
+        <span style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.45"><b style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600">{{nx.apWhy}}</b><span>{{nx.apWhyP}}</span></span>
+      </div>
+      <label style="margin-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{nx.apQ}}</span><textarea class="fld" rows="3" placeholder="{{nx.apPh}}" style="height:auto;padding:12px 14px;line-height:1.5;resize:vertical"></textarea></label>
+      <button type="button" style="margin-top:12px;width:100%;height:64px;border-radius:14px;border:1.5px dashed rgba(10,18,32,.3);background:#F7F8F6;color:#0A1220;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{nx.apAdd}}</button>
+      <ol style="margin:18px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:rgba(10,18,32,.75)">
+        <li>{{nx.ap1}}</li>
+        <li>{{nx.ap2}}</li>
+        <li>{{nx.ap3}}</li>
+      </ol>
+      <button type="button" class="btn bg-ink" onClick="{{sendAppeal}}" style="margin-top:22px;width:100%;height:56px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer">{{nx.apGo}}</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{sumOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" style="position:fixed;inset:0;z-index:96;background:rgba(4,7,13,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto">
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="sm-t" style="position:relative;width:min(760px,calc(100% - 32px));margin:min(5vh,48px) auto 40px;border-radius:22px;background:#FFFFFF;color:#0A1220;box-shadow:0 40px 120px rgba(0,0,0,.45);box-sizing:border-box;overflow:hidden">
+      <div style="position:relative;padding:clamp(22px,3vw,32px);background:#0A1220;color:#F2F4F1">
+        <button type="button" onClick="{{closeSum}}" aria-label="{{tx.a9}}" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(242,244,241,.1);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div style="display:flex;align-items:center;gap:12px"><img src="/_blob/2dfe7e6a36e6f537377b8655f25c746d" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:23%"><span style="font-size:15px;color:rgba(242,244,241,.7)">{{nx.smK}}</span></div>
+        <h2 id="sm-t" style="margin:14px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.1">{{nx.smT}}</h2>
+        <dl style="margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px" class="stats4">
+          <sc-for list="{{sumStats}}" as="k" hint-placeholder-count="4"><div style="padding:12px 14px;border-radius:12px;background:rgba(242,244,241,.07)"><dt style="font-size:13px;color:rgba(242,244,241,.65)">{{k.k}}</dt><dd style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600">{{k.v}}</dd></div></sc-for>
+        </dl>
+      </div>
+      <div style="padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:26px">
+        <section>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{nx.smQ}}</h3>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.5;color:rgba(10,18,32,.65)">{{nx.smQs}}</p>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{sumQA}}" as="q" hint-placeholder-count="3"><div style="padding:16px 18px;border-radius:14px;background:#F7F8F6;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{q.q}}</span><span style="font-size:16px;line-height:1.55;color:rgba(10,18,32,.82)">{{q.a}}</span><button type="button" onClick="{{q.copy}}" style="align-self:flex-start;height:36px;padding:0 14px;border:1px solid rgba(10,18,32,.2);border-radius:999px;background:#FFFFFF;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{q.copyL}}</button></div></sc-for>
+          </div>
+        </section>
+        <section>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{nx.smF}}</h3>
+          <ul style="margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column">
+            <sc-for list="{{sumFb}}" as="f" hint-placeholder-count="4"><li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(10,18,32,.08);font-size:16px;line-height:1.45"><span style="flex:none;min-width:44px;height:30px;padding:0 8px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;{{f.st}}">×{{f.n}}</span><span style="flex:1">{{f.t}}</span><span style="flex:none;font-size:14px;{{f.ss}}">{{f.s}}</span></li></sc-for>
+          </ul>
+        </section>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:14px;background:#ECFDF5;color:#064E3B;font-size:15px;line-height:1.5"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{nx.smM}}</span><button type="button" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:#064E3B;color:#ECFDF5;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{nx.smPdf}}</button></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{proofOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" style="position:fixed;inset:0;z-index:96;background:rgba(4,7,13,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto">
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="pf-title" style="position:relative;width:min(560px,calc(100% - 32px));margin:min(7vh,64px) auto 40px;padding:clamp(22px,3vw,32px);border-radius:22px;background:#FFFFFF;color:#0A1220;box-shadow:0 40px 120px rgba(0,0,0,.45);box-sizing:border-box">
+      <button type="button" onClick="{{closeProof}}" aria-label="{{tx.a9}}" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F2F4F1;color:#0A1220;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="font-size:15px;color:rgba(10,18,32,.65)">{{pfSub}}</div>
+      <h2 id="pf-title" style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k114}}</h2>
+      <p style="margin:8px 0 0;font-size:17px;line-height:1.5;color:rgba(10,18,32,.75)">{{tx.k115}}</p>
+      <p style="margin:6px 0 0;font-size:15px;color:rgba(10,18,32,.6)">{{nx.pfTz}}</p>
+      <p style="margin:6px 0 0;font-size:15px;color:rgba(10,18,32,.6)">{{nx.pfPriv}}</p>
+      <sc-if value="{{noShot}}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{pickShot}}" style="margin-top:18px;width:100%;height:200px;border-radius:16px;border:1.5px dashed rgba(10,18,32,.3);background:#F7F8F6;color:#0A1220;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{tx.k116}}<span style="font-family:'Source Serif 4',Georgia,serif;font-size:15px;font-weight:400;color:rgba(10,18,32,.6)">{{tx.k117}}</span></button>
+      </sc-if>
+      <sc-if value="{{hasShot}}" hint-placeholder-val="{{ false }}">
+        <div class="pop" style="margin-top:18px;display:flex;gap:16px;align-items:center;padding:14px;border-radius:16px;background:#F7F8F6">
+          <span style="flex:none;width:72px;height:140px;border-radius:12px;background:linear-gradient(170deg,{{pf.col}},#0A1220);position:relative;overflow:hidden"><span style="position:absolute;left:6px;top:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:9px;font-weight:600;color:#FFFFFF">20.14</span></span>
+          <span style="display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.4"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600">Ekran_20261211_2014.jpg</span><span style="display:inline-flex;align-items:center;gap:6px;color:#047857"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k119}}</span><button type="button" onClick="{{pickShot}}" style="align-self:flex-start;padding:0;border:0;background:transparent;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer">{{tx.k120}}</button></span>
+        </div>
+      </sc-if>
+      <label style="margin-top:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k121}}</span><span style="font-size:17px;line-height:1.45">{{pf.q}}</span><input class="fld" type="text" placeholder="{{tx.a10}}"></label>
+      <button type="button" class="btn bg-em" onClick="{{sendProof}}" style="margin-top:20px;width:100%;height:56px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer;{{sendSt}}">{{tx.k122}}</button>
+      <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:rgba(10,18,32,.65)">{{tx.k123}}</p>
+    </div>
+  </div>
+</sc-if>
+
+<footer style="padding:28px clamp(20px,5.2cqw,72px) 40px;background:#0A1220;color:rgba(242,244,241,.7);display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px">
+  <span>{{tx.k124}}</span>
+  <a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{tx.k125}}</a>
+  <a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{tx.k126}}</a>
+  <a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{tx.k127}}</a>
+</footer>
+
+<sc-if value="{{drOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" onClick="{{closeDr}}" style="position:fixed;inset:0;z-index:92;background:rgba(4,7,13,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)"></div>
+  <aside class="dr" role="dialog" aria-modal="true" aria-labelledby="ap-title" style="position:fixed;top:0;right:0;bottom:0;z-index:93;width:min(540px,100%);overflow:auto;background:#FFFFFF;color:#0A1220;box-shadow:-30px 0 80px rgba(0,0,0,.35);box-sizing:border-box;padding:clamp(24px,3vw,40px)">
+    <button type="button" onClick="{{closeDr}}" aria-label="{{tx.a11}}" style="position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:#F2F4F1;color:#0A1220;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="display:flex;align-items:center;gap:16px;padding-right:52px">
+      <sc-if value="{{ap.img}}" hint-placeholder-val="{{ false }}"><img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;box-shadow:0 12px 28px rgba(10,18,32,.18)"></sc-if>
+      <sc-if value="{{ap.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:80px;height:80px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:38px;font-weight:700;color:#FFFFFF;background:{{ap.col}}">{{ap.L}}</span></sc-if>
+      <span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span id="ap-title" style="font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:600;letter-spacing:-0.02em;line-height:1.05">{{ap.n}}</span><span style="font-size:16px;color:rgba(10,18,32,.65)">{{ap.d}} · {{ap.c}}</span></span>
+    </div>
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+      <span style="height:8px;border-radius:4px;background:rgba(10,18,32,.08)"><span style="display:block;height:100%;border-radius:4px;background:{{ap.bar}};width:{{ap.pct}}"></span></span>
+      <span style="display:flex;justify-content:space-between;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500"><span>{{ap.state}}</span><span style="color:#047857;font-weight:600">{{tx.k128}}</span></span>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">
+      <span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh1}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh2}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh3}}"></span>
+    </div>
+    <h3 style="margin:28px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{tx.k52}}</h3>
+    <p style="margin:8px 0 0;font-size:18px;line-height:1.55">{{ap.what}}</p>
+    <ul style="margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px">
+      <li style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:#ECFDF5;color:#064E3B;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k129}}</li>
+      <li style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:#ECFDF5;color:#064E3B;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k130}}</li>
+      <li style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:#ECFDF5;color:#064E3B;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{tx.k131}}</li>
+    </ul>
+    <div style="margin-top:28px;padding:22px;border-radius:18px;background:#F2F4F1">
+      <sc-if value="{{joinNo}}" hint-placeholder-val="{{ true }}">
+        <label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;cursor:pointer"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#10B981">{{tx.k132}}</label>
+        <button type="button" class="btn bg-em" onClick="{{join}}" style="margin-top:16px;width:100%;height:56px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer;{{joinSt}}">{{tx.k133}}</button>
+        <sc-if value="{{consentWarn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:10px 0 0;font-size:15px;color:#9F1239">{{tx.k134}}</p></sc-if>
+      </sc-if>
+      <sc-if value="{{joinFull}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:17px;line-height:1.5">{{tx.k135}}</p></sc-if>
+      <sc-if value="{{joinYes}}" hint-placeholder-val="{{ false }}">
+        <div class="pop">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{tx.k136}}</div>
+          <ol style="margin:14px 0 0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.5">
+            <li>{{tx.k137}}</li>
+            <li>{{tx.k138}}</li>
+            <li>{{tx.k139}}</li>
+          </ol>
+          <button type="button" class="btn bg-ink" onClick="{{goTestClose}}" style="margin-top:16px;height:52px;padding:0 24px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k84}}</button>
+        </div>
+      </sc-if>
+    </div>
+  </aside>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"uye":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":4000}}'>
+const IC = ["/_blob/b706b63c8629d38ffc5a1c1279bbc6dc","/_blob/df5dcc7e179de98d8e96c4d655110960","/_blob/a31331d3884248acca7d50cc01d96c0e","/_blob/e225219008ccd229cc18bdb47cd3d028","/_blob/8aa2e2ad0eed49fb95138287c6001714","/_blob/2dfe7e6a36e6f537377b8655f25c746d"];
+const ERKAM = [
+  { n: 'Erkam', c: 'Sosyal', t: 9, what: 'Şûra akışı, Neşret ile paylaşım, Suffe dersleri ve mesajlaşma.', sh: ['#0B1424', '#132238', '#34D399'] },
+  { n: 'Temâşâ', c: 'Video', t: 5, what: 'Küçük pencerede oynatma, kalite seçimi ve indirme.', sh: ['#0F0F0F', '#1C4F4A', '#22C3B3'] },
+  { n: 'Cezerî', c: 'Asistan', t: 3, what: 'Sesli komutlar: arama, mesaj yazma, fener ve alarm.', sh: ['#1C2533', '#090C11', '#C9A45C'] },
+  { n: 'Peyk', c: 'Sosyal', t: 7, what: 'Grup sohbeti, sesli mesaj ve görüntülü arama kalitesi.', sh: ['#FFFFFF', '#2D5BE3', '#2EC4B6'] },
+  { n: 'Ortak Hatim', c: 'Din', t: 13, what: 'Hatim açma, cüz alma ve okununca işaretleme.', sh: ['#24569A', '#183B6B', '#F5EFE2'] },
+  { n: 'Fer', c: 'Sağlık', t: 8, what: 'Sayacın Reels ve Shorts üstünde doğru sayması, mola ekranı.', sh: ['#14161C', '#F0B35A', '#1E2129'] }
+];
+const COMM = [
+  { n: 'Hesap Defteri', d: 'Mehmet K.', c: 'Araçlar', col: '#2563EB', L: 'H', t: 8, what: 'Gider eklerken kategori seçimi ve ay sonu raporu.' },
+  { n: 'Kelime Avı', d: 'Zeynep A.', c: 'Oyun', col: '#C2410C', L: 'K', t: 4, what: 'İlk 20 bölüm, zorluğun artışı ve ipucu düğmesi.' },
+  { n: 'Okul Saati', d: 'Emre T.', c: 'Eğitim', col: '#7C3AED', L: 'O', t: 15, day: 12, what: 'Ders programı bildirimleri zamanında geliyor mu?' },
+  { n: 'Su Vakti', d: 'Elif S.', c: 'Sağlık', col: '#0E7490', L: 'S', t: 6, what: 'Hatırlatma saatleri ve ana ekran widget’ı.' },
+  { n: 'Mahalle Pazarı', d: 'Yusuf D.', c: 'Alışveriş', col: '#15803D', L: 'M', t: 2, what: 'İlan verme, fotoğraf yükleme ve mesajlaşma.' },
+  { n: 'Kıble Pusulası', d: 'Ahmet Y.', c: 'Araçlar', col: '#B45309', L: 'K', t: 15, day: 9, what: 'Pusulanın doğruluğu, farklı telefonlarda kalibrasyon.' }
+];
+const CATS = ['Tümü', 'Araçlar', 'Eğitim', 'Oyun', 'Sağlık', 'Alışveriş'];
+const QS = ['Ders programında cuma günü kaç ders var?', 'Pusula ekranının altındaki düğmenin adı ne?'];
+const NAMES = [['Ayşe K.', '%100'], ['Murat Ç.', '%98'], ['Selin T.', '%100'], ['Kerem A.', '%95'], ['Fatma Y.', '%100'], ['Oğuz B.', '%97'], ['Burak E.', '%100']];
+const READY = [
+  { t: 'Play Store’da bu Gmail ile oturumum açık', p: 's***@gmail.com · testi Google bu hesaptan sayar' },
+  { t: 'Telefonum Android', p: 'İmece şimdilik yalnızca Android uygulamaları için' },
+  { t: 'Her gün iki dakika ayırabilirim', p: 'Uygulamayı açmak ve bir ekran görüntüsü yüklemek için' }
+];
+const TX_TR = {"k2": "puan", "k3": "İmece’ye katıl", "k4": "Katıl", "k6": "Uygulamanı imeceyle yayına çıkar.", "k7": "Google Play, yeni geliştirici hesaplarından 12 testçiyle 14 günlük kapalı test istiyor. İmece her uygulamaya 15 testçi toplar: 3’ü yedek, biri bırakırsa testin yanmaz.", "k8": "Test edecek uygulama bul", "k9": "Nöbet çizelgesi", "k10": "Günlük kanıt", "k11": "Yedek", "k12": "Bırakan", "k13": "Yayına hazır", "k14": "Nasıl işliyor", "k15": "Katılana 30 puan hediye: ilk iki testçin bizden.", "k16": "Kimse mağdur olmasın diye", "k17": "İmece karşılıklılık üzerine kurulu. Herkes verdiği kadar alır, kuralları herkes için aynı.", "k18": "Erkam’ın uygulamaları", "k19": "İmeceyi biz de kullanıyoruz. Erkam şu an 15 testçisini topluyor; diğer uygulamalarımız Google Play’e yüklendikçe buraya eklenecek.", "k20": "Topluluktan", "k21": "+15 puan", "k22": "Üç adım, beş dakika. Kuralları bilen, gerçekten test eden insanlarla çalışmak için.", "k23": "Nasıl çalışıyoruz", "k24": "Kısacası şu dört şey. Tamamı “İmece kuralları” sayfasında.", "k25": "Okudum, kabul ediyorum.", "k26": "İmece grubuna katıl", "k27": "Geliştiriciler Play’deki kapalı testlerine bu Google Grubu’nu bir kez ekler. Sen gruptaysan her teste katılabilirsin; e-posta adresin hiçbir geliştiriciyle paylaşılmaz.", "k28": "Google Grubu", "k30": "Gruba katıl", "k31": "Google açılıyor", "k32": "Gruptasın", "k33": "Gruba katılırken açılan Google sayfasında “Gruba katıl” demen yeterli. Gruptan çıkarsan testlerden de çıkmış olursun.", "k34": "Telefonun hazır mı", "k35": "Google testçiyi Play’deki hesabından tanır. Üçünü de işaretle.", "k36": "Hoş geldin, imececi", "k37": "Hesabına 30 hoş geldin puanı geçti. Bir uygulamaya kayıt olabilir ya da kendi uygulamanı ekleyebilirsin.", "k38": "Uygulamanı ekle", "k39": "Geri", "k40": "Dört adım. Sonunda uygulaman onay sırasına girer, onaylanınca vitrine çıkar.", "k41": "Uygulama bilgileri", "k42": "Simge", "k43": "Uygulamanın adı", "k44": "Kategori", "k45": "Araçlar", "k46": "Eğitim", "k47": "Oyun", "k48": "Sağlık", "k49": "Alışveriş", "k50": "Sosyal", "k51": "Kısa açıklama", "k52": "Neyi test etmeliyiz", "k53": "Ekran görüntüleri", "k54": "en az 2", "k55": "Ekle", "k56": "Play kapalı test bağlantısı", "k57": "Play Console’da kapalı test kanalını aç, “Testçiler” sekmesindeki katılma bağlantısını buraya yapıştır. APK dosyası kabul etmiyoruz, testçiler uygulamayı Play’den indirir.", "k58": "Katılma bağlantısı", "k59": "Paket adı", "k60": "Testçiler sekmesine İmece grubunu ekle", "k61": "Play Console › Kapalı test › Testçiler › Google Grupları", "k62": "Gizlilik politikası bağlantısı", "k63": "Bağlantı bir Play kapalı test bağlantısı", "k64": "Paket adı bağlantıyla aynı", "k65": "Gizlilik politikası sayfası açılıyor", "k66": "İmece grubu test listende", "k67": "Uygulamanın senin olduğunu göster", "k68": "Bu kodu gizlilik politikası sayfana ya da Play’deki uygulama açıklamana ekle. Kodu bulunca uygulamanın sana ait olduğunu anlarız. Onaydan sonra silebilirsin.", "k70": "Kodu ekledim, kontrol et", "k71": "Gizlilik politikası sayfan okunuyor", "k72": "Kodu bulduk. Uygulama senin.", "k73": "Gönder", "k77": "15 testçi × 15 puan", "k78": "(12 + 3 yedek)", "k79": "225 puan", "k80": "Bakiyen", "k81": "15 testçinin 225 puanının kilitleneceğini, testten ayrılan olursa onun payının bana geri döneceğini biliyorum.", "k82": "Hesap Defteri onay sırasında", "k83": "Genelde 24 saat içinde bakıyoruz. Onaylanınca vitrine çıkar ve sana e-posta gelir. Bu arada başkalarını test edip puan toplayabilirsin.", "k84": "Testlerime git", "k85": "Testlerim", "k86": "İmece puanı", "k87": "Emanette", "k88": "Güven", "k89": "Tamamlanan test", "k90": "Test ettiklerim", "k91": "Kanıt yüklendi", "k92": "Kanıt yok", "k93": "Bugün", "k94": "Geri bildirim yazıldı", "k95": "Geri bildirim yaz", "k96": "Ne gördün? Hata, eksik, beğendiğin şey", "k97": "Mehmet K. · Kayıt toplanıyor", "k98": "Kaydın alındı. 15 kişi olunca test herkes için aynı gün başlar, sana e-posta gelir. O güne kadar bir şey yapmana gerek yok.", "k99": "Kanıt yüklediğin her gün 1 puan emanete girer. 14. gün biter ve geri bildirimin varsa emanetteki puanlar 1 bonusla birlikte hesabına geçer. Üç gün kaçıran testten çıkar, emanetteki puanı yanar, yerine yedek geçer.", "k100": "Benim uygulamalarım", "k102": "Vitrinde · Kayıt toplanıyor", "k103": "/ 15 kayıt", "k104": "İlk 12: Google için", "k105": "Son 3: yedek", "k106": "İmece grubu Play test listende. Kayıt olanları tek tek eklemene gerek yok.", "k107": "Test başlayınca her testçinin günlük ekran görüntüsünü burada göreceksin. 48 saat içinde bakmazsan kanıt otomatik kabul edilir.", "k108": "Hatırlatma", "k109": "Her gün e-postayla hatırlat", "k111": "Kanıtı unutursam 22.00’de bir daha", "k112": "O gün kanıt yüklemediysen ikinci e-posta gelir", "k113": "Hatırlatma e-postasını gör", "k114": "Bugünün kanıtı", "k115": "Uygulamayı aç, içindeyken ekran görüntüsü al. Üstte telefonun saati görünsün.", "k116": "Ekran görüntüsü seç", "k117": "Galeriden ya da yeni çek", "k119": "Bugün çekilmiş", "k120": "Başkasını seç", "k121": "Geliştiricinin bugünkü sorusu", "k122": "Kanıtı gönder", "k123": "Kanıtını yalnızca geliştirici görür. Başka günden ya da başka uygulamadan görüntü gönderen hesap İmece’den çıkarılır.", "k124": "© 2026 Erkam · İmece", "k125": "Kullanım koşulları", "k126": "KVKK aydınlatma metni", "k127": "İmece kuralları", "k128": "Tamamlayınca +15 puan", "k129": "Play test bağlantısı doğru", "k130": "Sahibi doğrulandı", "k131": "Gizlilik politikası var", "k132": "15 kişi dolunca başlayan 14 gün boyunca her gün kanıt yükleyeceğim. Üç gün kaçırırsam testten çıkacağımı biliyorum.", "k133": "Kayıt ol", "k134": "Kayıt olmak için önce bunu işaretle.", "k135": "Bu uygulamanın 15 testçisi tamam, 14 günlük test sürüyor. Kayıt toplayan başka bir uygulama seç.", "k136": "Kaydın alındı. Bundan sonrası:", "k137": "Kayıt 15 kişiye ulaşınca sana e-posta gelir, test herkes için aynı gün başlar.", "k138": "Play’deki test sayfasında “Test kullanıcısı ol”a dokun, uygulamayı indir.", "k139": "14 gün boyunca her gün uygulamayı aç ve ekran görüntüsünü buraya yükle.", "a0": "İmece puanın", "a1": "Hesabım", "a2": "15 testçinin 14 günlük test çizelgesi, biri 6. günde bırakıyor, test yine tamamlanıyor", "a3": "Kategori", "a4": "Örneğin: Hesap Defteri", "a5": "Uygulaman ne işe yarıyor? Bir cümle.", "a6": "Testçilerin özellikle denemesini istediğin ekranlar ve işler", "a7": "Örneğin: Pusula ilk açılışta 20 derece sapıyor, kalibrasyondan sonra düzeliyor.", "a8": "Hatırlatma saati", "a9": "Kapat", "a10": "Cevabın", "a11": "Paneli kapat", "lang": "Dil"};
+const TX_EN = {"k2": "points", "k3": "Join İmece", "k4": "Join", "k6": "Get your app published, together.", "k7": "Google Play asks new developer accounts for a 14-day closed test with 12 testers. İmece gathers 15 testers for every app: 3 are spares, so one person quitting doesn't sink your test.", "k8": "Find an app to test", "k9": "Test roster", "k10": "Daily proof", "k11": "Spare", "k12": "Dropped out", "k13": "Ready to publish", "k14": "How it works", "k15": "30 points on joining: your first two testers are on us.", "k16": "So nobody is left short", "k17": "İmece runs on give and take. Everyone gets as much as they give, and the rules are the same for all.", "k18": "Erkam’s apps", "k19": "We use İmece too. Erkam is gathering its 15 testers now; our other apps will join here as they reach Google Play.", "k20": "From the community", "k21": "+15 points", "k22": "Three steps, five minutes. So we work with people who know the rules and really test.", "k23": "How we work", "k24": "In short, these four things. The full text is on the “İmece rules” page.", "k25": "I have read and accept.", "k26": "Join the İmece group", "k27": "Developers add this Google Group to their closed test on Play once. While you are in the group you can join any test, and your email is never shared with a developer.", "k28": "Google Group", "k30": "Join the group", "k31": "Opening Google", "k32": "You’re in the group", "k33": "On the Google page that opens, just tap “Join group”. If you leave the group, you leave the tests too.", "k34": "Is your phone ready", "k35": "Google recognises a tester by their Play account. Tick all three.", "k36": "Welcome to İmece", "k37": "30 welcome points are in your account. You can sign up for an app or add your own.", "k38": "Add your app", "k39": "Back", "k40": "Four steps. At the end your app joins the review queue and goes on show once approved.", "k41": "App details", "k42": "Icon", "k43": "App name", "k44": "Category", "k45": "Tools", "k46": "Education", "k47": "Games", "k48": "Health", "k49": "Shopping", "k50": "Social", "k51": "Short description", "k52": "What should we test", "k53": "Screenshots", "k54": "at least 2", "k55": "Add", "k56": "Play closed test link", "k57": "Open a closed test track in Play Console and paste the opt-in link from the “Testers” tab here. We don’t accept APK files; testers install the app from Play.", "k58": "Opt-in link", "k59": "Package name", "k60": "Add the İmece group in the Testers tab", "k61": "Play Console › Closed testing › Testers › Google Groups", "k62": "Privacy policy link", "k63": "The link is a Play closed test link", "k64": "Package name matches the link", "k65": "Privacy policy page opens", "k66": "İmece group is on your test list", "k67": "Show the app is yours", "k68": "Add this code to your privacy policy page or your app description on Play. When we find it, we know the app is yours. You can remove it after approval.", "k70": "I’ve added it, check now", "k71": "Reading your privacy policy page", "k72": "Code found. The app is yours.", "k73": "Submit", "k77": "15 testers × 15 points", "k78": "(12 + 3 spares)", "k79": "225 points", "k80": "Your balance", "k81": "I understand 225 points for 15 testers will be locked, and if a tester leaves, their share comes back to me.", "k82": "Hesap Defteri is in the review queue", "k83": "We usually look within 24 hours. Once approved it goes on show and you get an email. Meanwhile you can test other apps and earn points.", "k84": "Go to my tests", "k85": "My tests", "k86": "İmece points", "k87": "Held", "k88": "Trust", "k89": "Tests completed", "k90": "Apps I’m testing", "k91": "Proof uploaded", "k92": "No proof", "k93": "Today", "k94": "Feedback sent", "k95": "Write feedback", "k96": "What did you see? A bug, a gap, something you liked", "k97": "Mehmet K. · Gathering sign-ups", "k98": "You’re signed up. When 15 people join, the test starts the same day for everyone and you get an email. Nothing to do until then.", "k99": "Each day you upload proof, 1 point is held for you. When day 14 ends and you have written feedback, the held points plus a 1-point bonus move to your balance. Miss three days and you are out of the test, the held points are lost and a spare takes your place.", "k100": "My apps", "k102": "On show · Gathering sign-ups", "k103": "/ 15 sign-ups", "k104": "First 12: for Google", "k105": "Last 3: spares", "k106": "The İmece group is on your Play test list. No need to add testers one by one.", "k107": "Once the test starts, you’ll see each tester’s daily screenshot here. If you don’t check within 48 hours, the proof is accepted automatically.", "k108": "Reminders", "k109": "Remind me by email every day", "k111": "If I forget the proof, again at 22:00", "k112": "A second email comes if you haven’t uploaded proof that day", "k113": "See the reminder email", "k114": "Today’s proof", "k115": "Open the app and take a screenshot while inside. Keep the phone’s clock visible at the top.", "k116": "Choose a screenshot", "k117": "From your gallery or take a new one", "k119": "Taken today", "k120": "Choose another", "k121": "The developer’s question today", "k122": "Send proof", "k123": "Only the developer sees your proof. Accounts that send screenshots from another day or another app are removed from İmece.", "k124": "© 2026 Erkam · İmece", "k125": "Terms of use", "k126": "Privacy notice", "k127": "İmece rules", "k128": "+15 points when complete", "k129": "Play test link is correct", "k130": "Owner verified", "k131": "Has a privacy policy", "k132": "For the 14 days that start once 15 people sign up, I will upload proof every day. I understand that missing three days takes me out of the test.", "k133": "Sign up", "k134": "Tick this first to sign up.", "k135": "This app has its 15 testers and the 14-day test is running. Pick another app that is gathering sign-ups.", "k136": "You’re signed up. What happens next:", "k137": "When sign-ups reach 15 you get an email, and the test starts the same day for everyone.", "k138": "On the test page in Play, tap “Become a tester” and install the app.", "k139": "For 14 days, open the app every day and upload a screenshot here.", "a0": "Your İmece points", "a1": "My account", "a2": "Test roster of 15 testers over 14 days; one drops out on day 6 and the test still completes", "a3": "Category", "a4": "For example: Expense Book", "a5": "What does your app do? One sentence.", "a6": "Screens and tasks you especially want testers to try", "a7": "For example: the compass is 20 degrees off on first launch and fixes itself after calibration.", "a8": "Reminder time", "a9": "Close", "a10": "Your answer", "a11": "Close panel", "lang": "Language"};
+const NX_TR = {"pfPriv": "Göndermeden önce bak: görüntüde bildirim, mesaj ya da kişisel bilgi olmasın.", "updT": "Yeni sürüm: 1.3", "updP": "Ders ekleme hatası düzeltildi. Play’den güncelle; günlerin sıfırlanmaz.", "apBtn": "İtiraz et", "ferS": "Test tamamlandı · 14/14 gün", "ferP": "Google’a üretim başvurusu yapabilirsin. Testçilerin söylediklerini ve başvuruda işine yarayacak cevapları senin için topladık.", "ferB": "Başvuru özetini aç", "tzT": "Saat dilimi", "tzP": "Günlerin senin saatinle gece 00.00’da biter.", "tzV": "İstanbul · UTC+3", "acT": "Hesap ve verilerin", "acP": "Kanıt görüntüleri test bitince 30 gün içinde silinir. İstediğin an her şeyi indirebilir ya da silebilirsin.", "acDl": "Verilerimi indir", "acDel": "İmece’den ayrıl ve sil", "dlQ": "Süren 2 testin bırakılmış sayılır ve emanetteki 17 puanın yanar. Hesabın ve tüm verilerin 7 gün sonra kalıcı olarak silinir; bu sürede vazgeçebilirsin.", "dlY": "Evet, silinsin", "dlN": "Vazgeç", "dlD": "Silme isteğin alındı. 18 Aralık’ta her şey silinecek. Fikrini değiştirirsen giriş yapman yeterli.", "pfTz": "Bugün senin saatinle 23.59’a kadar sürüyor (İstanbul).", "fbT": "Geri bildirim", "fbS": "Geliştirici bunu okuyup uygulamasını düzeltecek. Kısa ve açık yaz yeter.", "fbR": "Genel olarak nasıldı?", "fbTg": "Sorun gördün mü?", "fbW": "Neyi beğendin?", "fbB": "Ne düzelmeli?", "fbAuto": "Telefon bilgisi kendiliğinden eklenir, geliştiricinin hatayı bulmasını kolaylaştırır.", "fbGo": "Geri bildirimi gönder", "fbWarnT": "Önce bir puan ver.", "apSub": "Kıble Pusulası · 7. gün", "apT": "Kanıtına itiraz et", "apWhy": "Geliştiricinin gerekçesi", "apWhyP": "“Görüntü 6. günün görüntüsüyle aynı.”", "apQ": "Ne oldu? Kısaca anlat", "apPh": "Örneğin: Telefonum kilitlendi, uygulamayı yeniden açıp çektim. Saat aynı çıkmış.", "apAdd": "Ek görüntü ekle (isteğe bağlı)", "ap1": "İtirazını üç kıdemli imececi görür, 48 saat içinde oy verir.", "ap2": "Çoğunluk kabul ederse gün sayılır, puanın emanete geri girer.", "ap3": "Karar verilene kadar bu gün kaçırılmış sayılmaz.", "apGo": "İtirazı gönder", "smK": "Fer · Google üretim başvurusu", "smT": "Başvuru özetin hazır", "smQ": "Google’ın soracakları, senin için hazır cevaplar", "smQs": "Olduğu gibi yapıştırma; kendi cümlelerinle düzelt. Google samimi cevapları daha iyi karşılar.", "smF": "Testçilerin en çok söyledikleri", "smM": "Bu özet Türkçe olarak e-postana da gönderildi.", "smPdf": "PDF olarak indir"};
+const NX_EN = {"pfPriv": "Check before sending: no notifications, messages or personal details in the screenshot.", "updT": "New version: 1.3", "updP": "Fixed the add-class bug. Update from Play; your days don’t reset.", "apBtn": "Appeal", "ferS": "Test complete · 14/14 days", "ferP": "You can now apply to Google for production access. We gathered what testers said and answers that will help in your application.", "ferB": "Open application summary", "tzT": "Time zone", "tzP": "Your days end at midnight in your own time.", "tzV": "Istanbul · UTC+3", "acT": "Account and your data", "acP": "Proof screenshots are deleted within 30 days after a test ends. You can download or delete everything at any time.", "acDl": "Download my data", "acDel": "Leave İmece and delete", "dlQ": "Your 2 running tests count as abandoned and the 17 held points are lost. Your account and all data are permanently deleted after 7 days; you can change your mind until then.", "dlY": "Yes, delete", "dlN": "Cancel", "dlD": "Your deletion request is in. Everything will be deleted on 18 December. Just sign in if you change your mind.", "pfTz": "Today lasts until 23:59 your time (Istanbul).", "fbT": "Feedback", "fbS": "The developer reads this to fix the app. Short and clear is enough.", "fbR": "How was it overall?", "fbTg": "Did you hit a problem?", "fbW": "What did you like?", "fbB": "What should be fixed?", "fbAuto": "Phone details are added automatically to help the developer find the bug.", "fbGo": "Send feedback", "fbWarnT": "Give a rating first.", "apSub": "Kıble Pusulası · day 7", "apT": "Appeal your proof", "apWhy": "Developer’s reason", "apWhyP": "“The screenshot is the same as day 6.”", "apQ": "What happened? Explain briefly", "apPh": "For example: my phone locked, I reopened the app and took it again. The time came out the same.", "apAdd": "Add another screenshot (optional)", "ap1": "Three senior members see your appeal and vote within 48 hours.", "ap2": "If the majority accepts, the day counts and the point goes back to your held points.", "ap3": "Until a decision is made, this day doesn’t count as missed.", "apGo": "Send appeal", "smK": "Fer · Google production application", "smT": "Your application summary is ready", "smQ": "What Google will ask, with answers ready for you", "smQs": "Don’t paste as is; reword in your own voice. Google responds better to genuine answers.", "smF": "What testers said most", "smM": "This summary was also emailed to you in English.", "smPdf": "Download as PDF"};
+const CAT_EN = { 'Tümü': 'All', 'Araçlar': 'Tools', 'Eğitim': 'Education', 'Oyun': 'Games', 'Sağlık': 'Health', 'Alışveriş': 'Shopping', 'Müzik': 'Music', 'Video': 'Video', 'Asistan': 'Assistant', 'Sosyal': 'Social', 'Din': 'Faith' };
+const WHAT_EN = {
+  'Erkam': 'The Şûra feed, posting with Neşret, Suffe lessons and messaging.',
+  'Temâşâ': 'Picture-in-picture playback, quality choice and downloads.',
+  'Cezerî': 'Voice commands: calls, writing messages, flashlight and alarms.',
+  'Peyk': 'Group chat, voice notes and video call quality.',
+  'Ortak Hatim': 'Starting a khatm, taking a juz and marking it as read.',
+  'Fer': 'Whether the counter counts correctly on Reels and Shorts, and the break screen.',
+  'Hesap Defteri': 'Choosing a category when adding an expense, and the month-end report.',
+  'Kelime Avı': 'The first 20 levels, the difficulty curve and the hint button.',
+  'Okul Saati': 'Do timetable notifications arrive on time?',
+  'Su Vakti': 'Reminder times and the home screen widget.',
+  'Mahalle Pazarı': 'Posting a listing, uploading photos and messaging.',
+  'Kıble Pusulası': 'Compass accuracy and calibration on different phones.'
+};
+const QS_EN = ['How many classes are there on Friday in the timetable?', 'What is the name of the button under the compass screen?'];
+const READY_EN = [
+  { t: 'I’m signed in to Play Store with this Gmail', p: 's***@gmail.com · Google counts the test from this account' },
+  { t: 'My phone is Android', p: 'For now İmece is for Android apps only' },
+  { t: 'I can spare two minutes a day', p: 'To open the app and upload one screenshot' }
+];
+class Component extends DCLogic {
+  state = { lang: 'tr', view: 'vitrin', cat: 0, dr: -1, consent: false, consentWarn: false, joined: { 8: true, 11: true }, step: 1, v: 'idle', copied: false, rulesOk: true, sent: false, puan: 42, day: 0, checked: {}, fb: { 0: 'done', 1: 'ask' }, approved: {}, proof: -1, shot: false, rem: true, rem2: true, hour: 1, member: false, kstep: 1, agree: false, fbFor: -1, stars: 0, tags: {}, fbWarn: false, apOpen: false, apSent: false, sumOpen: false, qCopied: -1, del: 'idle', g: 'idle', rd: {}, kdone: false };
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ day: 14 }); return; }
+    this._t = setInterval(() => this.setState({ day: this.state.day >= 18 ? 0 : this.state.day + 1 }), 320);
+  }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._v); clearTimeout(this._g); }
+  go(view) { if (!this.isMember() && (view === 'ekle' || view === 'test')) view = 'katil'; this.setState({ view, dr: -1 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+  isMember() { return this.state.member || this.props.uye === true; }
+  renderVals() {
+    const S = this.state;
+    const member = this.isMember();
+    const en = S.lang === 'en';
+    const T = (a, b) => en ? b : a;
+    const tx = en ? TX_EN : TX_TR;
+    const C = (c) => en ? (CAT_EN[c] || c) : c;
+    const W = (o) => en ? (WHAT_EN[o.n] || o.what) : o.what;
+    const tabs = [['vitrin', T('Vitrin', 'Explore')], ['ekle', T('Uygulama ekle', 'Add app')], ['test', T('Testlerim', 'My tests')]].map(([k, label], ti) => ({ label, i0: ti === 0, i1: ti === 1, i2: ti === 2, cur: S.view === k ? 'page' : 'false', go: () => this.go(k), st: S.view === k ? 'background:#F2F4F1;color:#0A1220;box-shadow:0 4px 14px rgba(0,0,0,.25)' : 'background:transparent;color:rgba(242,244,241,.78)' }));
+    // hero grid: 15 testers x 14 days; tester 5 drops out after day 6, the 3 spares keep the test alive
+    const d = Math.min(14, S.day);
+    const heroRows = Array.from({ length: 15 }, (_, r) => ({ cells: Array.from({ length: 14 }, (_, i) => {
+      if (i >= d) return { st: 'background:rgba(242,244,241,.08)' };
+      if (r === 4 && i >= 6) return { st: 'background:rgba(248,113,113,.28)' };
+      return { st: r >= 12 ? 'background:#0E9F6E' : 'background:#10B981;box-shadow:0 0 12px rgba(16,185,129,.35)' };
+    }) }));
+    const all = ERKAM.map((e, i) => ({ ...e, d: 'Erkam', ic: IC[i], img: true, letter: false, col: '#0A1220', L: '' })).concat(COMM.map((c) => ({ ...c, img: false, letter: true, ic: '' })));
+    const stateOf = (a) => a.t >= 15 ? T('Test sürüyor · 14 günün ' + a.day + '. günü', 'Test running · day ' + a.day + ' of 14') : T('Kayıt toplanıyor · ', 'Gathering sign-ups · ') + a.t + '/15';
+    const ap0 = all[Math.max(0, S.dr)];
+    const sh = ap0.sh || [ap0.col, '#0A1220', '#E5E7EB'];
+    const ap = { ...ap0, c: C(ap0.c), what: W(ap0), state: stateOf(ap0), pct: Math.round(Math.min(ap0.t, 15) / 15 * 100) + '%', bar: ap0.t >= 15 ? '#0A1220' : '#10B981', sh1: 'linear-gradient(170deg,' + sh[0] + ',' + sh[1] + ')', sh2: 'linear-gradient(170deg,' + sh[1] + ',' + sh[0] + ')', sh3: 'linear-gradient(170deg,' + sh[2] + ',' + sh[1] + ')' };
+    const joinedNow = !!S.joined[S.dr];
+    const cat = CATS[S.cat];
+    const comm = COMM.map((c, i) => ({ ...c, i })).filter((c) => S.cat === 0 || c.c === cat).map((c) => ({ ...c, c: C(c.c), what: W(c), state: stateOf(c), pct: Math.round(Math.min(c.t, 15) / 15 * 100) + '%', bar: c.t >= 15 ? '#0A1220' : '#10B981', open: () => this.setState({ dr: 6 + c.i, consentWarn: false }), aria: c.n + ', ' + stateOf(c) }));
+    const step = S.step;
+    const addSteps = [T('Bilgiler', 'Details'), T('Play bağlantısı', 'Play link'), T('Sahiplik', 'Ownership'), T('Gönder', 'Submit')].map((label, i) => ({ n: i + 1, label, bar: i + 1 <= step ? 'background:#0A1220' : 'background:rgba(10,18,32,.12)', txt: i + 1 === step ? 'color:#0A1220' : (i + 1 < step ? 'color:rgba(10,18,32,.75)' : 'color:rgba(10,18,32,.5)') }));
+    const canNext = step !== 3 || S.v === 'ok';
+    const mineSrc = [
+      { ...COMM[2], day: 12, miss: [], q: T(QS[0], QS_EN[0]) },
+      { ...COMM[5], day: 9, miss: [5], q: T(QS[1], QS_EN[1]) }
+    ];
+    const mine = mineSrc.map((m, k) => {
+      const done = !!S.checked[k];
+      const cells = Array.from({ length: 14 }, (_, i) => {
+        const n = i + 1;
+        if (k === 1 && n === 7) return S.apSent ? { n, tip: T('7. gün itirazda', 'Day 7 under appeal'), st: 'background:#FDE68A;color:#713F12' } : { n, tip: T('7. gün kanıt reddedildi', 'Day 7 proof rejected'), st: 'background:#FDE68A;color:#713F12;box-shadow:inset 0 0 0 2px #D97706' };
+        if (n < m.day) return m.miss.includes(n) ? { n, tip: T(n + '. gün kanıt yok', 'Day ' + n + ': no proof'), st: 'background:#F4C7C0;color:#7F1D1D' } : { n, tip: T(n + '. gün kanıt yüklendi', 'Day ' + n + ': proof uploaded'), st: 'background:#10B981;color:#04261A' };
+        if (n === m.day) return done ? { n, tip: T('Bugünün kanıtı yüklendi', 'Today’s proof uploaded'), st: 'background:#10B981;color:#04261A;box-shadow:inset 0 0 0 2px #0A1220' } : { n, tip: T('Bugün', 'Today'), st: 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 2px #0A1220' };
+        return { n, tip: T(n + '. gün', 'Day ' + n), st: 'background:#F2F4F1;color:rgba(10,18,32,.45)' };
+      });
+      const fb = S.fb[k];
+      const em = m.day - 1 - m.miss.length + (done ? 1 : 0) - (k === 1 && !S.apSent ? 1 : 0);
+      return { ...m, em, emL: T(em + ' emanette', em + ' held'), sub: T(m.d + ' · 14 günün ' + m.day + '. günü', m.d + ' · day ' + m.day + ' of 14'), cells, aria: T(m.n + ': 14 günün ' + m.day + '. günü, ' + (m.day - 1 - m.miss.length) + ' gün kanıt yüklendi', m.n + ': day ' + m.day + ' of 14, proof uploaded on ' + (m.day - 1 - m.miss.length) + ' days'), checked: done, checkLabel: done ? T('Bugünün kanıtı gönderildi', 'Today’s proof sent') : T('Bugünün kanıtını yükle', 'Upload today’s proof'), checkSt: done ? 'background:#ECFDF5;color:#047857;cursor:default' : 'background:#0A1220;color:#F2F4F1', proof: () => { if (!done) this.setState({ proof: k, shot: false }); }, fbDone: fb === 'done', fbAsk: fb === 'ask', fbOpen: fb === 'open', openFb: () => this.setState({ fbFor: k, stars: 0, tags: {}, fbWarn: false }), upd: k === 0, rej: k === 1, canAppeal: !S.apSent, rejT: S.apSent ? T('7. gün: itirazın incelemede', 'Day 7: your appeal is under review') : T('7. gün kanıtın reddedildi', 'Day 7 proof was rejected'), rejP: S.apSent ? T('Kıdemli imececilerden 0/3 oy geldi. Karar 48 saat içinde.', '0 of 3 senior votes so far. Decision within 48 hours.') : T('Geliştirici: “Görüntü 6. günün görüntüsüyle aynı.”', 'Developer: “The screenshot is the same as day 6.”'), appeal: () => this.setState({ apOpen: true }), sendFb: () => this.setState({ fb: { ...S.fb, [k]: 'done' } }) };
+    });
+    const pfSrc = mineSrc[Math.max(0, S.proof)];
+    const nx = en ? NX_EN : NX_TR;
+    const emanet = mine.reduce((a, m) => a + m.em, 0);
+    const ks = S.kstep;
+    const readyOk = READY.every((_, i) => S.rd[i]);
+    const kCan = ks === 1 ? !!S.agree : (ks === 2 ? S.g === 'ok' : readyOk);
+        const testers = NAMES.map(([name, g]) => ({ name, g, gL: T('Güven ' + g, 'Trust ' + g.replace('%', '') + '%'), ini: name.split(' ').map((w) => w[0]).join('') }));
+    const ok = testers.length;
+    const seatBar = Array.from({ length: 15 }, (_, i) => ({ st: i < ok ? 'background:#10B981' : (false ? '' : (i >= 12 ? 'background:rgba(242,244,241,.12);box-shadow:inset 0 0 0 1px rgba(242,244,241,.25)' : 'background:rgba(242,244,241,.12)')) }));
+    const waitBar = Array.from({ length: 15 }, (_, i) => ({ st: i < 8 ? 'background:#10B981' : 'background:rgba(10,18,32,.1)' }));
+    return {
+      member, notMember: !member, goKatil: () => this.go('katil'), isKatil: S.view === 'katil',
+      heroLabel: member ? T('Uygulamanı ekle', 'Add your app') : T('İmece’ye katıl', 'Join İmece'), heroGo: () => this.go(member ? 'ekle' : 'katil'),
+      kSteps: [T('Kurallar', 'Rules'), T('Google Grubu', 'Google Group'), T('Telefon', 'Phone')].map((label, i) => ({ n: i + 1, label, bar: (S.kdone || i + 1 <= ks) ? 'background:#0A1220' : 'background:rgba(10,18,32,.12)', txt: i + 1 === ks && !S.kdone ? 'color:#0A1220' : 'color:rgba(10,18,32,.55)' })),
+      k1: ks === 1 && !S.kdone, k2: ks === 2 && !S.kdone, k3: ks === 3 && !S.kdone, kDone: S.kdone, kNav: !S.kdone, agree: !!S.agree, toggleAgree: () => this.setState({ agree: !S.agree }),
+      kRules: [
+        { t: T('15 kişi dolunca başlar', 'Starts when 15 sign up'), p: T('14 günlük test, kayıt 15’e ulaşınca herkes için aynı gün başlar.', 'The 14-day test starts the same day for everyone once sign-ups reach 15.') },
+        { t: T('Her gün bir ekran görüntüsü', 'One screenshot a day'), p: T('Uygulamayı açıp içinden bir görüntü yüklemen yeterli.', 'Open the app and upload a screenshot from inside it. That’s all.') },
+        { t: T('Puan emanette birikir', 'Points are held for you'), p: T('Her gün 1 puan; test bitince 15 puan olarak hesabına geçer.', '1 point a day; when the test ends, 15 points move to your balance.') },
+        { t: T('Üç gün kaçıran çıkar', 'Miss three days and you’re out'), p: T('Yerine yedek geçer, emanetteki puanı yanar.', 'A spare takes your place and the held points are lost.') }
+      ],
+      gIdle: S.g === 'idle', gBusy: S.g === 'busy', gOk: S.g === 'ok', joinGroup: () => { this.setState({ g: 'busy' }); this._g = setTimeout(() => this.setState({ g: 'ok' }), 1400); },
+      ready: READY.map((r, i) => ({ ...(en ? READY_EN[i] : r), on: !!S.rd[i], tog: () => this.setState({ rd: { ...S.rd, [i]: !S.rd[i] } }) })),
+      kBack: () => this.setState({ kstep: Math.max(1, ks - 1) }), kBackSt: ks === 1 ? 'visibility:hidden' : '',
+      kNext: () => { if (!kCan) return; if (ks === 3) { this.setState({ kdone: true, member: true, puan: 30 }); return; } this.setState({ kstep: ks + 1 }); },
+      kNextLabel: ks === 3 ? T('Katılımı tamamla', 'Finish joining') : T('Devam', 'Continue'), kNextSt: kCan ? '' : 'opacity:.45;cursor:not-allowed',
+      emanet,
+      tx, tabs, puan: S.puan, puanAria: S.puan + T(' imece puanı', ' İmece points'), puanLbl: S.puan + T(' puan', ' points'), trustV: T('%96', '96%'),
+      toggleLang: () => this.setState({ lang: en ? 'tr' : 'en' }), otherLang: en ? 'TR' : 'EN', langAria: en ? 'Türkçeye geç' : 'Switch to English',
+      trOn: en ? 'false' : 'true', enOn: en ? 'true' : 'false', setTr: () => this.setState({ lang: 'tr' }), setEn: () => this.setState({ lang: 'en' }),
+      trSt: en ? 'background:transparent;color:rgba(242,244,241,.75)' : 'background:#F2F4F1;color:#0A1220', enSt: en ? 'background:#F2F4F1;color:#0A1220' : 'background:transparent;color:rgba(242,244,241,.75)',
+      isVitrin: S.view === 'vitrin', isEkle: S.view === 'ekle', isTest: S.view === 'test',
+      goEkle: () => this.go('ekle'), goVitrin: () => this.go('vitrin'), goTest: () => this.go('test'),
+      heroRows, heroDay: Math.max(1, d), heroDayLbl: T(Math.max(1, d) + '. gün · 15 testçi', 'Day ' + Math.max(1, d) + ' · 15 testers'), heroDoneSt: d >= 14 ? 'color:#34D399;font-weight:600;opacity:1;transition:opacity .3s' : 'color:#34D399;font-weight:600;opacity:0;transition:opacity .3s',
+      how: [
+        { n: '1', t: T('Başkasının uygulamasına kayıt ol', 'Sign up for someone’s app'), p: T('15 kişi toplanınca test herkes için aynı gün başlar. 14 gün boyunca her gün uygulamayı aç, ekran görüntüsünü yükle.', 'When 15 people sign up, the test starts the same day for everyone. For 14 days, open the app daily and upload a screenshot.') },
+        { n: '2', t: T('Günde 1 puan biriktir', 'Build up 1 point a day'), p: T('Kanıtlı her gün 1 puan emanete girer. 14 gün ve geri bildirim tamamsa 1 bonusla 15 puan hesabına geçer.', 'Each day with proof, 1 point is held for you. When 14 days and your feedback are done, 15 points (with a 1-point bonus) move to your balance.') },
+        { n: '3', t: T('Puanınla 15 testçi topla', 'Spend points on 15 testers'), p: T('Her testçi 15 puan. 12’si Google için, 3’ü yedek. Biri yarıda bırakırsa testin sıfırlanmaz.', 'Each tester costs 15 points. 12 are for Google, 3 are spares, so one dropping out won’t reset your test.') }
+      ],
+      erkam: ERKAM.slice(0, 1).map((e, i) => ({ ...e, ic: IC[i], lbl: e.t + T('/15 kayıt', '/15 sign-ups'), pct: Math.round(e.t / 15 * 100) + '%', open: () => this.setState({ dr: i, consentWarn: false }), aria: e.n + T(', ' + e.t + ' kayıt var, 15 gerekiyor', ', ' + e.t + ' of 15 sign-ups') })),
+      rules: [
+        { t: T('Verdiğin kadar alırsın', 'You get as much as you give'), p: T('Tamamladığın her test sana bir testçi hakkı kazandırır. Test etmeden testçi toplanmaz.', 'Every test you complete earns you one tester. No testing, no testers.') },
+        { t: T('15 kişi dolmadan test başlamaz', 'No test starts before 15 sign up'), p: T('Kimse boşa gün saymasın diye 14 gün, kayıt 15’e ulaşınca herkes için aynı gün başlar.', 'So nobody counts days for nothing, the 14 days start for everyone on the same day once sign-ups reach 15.') },
+        { t: T('Her gün bir kanıt', 'One proof every day'), p: T('Uygulamanın içinden, saati görünen bir ekran görüntüsü. Geliştirici günlük kısa bir soru da sorabilir.', 'A screenshot from inside the app with the clock visible. The developer can also ask a short daily question.') },
+        { t: T('Puan emanette birikir', 'Points are held until the end'), p: T('Kanıtlı her gün 1 puan emanete girer, test bitince 15 puan olarak geçer. Üç gün kaçıran testten çıkar, emaneti yanar, yerine yedek geçer.', 'Each day with proof holds 1 point; at the end 15 points move to your balance. Miss three days and you’re out, the held points are lost, and a spare steps in.') },
+        { t: T('Geliştirici bırakırsa sen kaybetmezsin', 'If the developer quits, you don’t lose'), p: T('Test geliştirici yüzünden biterse emanetindeki puanlar yanmaz; testi bitirmiş gibi 15 puanın tam ödenir.', 'If a test ends because of the developer, your held points aren’t lost; you get the full 15 points as if you had finished.') },
+        { t: T('Uygulama kaybolursa test durur', 'If the app disappears, the test pauses'), p: T('Play bağlantısını her gün kontrol ederiz. Uygulama açılmıyorsa test durur, o günler kaçırılmış sayılmaz. 7 günde düzelmezse test kapanır ve herkes emanetini alır.', 'We check the Play link every day. If the app won’t open, the test pauses and those days don’t count as missed. If it isn’t fixed in 7 days, the test closes and everyone gets their held points.') },
+        { t: T('Unutmayasın diye hatırlatırız', 'We remind you so you don’t forget'), p: T('Seçtiğin saatte e-posta gelir. Kanıtı yüklemediysen akşam bir kez daha.', 'An email arrives at the time you pick, and once more in the evening if you haven’t uploaded proof.') }
+      ],
+      cats: CATS.map((label0, i) => ({ label: C(label0), on: S.cat === i ? 'true' : 'false', go: () => this.setState({ cat: i }), st: S.cat === i ? 'background:#0A1220;color:#F2F4F1;border:1px solid #0A1220' : 'background:transparent;color:#0A1220;border:1px solid rgba(10,18,32,.25)' })),
+      comm,
+      drOpen: S.dr >= 0, closeDr: () => this.setState({ dr: -1 }), ap,
+      joinNo: !joinedNow && ap0.t < 15, joinYes: joinedNow, joinFull: !joinedNow && ap0.t >= 15, consent: S.consent, consentWarn: S.consentWarn,
+      toggleConsent: () => this.setState({ consent: !S.consent, consentWarn: false }),
+      joinSt: S.consent ? '' : 'opacity:.55',
+      join: () => { if (!member) { this.go('katil'); return; } if (!S.consent) { this.setState({ consentWarn: true }); return; } this.setState({ joined: { ...S.joined, [S.dr]: true }, consent: false }); },
+      goTestClose: () => this.go('test'),
+      addSteps, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4,
+      vIdle: S.v === 'idle', vBusy: S.v === 'busy', vOk: S.v === 'ok',
+      verify: () => { this.setState({ v: 'busy' }); this._v = setTimeout(() => this.setState({ v: 'ok' }), 1600); },
+      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText('ERKAM-7F3K'); } catch (e) {} this.setState({ copied: true }); },
+      copyLabel: S.copied ? T('Kopyalandı', 'Copied') : T('Kopyala', 'Copy'),
+      notSent: !S.sent, sent: S.sent, seats: Math.floor(S.puan / 15), seatsMsg: T('Puanın şimdilik ' + Math.floor(S.puan / 15) + ' kayıt yerine yetiyor. Uygulaman yine de vitrine çıkar; sen başkalarını test edip puan kazandıkça yeni yerler açılır. 15 kayıt dolunca 14 gün başlar.', 'For now your points cover ' + Math.floor(S.puan / 15) + ' sign-up places. Your app still goes on show; as you test others and earn points, more places open. The 14 days start once 15 sign up.'),
+      rulesOk: S.rulesOk, toggleRules: () => this.setState({ rulesOk: !S.rulesOk }),
+      showNav: !S.sent,
+      back: () => this.setState({ step: Math.max(1, step - 1) }), backSt: step === 1 ? 'visibility:hidden' : '',
+      next: () => { if (!canNext) return; if (step === 4) { if (S.rulesOk) this.setState({ sent: true }); return; } this.setState({ step: step + 1 }); },
+      nextLabel: step === 4 ? T('Onaya gönder', 'Send for review') : T('Devam', 'Continue'),
+      nextSt: canNext && (step !== 4 || S.rulesOk) ? '' : 'opacity:.45;cursor:not-allowed',
+      mine, testers, ok, seatBar, waitBar, nx,
+      fbModal: S.fbFor >= 0, fbApp: S.fbFor >= 0 ? mineSrc[S.fbFor].n : '', closeFb: () => this.setState({ fbFor: -1 }),
+      stars: [1, 2, 3, 4, 5].map((v) => ({ on: S.stars >= v ? 'true' : 'false', aria: v + T(' yıldız', ' stars'), pick: () => this.setState({ stars: v, fbWarn: false }), bg: S.stars >= v ? 'background:#FEF3C7' : 'background:#F2F4F1', fill: S.stars >= v ? 'fill:#F5B301;stroke:#D97706' : 'fill:none;stroke:rgba(10,18,32,.35)' })),
+      tags: [['Çöküyor','Crashes'],['Yavaş','Slow'],['Görünüm bozuk','Layout broken'],['Anlaşılmıyor','Confusing'],['Yazım hatası','Typo'],['Sorun yok','No problems']].map(([a, b], i) => ({ label: T(a, b), on: S.tags[i] ? 'true' : 'false', tog: () => this.setState({ tags: { ...S.tags, [i]: !S.tags[i] } }), st: S.tags[i] ? 'background:#0A1220;color:#F2F4F1;border:1px solid #0A1220' : 'background:transparent;color:#0A1220;border:1px solid rgba(10,18,32,.25)' })),
+      fbWarn: S.fbWarn, fbSendSt: S.stars ? '' : 'opacity:.55',
+      sendFb: () => { if (!S.stars) { this.setState({ fbWarn: true }); return; } this.setState({ fb: { ...S.fb, [S.fbFor]: 'done' }, fbFor: -1 }); },
+      apModal: S.apOpen, closeAppeal: () => this.setState({ apOpen: false }), sendAppeal: () => this.setState({ apOpen: false, apSent: true }),
+      sumOpen: S.sumOpen, openSum: () => this.setState({ sumOpen: true }), closeSum: () => this.setState({ sumOpen: false, qCopied: -1 }),
+      sumStats: [[T('Testçi', 'Testers'), '15'], [T('Gün', 'Days'), '14'], [T('Kanıt', 'Proofs'), '203'], [T('Geri bildirim', 'Feedback'), '31']].map(([k, v]) => ({ k, v })),
+      sumQA: (en ? [["How did you recruit testers?", "Through Erkam İmece, a mutual testing community. 15 people joined voluntarily; each opened the app daily for 14 days and uploaded proof."], ["How did testers use the app?", "About 9 minutes a day on average. The counter screen and night lock were used most; 14 of 15 testers finished all 14 days and a spare replaced the one who dropped out."], ["What did you change based on feedback?", "Fixed the counter double-counting on Shorts (version 1.2) and added “remind me in 5 minutes” to the break screen (version 1.3)."]] : [["Testçileri nasıl buldun?", "Erkam İmece adlı karşılıklı test topluluğundan. 15 kişi gönüllü olarak katıldı; her biri 14 gün boyunca uygulamayı her gün açtı ve kanıt yükledi."], ["Testçiler uygulamayı nasıl kullandı?", "Ortalama günde 9 dakika. En çok sayaç ekranı ve gece kilidi kullanıldı; 15 kişiden 14’ü 14 günü tamamladı, bırakan 1 kişinin yerine yedek geçti."], ["Geri bildirimlerle neyi değiştirdin?", "Sayacın Shorts’ta iki kez saydığı hata düzeltildi (sürüm 1.2), mola ekranına “5 dakika sonra hatırlat” eklendi (sürüm 1.3)."]]).map(([q, a], i) => ({ q, a, copyL: S.qCopied === i ? T('Kopyalandı', 'Copied') : T('Cevabı kopyala', 'Copy answer'), copy: () => { try { navigator.clipboard && navigator.clipboard.writeText(a); } catch (e) {} this.setState({ qCopied: i }); } })),
+      sumFb: [[9, T('Sayaç Shorts’ta iki kez sayıyordu', 'The counter double-counted on Shorts'), 1], [7, T('Enik çok tatlı, mola vermeye teşvik ediyor', 'The puppy is lovely and encourages breaks'), 2], [5, T('Gece kilidinin saati ayarlanabilsin', 'Let me set the night lock time'), 0], [3, T('İlk açılıştaki izin ekranı kafa karıştırıcı', 'The first-launch permission screen is confusing'), 0]].map(([n, t, s]) => ({ n, t, s: s === 1 ? T('Düzeltildi', 'Fixed') : (s === 2 ? T('Övgü', 'Praise') : T('Açık', 'Open')), ss: s === 1 ? 'color:#047857' : (s === 2 ? 'color:#7A5300' : 'color:rgba(10,18,32,.55)'), st: s === 1 ? 'background:#ECFDF5;color:#047857' : (s === 2 ? 'background:#FBF3DD;color:#7A5300' : 'background:#F2F4F1;color:#0A1220') })),
+      delIdle: S.del === 'idle', delAsk: S.del === 'ask', delDone: S.del === 'done', askDel: () => this.setState({ del: 'ask' }), cancelDel: () => this.setState({ del: 'idle' }), confirmDel: () => this.setState({ del: 'done' }),
+      proofOpen: S.proof >= 0, pf: pfSrc, pfSub: pfSrc.n + T(' · ' + pfSrc.day + '. gün', ' · day ' + pfSrc.day), noShot: !S.shot, hasShot: S.shot, closeProof: () => this.setState({ proof: -1 }), pickShot: () => this.setState({ shot: true }), sendSt: S.shot ? '' : 'opacity:.5;cursor:not-allowed', sendProof: () => { if (!S.shot) return; this.setState({ checked: { ...S.checked, [S.proof]: true }, proof: -1, shot: false }); },
+      remOnA: S.rem ? 'true' : 'false', toggleRem: () => this.setState({ rem: !S.rem }), remTrack: S.rem ? 'background:#10B981' : 'background:rgba(10,18,32,.2)', remKnob: S.rem ? 'left:25px' : 'left:3px', remDim: S.rem ? '' : 'opacity:.45;pointer-events:none',
+      rem2A: S.rem2 ? 'true' : 'false', toggleRem2: () => this.setState({ rem2: !S.rem2 }), rem2Track: S.rem2 ? 'background:#10B981' : 'background:rgba(10,18,32,.2)', rem2Knob: S.rem2 ? 'left:25px' : 'left:3px',
+      hours: ['19.00', '20.00', '21.00'].map((label, i) => ({ label, on: S.hour === i ? 'true' : 'false', go: () => this.setState({ hour: i }), st: S.hour === i ? 'background:#0A1220;color:#F2F4F1;border:1px solid #0A1220' : 'background:transparent;color:#0A1220;border:1px solid rgba(10,18,32,.25)' })),
+      seatNote: T((15 - ok) + ' kayıt daha gerekiyor. 15 olunca 14 gün herkes için aynı gün başlar ve testçilere e-posta gider.', (15 - ok) + ' more sign-ups needed. At 15, the 14 days start the same day for everyone and testers get an email.')
+    };
+  }
+}
+</script>
+</body>
+</html>

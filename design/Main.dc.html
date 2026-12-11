@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Erkam ana sayfa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Dancing+Script:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F1}
+a{color:inherit;text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn:hover{background:#34D399 !important;color:#0A1220 !important}
+.app{color:#0A1220;transition:background .25s,color .25s}
+.app:hover{background:#07493A;color:#F2F4F1}
+.field{background:transparent;border:0;border-bottom:1.5px solid rgba(242,244,241,.55);color:#F2F4F1;font:400 20px/1.4 'Source Serif 4',Georgia,serif;padding:12px 0;width:100%;box-sizing:border-box;border-radius:0}
+.field::placeholder{color:rgba(242,244,241,.62)}
+select.field option{color:#0A1220;background:#F2F4F1}
+a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D399;outline-offset:4px}
+.rec{animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.intro{position:fixed;inset:0;z-index:100;background:#07493A;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.intro.out{animation:introOut .6s ease 3.2s forwards}
+.mk{opacity:0;transform-box:fill-box;transform-origin:center;animation:mkIn .6s cubic-bezier(.2,.8,.2,1) .1s forwards,mkMove .6s cubic-bezier(.6,0,.2,1) .8s forwards;transform:translateX(175px) scale(.6)}
+.pen{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:pen 1.8s cubic-bezier(.45,.1,.45,1) 1.15s forwards}
+.ink{fill:transparent;stroke:#F2F4F1;stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.9s cubic-bezier(.45,.1,.45,1) 1.1s forwards,fillIn .5s ease 2.6s forwards}
+@keyframes mkIn{to{opacity:1;transform:translateX(175px) scale(1)}}
+@keyframes mkMove{from{opacity:1;transform:translateX(175px) scale(1)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes pen{to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillIn{to{fill:#F2F4F1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;height:60px;padding:0 22px 0 18px;border-radius:999px;background:#F2F4F1;color:#0A1220;border:1px solid rgba(10,18,32,.08);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;box-shadow:0 12px 32px rgba(10,18,32,.28),0 2px 6px rgba(10,18,32,.12);transition:background .2s}
+.wa:hover{background:#FFFFFF}
+.lng{border:0;cursor:pointer;height:36px;min-width:44px;padding:0 10px;border-radius:999px;font:600 15px 'Bricolage Grotesque',sans-serif}
+@container (max-width:760px){.wa{width:60px;padding:0;justify-content:center}.wa-label{display:none}}
+.abtn:hover{border-color:rgba(242,244,241,.6) !important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cm-back{animation:fd .25s ease both}
+.cm-card{animation:cmu .45s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes cmu{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.okc{animation:cmu .5s cubic-bezier(.2,.9,.25,1.1) both}
+.okr{stroke-dasharray:239;stroke-dashoffset:239;animation:okd .7s cubic-bezier(.6,0,.2,1) .1s forwards}
+.okp{stroke-dasharray:60;stroke-dashoffset:60;animation:okd .45s cubic-bezier(.6,0,.2,1) .7s forwards}
+@keyframes okd{to{stroke-dashoffset:0}}
+.dr{animation:drin .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes drin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.dr-back{animation:fd .25s ease both}
+.faqa{animation:fd .3s ease both}
+.ck{animation:cmu .5s cubic-bezier(.2,.9,.25,1.1) .6s both}
+@container (max-width:600px){.wa-up{bottom:290px !important}.ck{left:12px !important;bottom:12px !important;width:calc(100% - 24px) !important}}
+.gbtn:hover{box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(-1px)}
+.lgbtn:hover{text-decoration:underline;text-underline-offset:6px}
+.mi{display:flex;align-items:center;width:100%;box-sizing:border-box;height:46px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#F2F4F1;font:500 16px 'Bricolage Grotesque',sans-serif;text-align:left;cursor:pointer;text-decoration:none}
+.mi:hover{background:rgba(242,244,241,.07)}
+.lg-back{animation:fd .25s ease both}
+.lg-card{animation:pop .45s cubic-bezier(.2,.9,.25,1.1) both}
+.pop{animation:fd .2s ease both}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.97)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@container (max-width:480px){.nav-cta{display:none !important}.lg-label{display:none}}
+@container (max-width:760px){.nav-links{display:none !important}.vf-note{display:none}}
+@keyframes vin{to{transform:rotate(360deg)}}.vinyl{animation:vin 9s linear infinite}.app:hover .app-ic{transform:translateY(-3px) rotate(-3deg)}.app-ic{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}.app{transition:none}.vinyl{animation:none}.app-ic{transition:none}}
+</style>
+</helmet>
+<div style="position:relative;container-type:inline-size;width:100%;max-width:1440px;margin:0 auto;background:#F2F4F1;color:#0A1220;font-family:'Source Serif 4',Georgia,serif">
+<sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
+  <div class="{{introCls}}" aria-hidden="true">
+    <sc-if value="{{introPlay}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 480 150" style="width:min(560px,84vw);height:auto;overflow:visible">
+      <defs><clipPath id="penClip"><rect class="pen" x="108" y="0" width="380" height="150"></rect></clipPath></defs>
+      <image class="mk" href="/_blob/1f2907e57cecfee8a423f9f2b07cb153" x="18" y="47" width="72" height="72"></image>
+      <g clip-path="url(#penClip)"><text class="ink" x="112" y="112" style="font-family:'Dancing Script',cursive;font-weight:700;font-size:118px">erkam</text></g>
+    </svg></sc-if>
+  </div>
+</sc-if>
+<sc-if value="{{loginOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="lg-back" style="position:absolute;inset:0;z-index:90;background:rgba(5,10,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+    <div class="lg-card" role="dialog" aria-modal="true" aria-labelledby="lg-title" style="position:absolute;left:50%;top:clamp(80px,9cqw,120px);width:min(460px,calc(100% - 32px));transform:translateX(-50%);box-sizing:border-box;padding:clamp(28px,3cqw,40px);border-radius:20px;background:linear-gradient(180deg,#10233C 0%,#0B1628 100%);border:1px solid rgba(52,211,153,.25);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;color:#F2F4F1;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;left:50%;top:-140px;width:320px;height:320px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),rgba(16,185,129,0) 65%)"></div>
+      <button type="button" onClick="{{closeLogin}}" aria-label="{{t.lgClose}}" style="position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:rgba(242,244,241,.7);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:16px;display:block;box-shadow:0 12px 30px rgba(16,185,129,.35)">
+        <h2 id="lg-title" style="margin:22px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:600;letter-spacing:-0.025em;line-height:1.1">{{t.lgTitle}}</h2>
+        <p style="margin:8px 0 0;font-size:18px;line-height:1.5;color:rgba(242,244,241,.72)">{{t.lgSub}}</p>
+      </div>
+      <ul style="position:relative;margin:26px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+        <li style="display:flex;gap:12px;font-size:17px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{t.lgB1}}</span></li>
+        <li style="display:flex;gap:12px;font-size:17px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{t.lgB2}}</span></li>
+        <li style="display:flex;gap:12px;font-size:17px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{t.lgB3}}</span></li>
+      </ul>
+      <button class="gbtn" type="button" onClick="{{signIn}}" style="position:relative;margin-top:28px;width:100%;height:56px;border:0;border-radius:999px;background:#FFFFFF;color:#1F1F1F;display:flex;align-items:center;justify-content:center;gap:12px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer;transition:box-shadow .2s,transform .2s"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>{{t.lgG}}</button>
+      <div aria-hidden="true" style="position:relative;margin:18px 0 0;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(242,244,241,.55)"><span style="flex:1;height:1px;background:rgba(242,244,241,.15)"></span>{{t.lgOr}}<span style="flex:1;height:1px;background:rgba(242,244,241,.15)"></span></div>
+      <sc-if value="{{lgNotSent}}" hint-placeholder-val="{{ true }}"><form onSubmit="{{sendLink}}" style="position:relative;margin-top:14px;display:flex;flex-direction:column;gap:10px">
+        <label for="lgmail" style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:500;color:rgba(242,244,241,.85)">{{t.lgMail}}</label>
+        <input id="lgmail" type="email" autocomplete="email" required placeholder="ornek@gmail.com" style="height:52px;padding:0 18px;border-radius:14px;border:1px solid rgba(242,244,241,.25);background:rgba(10,18,32,.55);color:#F2F4F1;font:400 17px 'Source Serif 4',Georgia,serif;box-sizing:border-box;width:100%">
+        <button type="submit" style="height:52px;border:1.5px solid rgba(242,244,241,.4);border-radius:999px;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{t.lgSend}}</button>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:rgba(242,244,241,.6)">{{t.lgMailNote}}</p>
+      </form></sc-if>
+      <sc-if value="{{lgSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(52,211,153,.12);color:#A7F3D0;font-size:16px;line-height:1.5">{{t.lgSentP}}</div></sc-if>
+      <p style="position:relative;margin:18px 0 0;font-size:14px;line-height:1.55;color:rgba(242,244,241,.6);text-align:center">{{t.lgTerms1}} <a href="#" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms2}}</a> {{t.lgTerms3}} <a href="#" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms4}}</a> {{t.lgTerms5}}</p>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="dr-back" onClick="{{closeDrawer}}" style="position:fixed;inset:0;z-index:92;background:rgba(4,7,13,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)"></div>
+  <aside class="dr" role="dialog" aria-modal="true" aria-labelledby="dr-title" style="position:fixed;top:0;right:0;bottom:0;z-index:93;width:min(520px,100%);overflow:auto;background:#0B1424;color:#F2F4F1;box-shadow:-30px 0 80px rgba(0,0,0,.5);box-sizing:border-box;padding:clamp(24px,3vw,40px)">
+    <button type="button" onClick="{{closeDrawer}}" aria-label="{{t.dClose}}" style="position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(242,244,241,.06);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="display:flex;align-items:center;gap:18px;padding-right:48px"><img src="{{app.icon}}" alt="" width="84" height="84" style="flex:none;width:84px;height:84px;border-radius:23%;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)"><span style="display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(52,211,153,.12);color:#6EE7B7;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#34D399"></span>{{app.state}}</span></div>
+    <h2 id="dr-title" style="margin:20px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,4.5vw,56px);font-weight:600;letter-spacing:-0.035em;line-height:1">{{app.name}}</h2>
+    <p style="margin:12px 0 0;font-size:19px;line-height:1.55;color:rgba(242,244,241,.78)">{{app.text}}</p>
+    <div style="margin:32px auto 0;width:232px;height:470px;border-radius:40px;padding:10px;background:linear-gradient(160deg,#2A3346,#0A0F18);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08);box-sizing:border-box">
+      <div style="position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:{{app.screen}};font-family:'Bricolage Grotesque',sans-serif">
+        <div style="position:absolute;left:50%;top:10px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#000;z-index:2"></div>
+        <sc-if value="{{app.s0}}" hint-placeholder-val="{{ true }}">
+          <div style="padding:50px 18px 0;color:#F7E7C9;text-align:center">
+            <div style="font-size:12px;opacity:.6">Şimdi çalıyor</div>
+            <div class="vinyl" style="margin:22px auto 0;width:150px;height:150px;border-radius:50%;background:repeating-radial-gradient(circle,#15100A 0 2px,#221A10 2px 4px);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.5)"><img src="{{app.icon}}" alt="" style="width:62px;height:62px;border-radius:50%"></div>
+            <div style="margin-top:26px;font-size:18px;font-weight:700;color:#FFF5E2">Hicaz Taksim</div>
+            <div style="margin-top:4px;font-size:12px;opacity:.6">Ney · Kaydedildi</div>
+            <div style="margin:22px 4px 0;height:4px;border-radius:2px;background:rgba(247,231,201,.18)"><div style="width:42%;height:100%;border-radius:2px;background:#EDAB4A"></div></div>
+            <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:10px;opacity:.55"><span>1:48</span><span>4:12</span></div>
+            <div style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:28px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F7E7C9" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12L18 6v12z"/></svg><span style="width:54px;height:54px;border-radius:50%;background:#EDAB4A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1206" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#F7E7C9" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s1}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:42px 12px 0;color:#F1F1F1">
+            <div style="display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700"><img src="{{app.icon}}" alt="" style="width:22px;height:22px;border-radius:6px">Temâşâ</div>
+            <div style="margin-top:12px;display:flex;gap:6px;font-size:10px;font-weight:600"><span style="padding:5px 9px;border-radius:7px;background:#F1F1F1;color:#0F0F0F">Tümü</span><span style="padding:5px 9px;border-radius:7px;background:#272727">Belgesel</span><span style="padding:5px 9px;border-radius:7px;background:#272727">Tarih</span></div>
+            <div style="margin-top:14px;height:104px;border-radius:12px;background:linear-gradient(135deg,#1C4F4A,#0B2522);position:relative"><span style="position:absolute;right:7px;bottom:7px;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.8);font-size:9px">18:24</span></div>
+            <div style="margin-top:9px;display:flex;gap:8px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#22C3B3"></span><span style="font-size:11px;line-height:1.35">Selçuklu kervansaraylarını gezdik<br><span style="opacity:.55">Yol Notları · 2 gün önce</span></span></div>
+            <div style="margin-top:14px;height:104px;border-radius:12px;background:linear-gradient(135deg,#4A3A1C,#1E170B);position:relative"><span style="position:absolute;right:7px;bottom:7px;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.8);font-size:9px">42:10</span></div>
+            <div style="margin-top:9px;display:flex;gap:8px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#EDAB4A"></span><span style="font-size:11px;line-height:1.35">Eski bir saati baştan yapmak<br><span style="opacity:.55">Atölye · 1 hafta önce</span></span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s2}}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;inset:0;padding:48px 14px 0;color:#EDE3CC;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#E2C383"><img src="{{app.icon}}" alt="" style="width:24px;height:24px;border-radius:7px">Cezerî</div>
+            <div style="margin-top:22px;align-self:flex-end;max-width:78%;padding:9px 12px;border-radius:14px 14px 4px 14px;background:#2A2416;font-size:12px;line-height:1.4">Babama akşam geliyorum yaz</div>
+            <div style="margin-top:10px;max-width:84%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#151B26;border:1px solid rgba(201,164,92,.25);font-size:12px;line-height:1.4">Babana WhatsApp’tan “Akşam geliyorum” yazayım mı?</div>
+            <div style="margin-top:10px;align-self:flex-end;padding:9px 12px;border-radius:14px 14px 4px 14px;background:#2A2416;font-size:12px">Evet</div>
+            <div style="margin-top:10px;max-width:84%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#151B26;border:1px solid rgba(201,164,92,.25);font-size:12px;line-height:1.4">Gönderdim.</div>
+            <div style="margin-top:auto;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8FE0D8,#3FA7A0 55%,#1F6E69);box-shadow:0 0 0 6px rgba(201,164,92,.18),0 0 0 12px rgba(201,164,92,.08);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span style="font-size:11px;opacity:.6">Dinliyorum</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s3}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:44px 0 0;color:#14213D">
+            <div style="padding:0 14px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:20px;font-weight:700;color:#2D5BE3">Peyk</span><span style="width:26px;height:26px;border-radius:50%;background:#EEF2FD"></span></div>
+            <div style="margin:12px 14px 6px;height:30px;border-radius:10px;background:#F1F3F8"></div>
+            <div style="display:flex;flex-direction:column">
+              <div style="display:flex;gap:10px;align-items:center;padding:9px 14px"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#2EC4B6"></span><span style="flex:1;min-width:0;font-size:12px;line-height:1.35"><b>Aile</b><br><span style="color:#6B7590">Annem: Akşama geliyor musun?</span></span><span style="flex:none;width:18px;height:18px;border-radius:50%;background:#2D5BE3;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center">3</span></div>
+              <div style="display:flex;gap:10px;align-items:center;padding:9px 14px"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#E8A317"></span><span style="flex:1;min-width:0;font-size:12px;line-height:1.35"><b>Ahmet</b><br><span style="color:#6B7590">Sesli mesaj · 0:24</span></span></div>
+              <div style="display:flex;gap:10px;align-items:center;padding:9px 14px"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:#2D5BE3"></span><span style="flex:1;min-width:0;font-size:12px;line-height:1.35"><b>Sınıf grubu</b><br><span style="color:#6B7590">Anket: Cuma mı, cumartesi mi?</span></span></div>
+              <div style="margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#EEF2FD;font-size:11px;line-height:1.4;color:#24407F"><b>Peyk Asistan</b><br>Sen yokken Aile’de 3 mesaj geldi: akşam yemeği 8’de.</div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s4}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:48px 14px 0;color:#F5EFE2">
+            <div style="font-size:11px;opacity:.7">Ramazan hatmi</div>
+            <div style="margin-top:2px;font-size:20px;font-weight:700">18 / 30 cüz okundu</div>
+            <div style="margin-top:12px;height:6px;border-radius:3px;background:rgba(245,239,226,.2)"><div style="width:60%;height:100%;border-radius:3px;background:#2BA39A"></div></div>
+            <div style="margin-top:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{juzCells}}" as="j" hint-placeholder-count="30"><span style="height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;{{j.st}}">{{j.n}}</span></sc-for></div>
+            <div style="margin-top:14px;display:flex;gap:10px;font-size:9.5px;opacity:.8"><span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#2BA39A"></span> Okundu</span><span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#F5EFE2"></span> Alındı</span><span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;border:1px solid rgba(245,239,226,.4)"></span> Boş</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s6}}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;inset:0;padding:42px 12px 0;color:#E6ECF5;display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><span style="display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;letter-spacing:.04em;color:#34D399"><img src="{{app.icon}}" alt="" style="width:22px;height:22px;border-radius:6px">ERKAM</span><span style="display:flex;gap:8px;opacity:.7"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span></div>
+            <div style="font-size:11px;font-weight:600;opacity:.55;padding:0 4px">Şûra</div>
+            <div style="padding:10px 11px;border-radius:14px;background:#132238;font-size:10.5px;line-height:1.45"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span style="width:18px;height:18px;border-radius:50%;background:#1F6F56"></span><b style="font-size:10.5px">@erkam</b><span style="margin-left:auto;font-size:9px;padding:2px 6px;border-radius:6px;background:rgba(52,211,153,.15);color:#6EE7B7">İlim</span></div>Termux’ta ilk Python betiğini çalıştırdın mı? Suffe’de yeni ders var.<div style="margin-top:6px;font-size:9.5px;opacity:.6">#siber · 24 tasdik</div></div>
+            <div style="padding:10px 11px;border-radius:14px;background:#132238;font-size:10.5px;line-height:1.45"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span style="width:18px;height:18px;border-radius:50%;background:#3B4A6B"></span><b style="font-size:10.5px">@yoldas</b><span style="margin-left:auto;font-size:9px;padding:2px 6px;border-radius:6px;background:rgba(245,196,81,.15);color:#F5D27A">Adap</span></div>Bildiğini paylaşmak da bir infak.<div style="margin-top:6px;font-size:9.5px;opacity:.6">#adap · 11 tasdik</div></div>
+            <div style="padding:10px 11px;border-radius:14px;background:#132238;font-size:10.5px;line-height:1.45"><div style="font-size:9px;opacity:.6;margin-bottom:4px">Suffe · yeni ders</div><b>Sızma Testi Temelleri</b><div style="margin-top:7px;height:4px;border-radius:2px;background:rgba(230,236,245,.12)"><div style="width:35%;height:100%;border-radius:2px;background:#34D399"></div></div><div style="margin-top:5px;font-size:9.5px;opacity:.6">12 dk · %35 okundu</div></div>
+            <div style="margin-top:auto;margin-bottom:12px;display:flex;align-items:center;justify-content:space-around;height:44px;border-radius:22px;background:#132238;font-size:9px;opacity:.95"><span>Şûra</span><span>Suffe</span><span style="width:34px;height:34px;margin-top:-14px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A1220" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Mesaj</span><span>Profil</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{app.s5}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:52px 16px 0;color:#ECEEF3;text-align:center">
+            <div style="font-size:12px;opacity:.6">Bugün</div>
+            <div style="margin:18px auto 0;width:160px;height:160px;border-radius:50%;background:conic-gradient(#F0B35A 0 68%,rgba(236,238,243,.1) 68% 100%);display:flex;align-items:center;justify-content:center"><div style="width:138px;height:138px;border-radius:50%;background:#14161C;display:flex;align-items:center;justify-content:center"><img src="{{app.icon}}" alt="" style="width:96px;height:96px;border-radius:50%"></div></div>
+            <div style="margin-top:18px;font-size:40px;font-weight:700;letter-spacing:-0.03em;line-height:1">34</div>
+            <div style="margin-top:4px;font-size:12px;opacity:.65">kısa video · sınırın 50</div>
+            <div style="margin:18px 6px 0;padding:10px 12px;border-radius:12px;background:#1E2129;font-size:11px;line-height:1.4;text-align:left">Enik biraz yoruldu. 16 video daha izlersen mola vereceğiz.</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <h3 style="margin:36px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{t.dFeat}}</h3>
+    <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{appFeats}}" as="f" hint-placeholder-count="3"><li style="display:flex;gap:12px;font-size:18px;line-height:1.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{f.t}}</span></li></sc-for>
+    </ul>
+    <dl style="margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border-radius:14px;overflow:hidden;background:rgba(242,244,241,.1)">
+      <sc-for list="{{appInfo}}" as="m" hint-placeholder-count="3"><div style="padding:14px 14px 16px;background:#0D1A2C"><dt style="font-size:13px;color:rgba(242,244,241,.6)">{{m.k}}</dt><dd style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;line-height:1.3">{{m.v}}</dd></div></sc-for>
+    </dl>
+    <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px">
+      <sc-if value="{{app.test}}" hint-placeholder-val="{{ true }}"><a class="btn" href="Imece.dc.html" style="display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;transition:background .2s">{{t.dTest}}</a></sc-if>
+      <sc-if value="{{app.notTest}}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:999px;border:1px solid rgba(242,244,241,.2);color:rgba(242,244,241,.7);font-family:'Bricolage Grotesque',sans-serif;font-size:16px">{{t.dSoon}}</span></sc-if>
+    </div>
+  </aside>
+</sc-if>
+<sc-if value="{{ckOn}}" hint-placeholder-val="{{ false }}">
+  <div class="ck" role="dialog" aria-labelledby="ck-t" style="position:fixed;left:20px;bottom:20px;z-index:80;width:min(440px,calc(100% - 40px));box-sizing:border-box;padding:22px;border-radius:18px;background:#0F1B30;color:#F2F4F1;border:1px solid rgba(242,244,241,.12);box-shadow:0 30px 80px rgba(0,0,0,.45)">
+    <div style="display:flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><circle cx="8.5" cy="11" r="1" fill="#F5C451"/><circle cx="12" cy="16" r="1" fill="#F5C451"/><circle cx="15.5" cy="13" r="1" fill="#F5C451"/></svg><h2 id="ck-t" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600">{{t.ckT}}</h2></div>
+    <p style="margin:10px 0 0;font-size:15.5px;line-height:1.55;color:rgba(242,244,241,.78)">{{t.ckP}} <a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:3px;color:#6EE7B7">{{t.ckPol}}</a></p>
+    <sc-if value="{{ckSetOpen}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:14px;border-top:1px solid rgba(242,244,241,.1)">
+        <sc-for list="{{ckRows}}" as="c" hint-placeholder-count="3"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(242,244,241,.08)"><div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{c.t}}</div><div style="margin-top:2px;font-size:14px;color:rgba(242,244,241,.6)">{{c.d}}</div></div><button type="button" role="switch" aria-checked="{{c.on}}" aria-label="{{c.t}}" onClick="{{c.flip}}" style="{{c.track}}"><span style="{{c.knob}}"></span></button></div></sc-for>
+      </div>
+    </sc-if>
+    <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button type="button" onClick="{{ckAccept}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:#F2F4F1;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{ckPrimary}}</button>
+      <button type="button" onClick="{{ckNecessary}}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(242,244,241,.3);background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{t.ckNec}}</button>
+      <button type="button" onClick="{{ckToggleSet}}" aria-expanded="{{ckSetStr}}" style="height:44px;padding:0 8px;border:0;background:transparent;color:rgba(242,244,241,.75);font-family:'Bricolage Grotesque',sans-serif;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px">{{t.ckSet}}</button>
+    </div>
+  </div>
+</sc-if>
+<a class="wa {{waShift}}" href="https://www.instagram.com/erkam.app/" target="_blank" rel="noopener" aria-label="{{t.waAria}}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;display:block"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#6A3DE8"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="#fff"/></svg><span class="wa-label">{{t.wa}}</span></a>
+
+<section style="background:#07493A;color:#F2F4F1;padding:0 clamp(24px,5.2cqw,72px);overflow:hidden">
+  <nav class="nav" style="display:flex;gap:20px;align-items:center;justify-content:space-between;padding:clamp(20px,2.5cqw,36px) 0;font-family:'Bricolage Grotesque',sans-serif">
+    <a href="#top" onClick="{{replay}}" style="display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;letter-spacing:-0.02em;color:#F2F4F1"><img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;display:block;flex:none"><span>erkam</span></a>
+    <div style="display:flex;gap:20px clamp(20px,2.5cqw,36px);align-items:center;font-size:17px;font-weight:500">
+      <a class="nav-links" href="#atolye">{{t.k0}}</a>
+      <a class="nav-links" href="#uygulamalar">{{t.k1}}</a>
+      <a class="nav-links" href="Imece.dc.html">İmece</a>
+      <a class="nav-links" href="#hikaye">{{t.k2}}</a>
+      <div role="group" aria-label="{{t.lang}}" style="display:flex;gap:2px;padding:3px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)">
+        <button class="lng" type="button" aria-pressed="{{trOn}}" onClick="{{setTr}}" style="{{trStyle}}">TR</button>
+        <button class="lng" type="button" aria-pressed="{{enOn}}" onClick="{{setEn}}" style="{{enStyle}}">EN</button>
+      </div>
+      <sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}"><button type="button" class="lgbtn" onClick="{{openLogin}}" aria-label="{{t.lgIn}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 4px;border:0;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:500;cursor:pointer;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg><span class="lg-label">{{t.lgIn}}</span></button></sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><div style="position:relative">
+        <button type="button" onClick="{{toggleMenu}}" aria-label="{{t.mAcct}}" aria-expanded="{{menuOpenStr}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 4px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:rgba(10,18,32,.25);color:#F2F4F1;cursor:pointer"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700">M</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="pop" role="menu" style="position:absolute;right:0;top:56px;z-index:70;width:270px;padding:8px;border-radius:14px;background:#0F1B30;border:1px solid rgba(242,244,241,.12);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-bottom:1px solid rgba(242,244,241,.1)"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">M</span><div style="min-width:0"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;color:#F2F4F1">Mert Yılmaz</div><div style="font-size:14px;color:rgba(242,244,241,.6);overflow:hidden;text-overflow:ellipsis">mert.yilmaz@gmail.com</div></div></div>
+          <a class="mi" role="menuitem" href="Hesap.dc.html" style="font-weight:600">{{t.mAcc}}</a>
+          <a class="mi" role="menuitem" href="Hesap.dc.html">{{t.mOffers}}</a>
+          <a class="mi" role="menuitem" href="#uygulamalar">{{t.mTests}}</a>
+          <button class="mi" role="menuitem" type="button" onClick="{{signOut}}" style="color:rgba(242,244,241,.7);border-top:1px solid rgba(242,244,241,.1);border-radius:0 0 8px 8px">{{t.mOut}}</button>
+        </div></sc-if>
+      </div></sc-if>
+      <a class="btn nav-cta" href="#teklif" style="border:1.5px solid #F2F4F1;border-radius:999px;padding:12px 24px;transition:background .2s;white-space:nowrap">{{t.k3}}</a>
+    </div>
+  </nav>
+
+  <div id="top" style="display:flex;flex-wrap:wrap;gap:clamp(36px,4cqw,56px);align-items:center;padding:clamp(28px,4cqw,56px) 0 clamp(40px,5cqw,72px)">
+    <div style="flex:1 1 440px;min-width:0">
+      <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(42px,4.9cqw,70px);line-height:1.03;letter-spacing:-0.03em;max-width:640px">{{t.k4}}</h1>
+      <p style="margin:clamp(20px,2.2cqw,32px) 0 0;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;max-width:520px;color:rgba(242,244,241,.9)">{{t.k5}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:clamp(28px,2.8cqw,40px);font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600">
+        <a class="btn" href="#teklif" style="background:#F2F4F1;color:#0A1220;border-radius:999px;padding:0 36px;height:56px;display:inline-flex;align-items:center;transition:background .2s">{{t.k3}}</a>
+        <a href="#uygulamalar" style="text-decoration:underline;text-underline-offset:7px">{{t.k6}}</a>
+      </div>
+    </div>
+
+    <div style="flex:1 1 440px;min-width:0">
+      <img src="/_blob/d71d52e81edc499a8fa0b1edecfc8ada" alt="{{t.im1}}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px">
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="container-type:inline-size;margin:0 -6px">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:300px;font-size:33cqw;line-height:.82;letter-spacing:-0.055em;white-space:nowrap;padding-bottom:clamp(14px,2cqw,28px);color:#F2F4F1">erkam</div>
+  </div>
+</section>
+
+<section id="atolye" style="background:#0A1220;color:#F2F4F1;padding:clamp(72px,9cqw,128px) clamp(24px,5.2cqw,72px)">
+  <div style="display:flex;flex-wrap:wrap;gap:32px 80px;align-items:flex-end;justify-content:space-between">
+    <h2 style="margin:0;flex:1 1 440px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.6cqw,82px);line-height:1;letter-spacing:-0.035em;max-width:820px">{{t.k7}}</h2>
+    <p style="margin:0;flex:1 1 300px;max-width:440px;font-size:clamp(19px,1.5cqw,21px);line-height:1.6;color:rgba(242,244,241,.8)">{{t.k8}}</p>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:clamp(44px,5.5cqw,80px)">
+    <figure style="margin:0;flex:1 1 300px;min-width:0"><img src="/_blob/3b0cee0977b8e9457b9f1e04bdbb4310" alt="{{t.im2}}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px"><figcaption style="margin-top:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:500">{{t.k9}}</figcaption></figure>
+    <figure style="margin:0;flex:1 1 300px;min-width:0"><img src="/_blob/4c8587856d1772811ea1a34576c0049b" alt="{{t.im3}}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px"><figcaption style="margin-top:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:500">{{t.k10}}</figcaption></figure>
+    <figure style="margin:0;flex:1 1 300px;min-width:0"><img src="/_blob/43284324925924abbb7c1620b7d1d79d" alt="{{t.im4}}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px"><figcaption style="margin-top:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:500">{{t.k11}}</figcaption></figure>
+  </div>
+
+  <h3 style="margin:clamp(64px,8cqw,112px) 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,40px);letter-spacing:-0.02em">{{t.k12}}</h3>
+  <div style="margin-top:28px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px 48px;align-items:baseline;padding:clamp(22px,2.4cqw,32px) 0;border-top:1px solid rgba(242,244,241,.2);">
+<div style="flex:1 1 240px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,38px);letter-spacing:-0.02em">{{t.k13}}</div>
+<div style="flex:2 1 320px;font-size:clamp(18px,1.5cqw,20px);line-height:1.55;color:rgba(242,244,241,.82);max-width:560px">{{t.k14}}</div>
+<div style="flex:0 0 150px;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#34D399">{{t.k19}}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 48px;align-items:baseline;padding:clamp(22px,2.4cqw,32px) 0;border-top:1px solid rgba(242,244,241,.2);">
+<div style="flex:1 1 240px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,38px);letter-spacing:-0.02em">{{t.k15}}</div>
+<div style="flex:2 1 320px;font-size:clamp(18px,1.5cqw,20px);line-height:1.55;color:rgba(242,244,241,.82);max-width:560px">{{t.k16}}</div>
+<div style="flex:0 0 150px;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#34D399">{{t.k19}}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 48px;align-items:baseline;padding:clamp(22px,2.4cqw,32px) 0;border-top:1px solid rgba(242,244,241,.2);border-bottom:1px solid rgba(242,244,241,.2);">
+<div style="flex:1 1 240px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,38px);letter-spacing:-0.02em">{{t.k17}}</div>
+<div style="flex:2 1 320px;font-size:clamp(18px,1.5cqw,20px);line-height:1.55;color:rgba(242,244,241,.82);max-width:560px">{{t.k18}}</div>
+<div style="flex:0 0 150px;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#34D399">{{t.k19}}</div></div>
+  </div>
+
+  <h3 style="margin:clamp(64px,8cqw,112px) 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,40px);letter-spacing:-0.02em">{{t.k20}}</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:36px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <div style="flex:1 1 230px;min-width:0;border-top:3px solid #10B981;padding-top:20px">
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:52px;font-weight:300;line-height:1;color:#34D399">{{s.n}}</div>
+        <div style="margin-top:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600">{{s.title}}</div>
+        <div style="margin-top:8px;font-size:19px;line-height:1.5;color:rgba(242,244,241,.8)">{{s.text}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <h3 style="margin:clamp(64px,8cqw,112px) 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,2.8cqw,40px);letter-spacing:-0.02em">{{t.faqT}}</h3>
+  <div style="margin-top:24px;max-width:900px;border-bottom:1px solid rgba(242,244,241,.2)">
+    <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+      <div style="border-top:1px solid rgba(242,244,241,.2)">
+        <button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:18px 0;border:0;background:transparent;color:#F2F4F1;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(19px,1.6cqw,22px);font-weight:600">{{q.q}}<span aria-hidden="true" style="{{q.icon}}">+</span></button>
+        <sc-if value="{{q.isOpen}}" hint-placeholder-val="{{ false }}"><p class="faqa" style="margin:0;padding:0 48px 24px 0;font-size:clamp(18px,1.5cqw,20px);line-height:1.6;color:rgba(242,244,241,.8)">{{q.a}}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="uygulamalar" style="padding:clamp(72px,9cqw,128px) clamp(24px,5.2cqw,72px) clamp(64px,8cqw,112px)">
+  <div style="display:flex;flex-wrap:wrap;gap:24px 80px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(36px,5cqw,72px)">
+    <h2 style="margin:0;flex:1 1 360px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.6cqw,82px);line-height:1;letter-spacing:-0.035em">{{t.k1}}</h2>
+    <p style="margin:0;flex:1 1 300px;max-width:440px;font-size:clamp(19px,1.5cqw,21px);line-height:1.6">{{t.k21}}</p>
+  </div>
+  <div style="border-bottom:1px solid rgba(10,18,32,.2)">
+    <sc-for list="{{apps}}" as="a" hint-placeholder-count="6">
+      <button type="button" class="app" onClick="{{a.open}}" aria-label="{{a.aria}}" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;padding:clamp(22px,2.2cqw,30px) clamp(12px,1.7cqw,24px);border:0;border-top:1px solid rgba(10,18,32,.2);background:transparent;text-align:left;font:inherit;cursor:pointer">
+        <div style="flex:1 1 300px;display:flex;align-items:center;gap:clamp(16px,1.8cqw,26px);min-width:0"><img class="app-ic" src="{{a.icon}}" alt="" width="72" height="72" style="flex:none;width:clamp(56px,5cqw,72px);height:auto;border-radius:23%;box-shadow:0 8px 22px rgba(10,18,32,.18),0 0 0 1px rgba(10,18,32,.08)"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.2cqw,60px);line-height:1.05;letter-spacing:-0.03em">{{a.name}}</span></div>
+        <div style="flex:2 1 300px;font-size:clamp(18px,1.5cqw,21px);line-height:1.5;max-width:520px">{{a.text}}</div>
+        <div style="flex:0 0 110px;display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:500">Android<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:clamp(48px,6cqw,88px)">
+    <div style="flex:1 1 380px;min-width:0;position:relative;overflow:hidden;background:#0A1220;color:#F2F4F1;border-radius:6px;padding:clamp(32px,4cqw,56px);display:flex;flex-direction:column;gap:20px;min-height:340px;box-sizing:border-box">
+      <img src="/_blob/add64220ba64eb4f3039c95acb07e7c5" alt="" aria-hidden="true" style="position:absolute;right:-60px;bottom:-60px;width:300px;height:auto;opacity:.16">
+      <div style="position:relative;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:500;color:rgba(242,244,241,.78)">{{t.k22}}</div>
+      <h3 style="position:relative;margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4cqw,56px);line-height:1;letter-spacing:-0.03em;max-width:460px">{{t.k23}}</h3>
+      <p style="position:relative;margin:0;font-size:clamp(18px,1.5cqw,21px);line-height:1.55;max-width:440px;color:rgba(242,244,241,.78)">{{t.k24}}</p>
+      <div style="position:relative;margin-top:auto;padding-top:8px"><a class="btn" href="Imece.dc.html" style="display:inline-flex;align-items:center;height:56px;padding:0 34px;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;transition:background .2s">{{t.k23}}</a></div>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;position:relative;overflow:hidden;background:#10B981;color:#0A1220;border-radius:6px;padding:clamp(32px,4cqw,56px);display:flex;flex-direction:column;gap:20px;min-height:340px;box-sizing:border-box">
+      <div aria-hidden="true" style="position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(10,18,32,.18)"></div><div aria-hidden="true" style="position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;border:1.5px solid rgba(10,18,32,.18)"></div>
+      <div style="position:relative;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:500;color:rgba(10,18,32,.8)">{{t.k25}}</div>
+      <h3 style="position:relative;margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4cqw,56px);line-height:1;letter-spacing:-0.03em;max-width:460px">{{t.k26}}</h3>
+      <p style="position:relative;margin:0;font-size:clamp(18px,1.5cqw,21px);line-height:1.55;max-width:440px;color:rgba(10,18,32,.8)">{{t.k27}}</p>
+      <div style="position:relative;margin-top:auto;padding-top:8px"><a class="btn" href="mailto:erkamsocialmedya@gmail.com?subject=Destek%20olmak%20istiyorum" style="display:inline-flex;align-items:center;height:56px;padding:0 34px;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;transition:background .2s">{{t.k26}}</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="hikaye" style="background:#10B981;color:#0A1220;padding:clamp(64px,8cqw,112px) clamp(24px,5.2cqw,72px)">
+  <div style="display:flex;flex-wrap:wrap;gap:40px 96px;align-items:center">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.6cqw,82px);line-height:1;letter-spacing:-0.035em">{{t.k28}}</h2>
+      <p style="margin:clamp(20px,2.2cqw,32px) 0 0;font-size:clamp(19px,1.6cqw,23px);line-height:1.55;max-width:540px">{{t.k29}}</p>
+    </div>
+    <div aria-hidden="true" style="flex:1 1 280px;min-width:0;display:flex;justify-content:center;color:#0A1220"><img src="/_blob/ccbd84ff018d01e7643ce1cf8e78fcda" alt="" style="width:min(260px,62%);height:auto;display:block"></div>
+  </div>
+</section>
+
+<section id="teklif" style="background:#07493A;color:#F2F4F1;padding:clamp(72px,9cqw,128px) clamp(24px,5.2cqw,72px)">
+  <div style="display:flex;flex-wrap:wrap;gap:48px 96px">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.6cqw,82px);line-height:1;letter-spacing:-0.035em">{{t.k30}}</h2>
+      <p style="margin:clamp(20px,2.2cqw,32px) 0 0;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;max-width:460px;color:rgba(242,244,241,.9)">{{t.k31}}</p>
+    </div>
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div class="okc" role="status" style="flex:1 1 380px;min-width:0;max-width:620px;padding:clamp(28px,3cqw,44px);border-radius:20px;background:rgba(10,18,32,.35);border:1px solid rgba(242,244,241,.16);box-sizing:border-box">
+        <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle class="okr" cx="42" cy="42" r="38" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round"/><path class="okp" d="M26 43l11 11 21-23" fill="none" stroke="#F2F4F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 style="margin:24px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,3cqw,42px);font-weight:600;letter-spacing:-0.025em;line-height:1.05">{{t.okT}}</h3>
+        <p style="margin:12px 0 0;font-size:clamp(18px,1.5cqw,20px);line-height:1.55;color:rgba(242,244,241,.85);max-width:460px">{{t.okP}}</p>
+        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn" href="#uygulamalar" style="display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:999px;background:#F2F4F1;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;transition:background .2s">{{t.okA}}</a>
+          <button type="button" onClick="{{resetOffer}}" style="height:54px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(242,244,241,.5);background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{t.okB}}</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><form onSubmit="{{sendOffer}}" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:26px;max-width:620px">
+      <div><label for="ad" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:rgba(242,244,241,.9)">{{t.k32}}</label><input id="ad" class="field" type="text" autocomplete="name"></div>
+      <div><label for="iletisim" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:rgba(242,244,241,.9)">{{t.k33}}</label><input id="iletisim" class="field" type="email" autocomplete="email"></div>
+      <div><label for="tur" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:rgba(242,244,241,.9)">{{t.k34}}</label><select id="tur" class="field"><option>{{t.o1}}</option><option>{{t.o2}}</option><option>{{t.o3}}</option><option>{{t.k39}}</option></select></div>
+      <div><label for="tarih" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:rgba(242,244,241,.9)">{{t.k35}}</label><input id="tarih" class="field" type="text" placeholder="{{t.k40}}"></div>
+      <div><label for="anlat" style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:rgba(242,244,241,.9)">{{t.k36}}</label><textarea id="anlat" class="field" rows="4" placeholder="{{t.k41}}"></textarea></div>
+      <div><button class="btn" type="submit" style="border:0;cursor:pointer;background:#F2F4F1;color:#0A1220;border-radius:999px;height:60px;padding:0 44px;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600;transition:background .2s">{{t.k3}}</button></div>
+    </form></sc-if>
+  </div>
+</section>
+
+<footer style="background:#0A1220;color:#F2F4F1;padding:48px clamp(24px,5.2cqw,72px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;font-family:'Bricolage Grotesque',sans-serif">
+  <div style="display:flex;align-items:center;gap:12px;font-size:36px;font-weight:800;letter-spacing:-0.04em"><span style="color:#10B981;display:flex"><img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:12px;display:block;flex:none"></span>erkam</div>
+  <div style="font-size:17px;color:rgba(242,244,241,.8)"><a href="mailto:erkamsocialmedya@gmail.com" style="text-decoration:underline;text-underline-offset:5px">erkamsocialmedya@gmail.com</a></div>
+  <div style="font-size:17px;color:rgba(242,244,241,.8)">© 2026 Erkam</div>
+
+  <div style="flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:24px;margin-top:8px;border-top:1px solid rgba(242,244,241,.12);font-size:15px;color:rgba(242,244,241,.7)"><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg1}}</a><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg2}}</a><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg3}}</a><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg4}}</a><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg5}}</a><a href="Yasal.dc.html" style="text-decoration:underline;text-underline-offset:4px">{{t.lg6}}</a><button type="button" onClick="{{openCk}}" style="padding:0;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer">{{t.ckLink}}</button></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+const CM_TR = {"cm0": "Kredi kazan", "cm1": "Şimdilik kredi satmıyoruz. Sitede yaptıklarınla kazanırsın; kredilerin süresi dolmaz.", "cm2": "Erkam uygulamalarını test et", "cm3": "Şimdilik Erkam’ın testi açık; yeni uygulamalar teste girdikçe her biri ayrıca kazandırır. En çok kredi buradan.", "cm4": "Testlere bak", "cm5": "İmece’de bir testi bitir", "cm6": "14 günün kanıtı ve geri bildirimin tamamsa.", "cm7": "İmece’ye git", "cm8": "Uygulamalarımızda hata bul", "cm9": "Bildirdiğin hata gerçekten varsa ve düzeltirsek. Ayda en fazla 5.", "cm10": "Hata bildir", "cm11": "Arkadaşını davet et", "cm12": "Arkadaşın ilk taslağını oluşturunca, ayda en fazla 5 davet.", "cm13": "Taslağını puanla", "cm14": "Oluşturduğun taslağa kısa bir yorum yaz. Haftada en fazla 3 kez.", "cm15": "Taslaklara git", "cm16": "Teklifin işe dönüşsün", "cm17": "Gönderdiğin film ya da uygulama talebiyle birlikte çalışmaya başlarsak.", "cm18": "Teklif iste", "cm19": "Hesabını aç", "cm20": "Erkam’a ilk girişte bir kez.", "cm21": "Alındı", "cm22": "Krediler satılamaz, başkasına aktarılamaz. Sahte hesap ya da kendi kendini davetle kazanılan krediler silinir.", "cm23": "Neye kaç kredi?", "cm24": "Film taslağı (senaryo ve sahne kareleri)", "cm25": "2 kredi", "cm26": "Tek bir sahneyi değiştirme", "cm27": "1 kredi", "cm28": "Hareketli film önizlemesi", "cm29": "6 kredi", "cm30": "Yeni üyelere 4 kredi hediye.", "cm31": "İptal ve iade koşulları", "close": "Kapat"};
+const CM_EN = {"cm0": "Earn credits", "cm1": "We don’t sell credits for now. You earn them by what you do on the site, and they never expire.", "cm2": "Test Erkam’s apps", "cm3": "Erkam’s test is open for now; each new app that enters testing earns you more. This is where most credits come from.", "cm4": "See the tests", "cm5": "Finish a test on İmece", "cm6": "When all 14 days of proof and your feedback are in.", "cm7": "Go to İmece", "cm8": "Find a bug in our apps", "cm9": "If the bug you report is real and we fix it. Up to 5 a month.", "cm10": "Report a bug", "cm11": "Invite a friend", "cm12": "When your friend makes their first draft. Up to 5 invites a month.", "cm13": "Rate your draft", "cm14": "Write a short comment on a draft you made. Up to 3 times a week.", "cm15": "Go to drafts", "cm16": "Turn your request into a job", "cm17": "If we start working together on the film or app you asked for.", "cm18": "Get a quote", "cm19": "Create your account", "cm20": "Once, the first time you sign in.", "cm21": "Received", "cm22": "Credits can’t be sold or transferred. Credits earned with fake accounts or self-invites are removed.", "cm23": "What costs how much?", "cm24": "Film draft (script and scene frames)", "cm25": "2 credits", "cm26": "Changing one scene", "cm27": "1 credit", "cm28": "Animated film preview", "cm29": "6 credits", "cm30": "New members get 4 credits.", "cm31": "Cancellation and refunds", "close": "Close"};
+const APPS_EN = [
+        { name: 'Nağme', text: 'An ad-free music player that keeps playing in the background.' },
+        { name: 'Temâşâ', text: 'An ad-free video app.' },
+        { name: 'Cezerî', text: 'An AI assistant that runs on your phone.' },
+        { name: 'Peyk', text: 'Messaging with voice, video and group calls.' },
+        { name: 'Ortak Hatim', text: 'Read the whole Quran together by sharing the juz.' },
+        { name: 'Fer', text: 'A counter that shows how long you spend on Reels.' },
+        { name: 'Erkam', text: 'An algorithm-free social network built around cyber security and good manners.' }
+      ];
+const APPS_TR = [
+        { name: 'Nağme', text: 'Arka planda çalan, reklamsız müzik çalar.' },
+        { name: 'Temâşâ', text: 'Reklamsız video izleme uygulaması.' },
+        { name: 'Cezerî', text: 'Telefonda çalışan yapay zekâ asistanı.' },
+        { name: 'Peyk', text: 'Sesli, görüntülü ve grup aramalı mesajlaşma.' },
+        { name: 'Ortak Hatim', text: 'Cüzleri paylaşarak birlikte hatim okuma.' },
+        { name: 'Fer', text: 'Reels\u2019te geçirdiğiniz süreyi gösteren sayaç.' },
+        { name: 'Erkam', text: 'Siber güvenlik ve adap odaklı, algoritmasız sosyal ağ.' }
+      ];
+const FEAT_TR = [
+  ["Ekran kapalıyken çalmaya devam eder", "Bildirimden ve kilit ekranından kontrol", "Kulaklığı takınca kaldığı yerden sürer, uyku zamanlayıcısı var", "Dinlediklerine göre öneri getirir", "Telefona kaydet, internetsiz dinle"],
+  ["Reklam yok, kısa video yok", "Arka planda ve küçük pencerede oynatır", "144p’den 4K’ya kalite, 0,25x ile 4x arası hız", "Uygulamanın içine indir, internetsiz izle", "Sponsor atlama, bölümler, altyazı"],
+  ["Sohbet tamamen telefonun içinde çalışır", "Sesle ya da yazarak konuşursun", "“Babama akşam geliyorum yaz” der, onayını alıp gönderir", "Fener, alarm, pil, sessize alma", "Türkçe anlar, Türkçe cevap verir"],
+  ["Birebir ve grup sohbeti, sesli mesaj, anket", "Sesli, görüntülü ve grup araması", "Gönderdiğini geri al, gizli sohbet aç", "Asistan kaçırdıklarını özetler, sesli mesajı yazıya çevirir", "Zamanlı mesaj ve hatırlatıcı"],
+  ["Hatmi aç, bağlantıyı WhatsApp grubuna gönder", "Kayıt olmadan cüz al: tam, yarım ya da 5 sayfa", "Okuyunca işaretle, kimin ne aldığı görünsün", "Süresinde okunmayan parça boşa düşer, başkası alır", "Android’de ve tarayıcıda çalışır"],
+  ["Reels, Shorts ve TikTok’ta kaç video izlediğini sayar", "Sayaç videonun üstünde, canlı bir enikle durur", "Kaydırdıkça enik yorulur, beş aşamada kararır", "Gece kilidi, günlük sınır, Reels’i gizleme", "İnternet istemez"],
+  ["Algoritma yok: Şûra’da takip ettiklerinin paylaşımları sırayla gelir", "Suffe kütüphanesi: siber güvenlik, yazılım ve adap dersleri", "Neşret: kategorili, etiketli, 500 karakterlik paylaşımlar", "Birebir mesajlar ve meclis (grup) sohbetleri", "Parmak izi kilidi ve gizli hesap seçeneği"]
+];
+const FEAT_EN = [
+  ["Keeps playing with the screen off", "Control it from notifications and the lock screen", "Resumes when you plug in headphones, has a sleep timer", "Suggests music based on what you play", "Save to your phone and listen offline"],
+  ["No ads, no short videos", "Plays in the background and in a small window", "Quality from 144p to 4K, speed from 0.25x to 4x", "Download inside the app, watch offline", "Sponsor skipping, chapters, subtitles"],
+  ["Chat runs entirely on your phone", "Talk by voice or by typing", "Say “text Dad I’m coming tonight” and it sends after you confirm", "Flashlight, alarms, battery, silent mode", "Understands and answers in Turkish"],
+  ["One-to-one and group chats, voice notes, polls", "Voice, video and group calls", "Unsend messages, open a secret chat", "The assistant sums up what you missed and transcribes voice notes", "Scheduled messages and reminders"],
+  ["Start a khatm and send the link to your WhatsApp group", "Take a juz without signing up: full, half or 5 pages", "Mark it when you finish, everyone sees who took what", "Parts not read in time are freed for someone else", "Works on Android and in the browser"],
+  ["Counts the videos you watch on Reels, Shorts and TikTok", "The counter sits on the video with a live puppy", "The puppy gets tired as you scroll, dimming in five steps", "Night lock, daily limit, hide Reels", "Needs no internet"],
+  ["No algorithm: posts from people you follow arrive in order in Şûra", "Suffe library: lessons on cyber security, software and good manners", "Neşret: posts of up to 500 characters with categories and tags", "One-to-one messages and group chats", "Fingerprint lock and a private account option"]
+];
+const ICONS = ["/_blob/ab08e3b1cf53ab5b654761fcf4539798", "/_blob/df5dcc7e179de98d8e96c4d655110960", "/_blob/a31331d3884248acca7d50cc01d96c0e", "/_blob/e225219008ccd229cc18bdb47cd3d028", "/_blob/8aa2e2ad0eed49fb95138287c6001714", "/_blob/2dfe7e6a36e6f537377b8655f25c746d", "/_blob/b706b63c8629d38ffc5a1c1279bbc6dc"];
+const INFO_TR = [["Gerekir, kaydettiklerin internetsiz","Android"],["Gerekir, indirdiklerin internetsiz","Android"],["Sohbet için gerekmez","Android"],["Gerekir","Android"],["Gerekir","Android ve web"],["Gerekmez","Android"],["Gerekir","Android"]];
+const INFO_EN = [["Needed, saved songs play offline","Android"],["Needed, downloads play offline","Android"],["Not needed for chat","Android"],["Needed","Android"],["Needed","Android and web"],["Not needed","Android"],["Needed","Android"]];
+const JUZ = Array.from({length:30},(_,i)=>i<18?'r':(i<24?'t':'e'));
+const SCREENS = ["linear-gradient(175deg,#3A2710,#120C05)", "#0F0F0F", "radial-gradient(120% 70% at 50% 30%,#1C2533,#090C11)", "#FFFFFF", "linear-gradient(175deg,#24569A,#183B6B)", "#14161C", "#0B1424"];
+class Component extends DCLogic {
+  buyM(n) { if (!this.state.agree) { this.setState({ agreeWarn: true }); return; } this.setState({ credits: this.state.credits + n, creditOpen: false, agree: false, agreeWarn: false }); }
+  state = { f: 24 * 12 + 7, lang: 'tr', intro: 'wait', loginOpen: false, signedIn: false, menuOpen: false, sent: false, faq: -1, appIdx: -1, credits: 4, creditOpen: false, agree: false, agreeWarn: false, ck: 'ask', ckSet: false, ckPref: { an: false, mk: false } };
+  componentDidMount() {
+    this.play(false);
+  }
+  componentWillUnmount() { if (this._t) clearInterval(this._t); clearTimeout(this._d); }
+  play(skip) {
+    clearTimeout(this._d);
+    if (skip) { this.setState({ intro: 'done' }); return; }
+    this.setState({ intro: 'wait' });
+    const go = () => { this.setState({ intro: 'play' }); this._d = setTimeout(() => this.setState({ intro: 'done' }), 3900); };
+    const fonts = document.fonts && document.fonts.load ? document.fonts.load("700 118px 'Dancing Script'") : Promise.resolve();
+    Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(() => setTimeout(go, 40));
+  }
+  renderVals() {
+    const f = this.state.f, en = this.state.lang === 'en';
+    const p = (n) => String(n).padStart(2, '0');
+    const ff = f % 24, ss = Math.floor(f / 24) % 60, mm = Math.floor(f / 1440) % 60;
+    const on = 'background:#F2F4F1;color:#0A1220', off = 'background:transparent;color:#F2F4F1';
+    const TR = {"ckLink": "Çerez ayarları", "ckT": "Çerezler", "ckP": "Siteyi çalıştırmak için gerekli çerezleri kullanıyoruz. İzin verirsen ziyaretleri ölçmek ve seni daha iyi tanımak için başka çerezler de kullanırız.", "ckAll": "Hepsini kabul et", "ckNec": "Sadece gerekli", "ckSet": "Ayarlar", "ckSave": "Seçimi kaydet", "ckPol": "Çerez politikası", "ck1": "Zorunlu", "ck1d": "Giriş ve güvenlik için, kapatılamaz", "ck2": "Analiz", "ck2d": "Hangi sayfaların okunduğunu ölçer", "ck3": "Pazarlama", "ck3d": "Sana uygun reklam göstermek için", "lg1": "Kullanım koşulları", "lg2": "KVKK aydınlatma metni", "lg3": "Çerez politikası", "lg4": "Hizmet sözleşmesi", "lg5": "İmece kuralları", "lg6": "İptal ve iade koşulları", "mAcc": "Hesabım", "okT": "Talebin bize ulaştı", "okP": "Genelde 24 saat içinde e-postayla dönüyoruz. Eksik kalan ne varsa birlikte tamamlarız.", "okA": "Bu arada uygulamalarımıza bak", "okB": "Yeni talep gönder", "faqT": "Sık sorulanlar", "q1": "Bir uygulama kaç günde biter?", "a1": "Tek işlik bir uygulama genelde 1–2 hafta, giriş ve sunucusu olan bir uygulama 3–6 hafta sürer. Takvimi teklifte birlikte netleştiririz.", "q2": "Kaç kez değişiklik isteyebilirim?", "a2": "Tasarım aşamasında ekranlar sen onaylayana kadar değişir. Kod bittikten sonra 2 düzeltme turu hakkın var.", "q3": "Play Store’a kim yükleyecek?", "a3": "Uygulama senin geliştirici hesabında yayınlanır, böylece tamamen senin olur. Hesabı açmana ve kapalı testi İmece’yle tamamlamana yardım ederiz.", "q4": "Ödeme nasıl yapılıyor?", "a4": "Sitede ödeme alınmaz. Bir işte anlaşırsak yazılı sözleşme yaparız; ödeme banka havalesiyle, yarısı işe başlarken, kalanı teslimde.", "dTest": "Teste katıl", "dSoon": "Play Store’da yakında", "dFeat": "Neler yapıyor", "dClose": "Paneli kapat", "dState": "Kapalı test", "lgIn": "Giriş yap", "lgTitle": "Erkam’a giriş yap", "lgSub": "Tek hesapla her şeyi takip et.", "lgB1": "İmece’de test et, puan biriktir", "lgB2": "Teklif taleplerinin durumunu gör", "lgB3": "Yeni uygulamaları herkesten önce test et", "lgG": "Google ile devam et", "lgTerms1": "Devam ederek", "lgTerms2": "Kullanım koşullarını", "lgTerms3": "ve", "lgTerms4": "aydınlatma metnini", "lgTerms5": "kabul etmiş olursun.", "lgClose": "Kapat", "mOffers": "Teklif taleplerim", "mTests": "Test davetlerim", "mOut": "Çıkış yap", "mAcct": "Hesap menüsü", "k0": "Uygulama atölyesi", "k1": "Uygulamalar", "k2": "Adımız", "k3": "Teklif iste", "k4": "Uygulama yazan bir atölye.", "k5": "Esnafa, derneğe, okula ve kendi fikriyle gelen herkese Android uygulaması yazıyoruz. Bir fikirle gel, eksik kalanı birlikte tamamlayalım.", "k6": "Uygulamalara bak", "k7": "Fikrin varsa, uygulaması burada yazılır.", "k8": "Ne işe yarayacağını anlat, Android uygulamasını birlikte yapalım. Ekranları önce sana gösteririz; sen onaylamadan koda başlamayız.", "k9": "Esnaf ve dükkân", "k10": "Dernek ve cami", "k11": "Okul ve kurs", "k12": "Üç boyutta çalışıyoruz", "k13": "Tek işlik uygulama", "k14": "Bir işi iyi yapar: sipariş defteri, randevu, sayaç. İnternetsiz çalışabilir.", "k15": "Tam uygulama", "k16": "Giriş, hesap, bildirim ve sunucu. Birden çok kişi aynı bilgiyi görür.", "k17": "Uygulama ve panel", "k18": "Android uygulaması ile ona bağlı bir web sitesi ya da yönetim paneli.", "k19": "Fiyat teklifle belirlenir", "k20": "Nasıl ilerliyoruz", "k21": "Telefonda gerçekten işe yarasın diye yazdığımız Android uygulamaları.", "k22": "Kapalı test", "k23": "Test kullanıcısı ol", "k24": "Erkam şu an Google Play’de kapalı testte. Herkese açılmadan önce ilk sen dene, gördüğün hatayı ve eksiği bize yaz.", "k25": "Reklamsız kalsın diye", "k26": "Destek ol", "k27": "Uygulamalarımızda reklam yok, verini satmıyoruz. Geliştirmeye devam edebilmemiz için sen de destek olabilirsin.", "k28": "Adımız bir evden geliyor.", "k29": "Dâru’l-Erkam, Mekke’de ilk müslümanların bir araya geldiği evin adıdır. Erkam da öyle bir yer olsun istedik: fikirlerin bir araya gelip uygulamaya dönüştüğü bir ev.", "k30": "Ne yapmak istediğini anlat.", "k31": "Formu doldur. Sana döner, eksik kalan neyse birlikte tamamlarız, sonra teklifimizi göndeririz.", "k32": "Adın", "k33": "E-posta adresin", "k34": "Nasıl bir uygulama", "k35": "Ne zamana lazım", "k36": "Anlat", "k39": "Başka bir şey", "k40": "Örneğin: ocak ayının sonu", "k41": "Kimin için, ne işe yarayacak, kimler kullanacak?", "wa": "Bize yaz", "waAria": "Instagram’dan bize mesaj yaz (yeni sekmede açılır)", "lang": "Dil", "o1": "Esnaf veya dükkân uygulaması", "o2": "Dernek, cami veya okul uygulaması", "o3": "Kendi fikrim", "im1": "Uygulama atölyesi görseli", "im2": "Esnaf uygulaması görseli", "im3": "Dernek uygulaması görseli", "im4": "Okul uygulaması görseli", "lgOr": "ya da", "lgMail": "E-posta adresinle gir", "lgSend": "Giriş bağlantısı gönder", "lgMailNote": "Şifre yok. E-postana gelen bağlantıya dokununca giriş yaparsın.", "lgSentP": "Bağlantıyı gönderdik. E-postanı aç ve bağlantıya dokun; gelmediyse istenmeyen kutusuna bak."};
+    const EN = {"ckLink": "Cookie settings", "ckT": "Cookies", "ckP": "We use the cookies the site needs to work. With your permission we also use others to measure visits and get to know you better.", "ckAll": "Accept all", "ckNec": "Only necessary", "ckSet": "Settings", "ckSave": "Save choice", "ckPol": "Cookie policy", "ck1": "Necessary", "ck1d": "For sign-in and security, always on", "ck2": "Analytics", "ck2d": "Measures which pages are read", "ck3": "Marketing", "ck3d": "Shows ads that suit you", "lg1": "Terms of use", "lg2": "Privacy notice", "lg3": "Cookie policy", "lg4": "Service agreement", "lg5": "İmece rules", "lg6": "Cancellation and refunds", "mAcc": "My account", "okT": "We got your request", "okP": "We usually reply by email within 24 hours. We will fill in whatever is missing together.", "okA": "Look at our apps meanwhile", "okB": "Send another request", "faqT": "Questions", "q1": "How long does an app take?", "a1": "A single-purpose app usually takes 1–2 weeks; an app with sign-in and a server takes 3–6 weeks. We set the timeline together in the quote.", "q2": "How many changes can I ask for?", "a2": "During design, the screens change until you approve them. After the code is done, you get 2 rounds of fixes.", "q3": "Who puts it on the Play Store?", "a3": "The app is published on your own developer account, so it is fully yours. We help you open the account and finish the closed test with İmece.", "q4": "How does payment work?", "a4": "No payments are taken on the site. If we agree on a job, we sign a written agreement; you pay by bank transfer, half when work starts and the rest on delivery.", "dTest": "Join the test", "dSoon": "Coming to Play Store", "dFeat": "What it does", "dClose": "Close panel", "dState": "Closed test", "lgIn": "Sign in", "lgTitle": "Sign in to Erkam", "lgSub": "One account to keep track of everything.", "lgB1": "Test on İmece and collect points", "lgB2": "See where your quote requests stand", "lgB3": "Test new apps before anyone else", "lgG": "Continue with Google", "lgTerms1": "By continuing you accept the", "lgTerms2": "terms of use", "lgTerms3": "and the", "lgTerms4": "privacy notice", "lgTerms5": ".", "lgClose": "Close", "mOffers": "My quote requests", "mTests": "My test invites", "mOut": "Sign out", "mAcct": "Account menu", "k0": "App workshop", "k1": "Apps", "k2": "Our name", "k3": "Get a quote", "k4": "A workshop that builds apps.", "k5": "We build Android apps for shops, associations, schools and anyone with an idea. Bring an idea and we will finish what is missing together.", "k6": "See the apps", "k7": "Got an idea? Its app gets built here.", "k8": "Tell us what it should do and we will build the Android app together. You see the screens first; we don’t start coding until you approve them.", "k9": "Shops and small businesses", "k10": "Associations and mosques", "k11": "Schools and courses", "k12": "Three sizes of work", "k13": "Single-purpose app", "k14": "Does one job well: an order book, bookings, a counter. Can work offline.", "k15": "Full app", "k16": "Sign-in, accounts, notifications and a server. Several people see the same data.", "k17": "App and dashboard", "k18": "An Android app with a connected website or admin dashboard.", "k19": "Priced by quote", "k20": "How it works", "k21": "Android apps we build to be genuinely useful on your phone.", "k22": "Closed test", "k23": "Become a tester", "k24": "Erkam is in closed testing on Google Play. Try it before everyone else and tell us about any bug or gap you find.", "k25": "To keep it ad-free", "k26": "Support us", "k27": "Our apps have no ads and we never sell your data. You can help us keep building.", "k28": "Our name comes from a house.", "k29": "Dar al-Arqam was the house in Mecca where the first Muslims gathered. We wanted Erkam to be that kind of place: a house where ideas gather and become apps.", "k30": "Tell us what you want to make.", "k31": "Fill in the form. We will get back to you, work out whatever is missing together, then send our quote.", "k32": "Your name", "k33": "Your email", "k34": "What kind of app", "k35": "When do you need it", "k36": "Tell us more", "k39": "Something else", "k40": "For example: the end of January", "k41": "Who is it for, what should it do, who will use it?", "wa": "Message us", "waAria": "Message us on Instagram (opens in a new tab)", "lang": "Language", "o1": "An app for a shop or business", "o2": "An app for an association, mosque or school", "o3": "My own idea", "im1": "App workshop image", "im2": "Shop app image", "im3": "Association app image", "im4": "School app image", "lgOr": "or", "lgMail": "Sign in with your email", "lgSend": "Send me a sign-in link", "lgMailNote": "No password. Tap the link we email you and you’re in.", "lgSentP": "We sent the link. Open your email and tap it; if it isn’t there, check your spam folder."};
+    return {
+      t: en ? EN : TR,
+      sent: this.state.sent, notSent: !this.state.sent,
+      sendOffer: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); },
+      resetOffer: () => this.setState({ sent: false }),
+      faq: [1, 2, 3, 4].map((n, i) => { const o = this.state.faq === i; const T = en ? EN : TR; return { q: T['q' + n], a: T['a' + n], isOpen: o, open: o ? 'true' : 'false', toggle: () => this.setState({ faq: o ? -1 : i }), icon: "flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(242,244,241,.3);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:300;transition:transform .3s;transform:rotate(" + (o ? 45 : 0) + "deg)" }; }),
+      drawerOpen: this.state.appIdx >= 0,
+      closeDrawer: () => this.setState({ appIdx: -1 }),
+      cm: en ? CM_EN : CM_TR, cmBal: en ? 'Balance: ' + this.state.credits + ' credits' : 'Bakiyen: ' + this.state.credits + ' kredi', credits: this.state.credits, creditOpen: this.state.creditOpen, copyInvite: () => { try { navigator.clipboard && navigator.clipboard.writeText('https://erkam.example/davet/MERT4'); } catch (e) {} this.setState({ invCopied: true }); }, inviteLbl: this.state.invCopied ? (en ? 'Copied' : 'Kopyalandı') : (en ? 'Copy link' : 'Bağlantıyı kopyala'),
+      openCredits: () => this.setState({ creditOpen: true, menuOpen: false }), closeCredits: () => this.setState({ creditOpen: false, agreeWarn: false }),
+      buy1: () => this.buyM(10), buy2: () => this.buyM(30), buy3: () => this.buyM(80),
+      toggleAgree: () => this.setState({ agree: !this.state.agree, agreeWarn: false }), agreeWarn: this.state.agreeWarn,
+      ckOn: this.state.ck === 'ask', ckSetOpen: this.state.ckSet, ckSetStr: this.state.ckSet ? 'true' : 'false',
+      waShift: this.state.ck === 'ask' ? 'wa-up' : '',
+      ckPrimary: this.state.ckSet ? (en ? EN : TR).ckSave : (en ? EN : TR).ckAll,
+      ckAccept: () => this.setState(this.state.ckSet ? { ck: 'done' } : { ck: 'done', ckPref: { an: true, mk: true } }),
+      ckNecessary: () => this.setState({ ck: 'done', ckPref: { an: false, mk: false } }), openCk: () => this.setState({ ck: 'ask', ckSet: true }),
+      ckToggleSet: () => this.setState({ ckSet: !this.state.ckSet }),
+      ckRows: [['ck1', 'ck1d', null], ['ck2', 'ck2d', 'an'], ['ck3', 'ck3d', 'mk']].map(([a, b, k]) => { const T = en ? EN : TR; const on = k ? !!this.state.ckPref[k] : true;
+        return { t: T[a], d: T[b], on: on ? 'true' : 'false', flip: () => { if (k) this.setState({ ckPref: { ...this.state.ckPref, [k]: !on } }); },
+          track: 'position:relative;flex:none;width:46px;height:26px;border-radius:999px;border:0;cursor:' + (k ? 'pointer' : 'not-allowed') + ';opacity:' + (k ? 1 : .6) + ';transition:background .2s;background:' + (on ? '#10B981' : 'rgba(242,244,241,.18)'),
+          knob: 'position:absolute;top:3px;left:' + (on ? 23 : 3) + 'px;width:20px;height:20px;border-radius:50%;background:#F2F4F1;transition:left .2s' }; }),
+      loginOpen: this.state.loginOpen,
+      signedIn: this.state.signedIn, signedOut: !this.state.signedIn,
+      menuOpen: this.state.menuOpen, menuOpenStr: this.state.menuOpen ? 'true' : 'false',
+      openLogin: () => this.setState({ loginOpen: true }),
+      closeLogin: () => this.setState({ loginOpen: false, lgSent: false }),
+      signIn: () => this.setState({ signedIn: true, loginOpen: false }),
+      lgSent: !!this.state.lgSent, lgNotSent: !this.state.lgSent, sendLink: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ lgSent: true }); },
+      signOut: () => this.setState({ signedIn: false, menuOpen: false }),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      introOn: this.state.intro !== 'done',
+      introPlay: this.state.intro === 'play',
+      introCls: this.state.intro === 'play' ? 'intro out' : 'intro',
+      replay: () => this.play(false),
+      trOn: en ? 'false' : 'true', enOn: en ? 'true' : 'false',
+      trStyle: en ? off : on, enStyle: en ? on : off,
+      setTr: () => this.setState({ lang: 'tr' }), setEn: () => this.setState({ lang: 'en' }),
+      timecode: '00:' + p(mm) + ':' + p(ss) + ':' + p(ff),
+      noSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      steps: en ? [
+        { n: '1', title: 'Tell us', text: 'Fill in the form: who the app is for and what it should do.' },
+        { n: '2', title: 'See the design', text: 'You see the screens first. We don’t write code until you approve them.' },
+        { n: '3', title: 'Try it', text: 'You test it in a closed test and tell us what to fix.' },
+        { n: '4', title: 'Publish', text: 'It goes out on Google Play under your own account. İmece finds your 12 testers.' }
+      ] : [
+        { n: '1', title: 'Anlat', text: 'Formu doldur: uygulama kimin için, ne işe yarayacak.' },
+        { n: '2', title: 'Tasarımı gör', text: 'Önce ekranları görürsün. Sen onaylamadan koda başlamayız.' },
+        { n: '3', title: 'Dene', text: 'Kapalı testte kullanırsın, düzelmesini istediğin yeri söylersin.' },
+        { n: '4', title: 'Yayınla', text: 'Kendi hesabınla Google Play’e çıkar. 12 testçiyi İmece’de buluruz.' }
+      ],
+      apps: ((en ? APPS_EN : APPS_TR)).map((a, i) => ({ ...a, icon: ICONS[i], open: () => this.setState({ appIdx: i }), aria: a.name + (en ? ', details' : ', ayrıntılar'), ord: i === 6 ? -1 : i })).sort((x, y) => x.ord - y.ord),
+      app: (() => { const L = en ? APPS_EN : APPS_TR; const i = Math.max(0, this.state.appIdx); return { ...L[i], icon: ICONS[i], state: i === 6 ? (en ? 'Closed test on Google Play' : 'Google Play’de kapalı test') : (en ? 'In development' : 'Geliştiriliyor'), test: i === 6, notTest: i !== 6, s6: i === 6, s0: i === 0, s1: i === 1, s2: i === 2, s3: i === 3, s4: i === 4, s5: i === 5, screen: SCREENS[i], mail: 'mailto:erkamsocialmedya@gmail.com?subject=' + encodeURIComponent(L[i].name + (en ? ' test' : ' testine katılmak istiyorum')) }; })(),
+      appFeats: (en ? FEAT_EN : FEAT_TR)[Math.max(0, this.state.appIdx)].map((t) => ({ t })),
+      appInfo: (() => { const i = Math.max(0, this.state.appIdx); const I = (en ? INFO_EN : INFO_TR)[i]; return [{ k: en ? 'Ads' : 'Reklam', v: en ? 'None' : 'Yok' }, { k: en ? 'Internet' : 'İnternet', v: I[0] }, { k: 'Platform', v: I[1] }]; })(),
+      juzCells: JUZ.map((c, i) => ({ n: i + 1, st: c === 'r' ? 'background:#2BA39A;color:#F5EFE2' : (c === 't' ? 'background:#F5EFE2;color:#183B6B' : 'border:1px solid rgba(245,239,226,.35);color:rgba(245,239,226,.7)') })),
+    };
+  }
+}
+</script>
+</body>
+</html>
