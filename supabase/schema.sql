@@ -1,13 +1,22 @@
 -- Erkam İmece veritabanı TASLAĞI (2. aşama). Henüz uygulanmadı.
--- Kurallar: 15 kayıt dolunca 14 gün başlar; günde 1 puan emanet; bitince 15 puan (+1 bonus dahil);
--- 3 gün üst üste kaçıran çıkar, emanet yanar, yedek girer; geliştirici başına testçi 15 puan, başta kilitlenir.
+-- Puan modeli "Önce aç, testle öde": ilk uygulama puansız açılır, test başlayınca geliştiricinin puanı
+-- 225 düşer (borç, en fazla -225). Testçi her onaylı gün +1 emanet, bitince 15 (+1 bonus dahil) öder.
+-- Borç kapanmadan (puan < 0) yeni test açılamaz. 15 kayıt dolunca 14 gün başlar; 10 günde dolmazsa iptal edilebilir.
+-- 3 gün üst üste kaçıran çıkar, emanet yanar, yedek girer.
+
+create table system_settings (       -- bakım anahtarı: kod değiştirmeden durdur/aç
+  id int primary key default 1 check (id = 1),
+  kayit_acik boolean not null default true,
+  bakim_modu boolean not null default false
+);
 
 create table profiles (
   id uuid primary key references auth.users on delete cascade,
   ad text not null,
   dil text not null default 'tr' check (dil in ('tr','en')),
   saat_dilimi text not null default 'Europe/Istanbul',
-  puan int not null default 30 check (puan >= 0),
+  puan int not null default 0 check (puan >= -225),
+  google_group_onay boolean not null default false,
   guven numeric not null default 100,
   kidemli boolean not null default false,
   yonetici boolean not null default false,
@@ -20,7 +29,9 @@ create table apps (
   id uuid primary key default gen_random_uuid(),
   sahip uuid not null references profiles on delete cascade,
   ad text not null,
-  play_link text not null check (play_link like 'https://play.google.com/%'),
+  package_name text not null unique check (package_name ~ '^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$'),
+  play_link text not null check (play_link like 'https://play.google.com/store/apps/details?id=%'),
+  opt_in_link text not null check (opt_in_link like 'https://play.google.com/apps/testing/%'),
   sahiplik_kodu text not null,          -- ERKAM-XXXX, Play açıklamasında aranır
   sahiplik_onay boolean not null default false,
   gunluk_soru text,
@@ -35,6 +46,7 @@ create table tests (
   durum test_durum not null default 'kayit',
   kilitli_puan int not null default 225,
   baslangic date,                      -- 15 kişi dolunca
+  kayit_son timestamptz not null default now() + interval '10 days',
   durdu_at timestamptz,                -- uygulama Play'den kalkınca; 7 günde düzelmezse kapanır
   created_at timestamptz not null default now()
 );
@@ -57,7 +69,10 @@ create table proofs (
   id uuid primary key default gen_random_uuid(),
   test uuid not null, uye uuid not null,
   gun int not null check (gun between 1 and 14),
-  dosya text not null,                 -- storage yolu, EXIF silinmiş; test bitiminden 30 gün sonra silinir
+  dosya text,                          -- storage yolu (WebP, EXIF yok); onaylanınca silinir ve null olur
+  sha256 text not null,
+  phash text not null,                 -- kırpılmış eski görseli yakalamak için görsel benzerlik izi
+  ekran_saati timestamptz,
   cevap text,
   durum kanit_durum not null default 'bekliyor',
   created_at timestamptz not null default now(),

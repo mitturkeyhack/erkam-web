@@ -17,6 +17,12 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - Sitede ödeme yok. Ücretli iş olursa yazılı sözleşme + havale (%50 başta, kalan teslimde), 2 düzeltme turu.
 - Giriş: Google + e-posta sihirli bağlantı (Apple yok).
 - Yasal metinlerde veri sorumlusu "Sadullah Akça"; adres yok; yetkili yer Afyonkarahisar. Kalan yer tutucular: [TARİH], [ALAN ADI].
+- İmece puan modeli (onaylandı 2026-12-13): "Önce aç, testle öde". İlk uygulamayı puan biriktirmeden açarsın; test başlayınca puan eksiye düşer (borç, en fazla -225). Başkasını test ettikçe her onaylı gün +1. Borç kapanmadan 2. uygulama açılmaz. Testi bırakan: güven düşer, yeni test açamaz; ama onun testçilerinin puanı her durumda ödenir. Başlangıç 30 puan hediyesi KALDIRILDI.
+- Her test 15 kişi (12+3 yedek) dolmadan başlamaz; dolunca 14 gün herkes için aynı gün başlar. 10 günde dolmazsa geliştirici iptal edebilir, kimse kaybetmez.
+- Google Grubu katılımı: sunucu erkamsocialmedya@gmail.com gelen kutusundaki grup bildirimlerini Gmail API (salt okuma) ile okuyup `google_group_onay` işaretler (2. aşamada denenecek). Yedek kontrol: ilk günün kanıtı yüklenebildiyse gruptadır.
+- Kanıt görseli: tarayıcıda WebP 100–150 KB'a küçültülür; onaylanınca silinir (hash + perceptual hash + saat kalır); reddedilen, itiraz bitene kadar saklanır.
+- Ücretli test paketi YOK (puan satılmaz; Google para ile bulunan testçileri reddedebilir).
+- E-posta girişi için özel SMTP (Gmail uygulama şifresi ya da Resend) şart; Supabase'in kendi e-postası çok sınırlı.
 - Uygulamalar: yalnız Erkam (sosyal ağ) Google Play kapalı testte → "Teste katıl"; diğerleri "Geliştiriliyor".
 
 ## Sıradaki işler
@@ -29,4 +35,5 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
    - Grafik: `data/imece.js` yerine `imece_sayac` view'ından oku, `ornek:false`.
    - Teklif formu: mailto yerine edge function + e-posta.
    - Yönetim paneli (design/Yonetim.dc.html), 2FA.
-3. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).
+3. Puan modeline göre güncellenecekler: design/Imece.dc.html (30 puan hediye, 225 kilit ifadeleri, Hesap Defteri), Yasal.dc.html İmece kuralları + İptal/iade (İmece puanları) metinleri. Önce tasarım, kullanıcı onaylayınca kod.
+4. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).
