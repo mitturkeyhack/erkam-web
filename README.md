@@ -16,6 +16,9 @@ python3 build.py design
 ## Yayın
 Vercel bu depoyu izler ve `site/` klasörünü yayınlar (ayarlar `vercel.json` içinde).
 
+## İmece grafiği
+`static/data/imece.js` grafiğin sayılarını tutar. `ornek: true` iken sitede "Örnek görünüm" yazar. 2. aşamada sayılar Supabase'den okunacak.
+
 ## Aşamalar
 1. Tanıtım: ana sayfa, uygulamalar, yasal metinler, teklif formu (e-posta ile). ← şu an
 2. Google / e-posta ile giriş, Hesabım, Erkam İmece (Supabase).
