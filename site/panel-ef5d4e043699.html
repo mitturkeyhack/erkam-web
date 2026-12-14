@@ -153,6 +153,7 @@ class Page extends Component {
     v.empty = !it.length; v.emptyMsg = this.state.msg || 'Bekleyen yok.';
     const TUR = { ayni_cihaz: ['Aynı cihaz', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı tarayıcıdan girdi. Aile ya da ortak bilgisayar olabilir; aynı teste birlikte girdiyse dikkat.'],
       ayni_ag: ['Aynı ağ', 'background:#FEF3C7;color:#713F12', 'Aynı teste aynı internet ağından girdiler. Mobil operatörlerde ve yurtlarda normaldir; tek başına hile değildir.'],
+      ai_supheli: ['Yapay zekâ şüphelendi', 'background:#FEF3C7;color:#78350F', 'Gemini kanıt görselinde düzenleme izi, yanlış tarih ya da telefon ekranı olmayan bir görüntü gördü. Görsele bak, onayla ya da reddet.'],
       ayni_kanit: ['Aynı kanıt', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı ya da neredeyse aynı ekran görüntüsünü yükledi. Kanıt otomatik onaylanmadı.'] };
     const sl = this.state.sl || [];
     v.sup = sl.map((x) => { const t = TUR[x.tur] || [x.tur, '', '']; return { tag: t[0], tagSt: t[1], not: t[2],

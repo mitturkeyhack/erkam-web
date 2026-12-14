@@ -1,8 +1,8 @@
 // Uygulama sahipliği — 3 yol:
 //  sayfa : gizlilik sayfasında ERKAM-XXXX kodu var mı?
 //  play  : geliştirici Play Console'a robot hizmet hesabımızı (salt okunur) ekledi mi? (Play Developer Reporting API apps:search)
-//  gorsel: yüklenen ekran görüntüsünde kod + paket adı okunuyor mu? (Cloud Vision OCR). Okunamazsa yönetici kuyruğunda bekler.
-// play ve gorsel için Supabase secret GOOGLE_SA_JSON (hizmet hesabı anahtarı) gerekir; yoksa play "hazır değil" der, gorsel kuyruğa düşer.
+//  gorsel: yüklenen ekran görüntüsünde kod + paket adı okunuyor mu? (Gemini okur). Okunamazsa yönetici kuyruğunda bekler.
+// play: GOOGLE_SA_JSON; gorsel: GEMINI_API_KEY (yoksa kuyruğa düşer).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const IZINLI = ["https://erkam-web.vercel.app", "https://erkam-web-git-faz1-mitturkeyhack.vercel.app"];
@@ -67,18 +67,22 @@ async function playdaVarMi(pkg: string): Promise<boolean | null> {
   return false;
 }
 
+// Ekran görüntüsündeki yazıyı Gemini okur (secret GEMINI_API_KEY). Yoksa null → yönetici kuyruğu.
 async function gorselOku(blob: Blob): Promise<string | null> {
-  const tok = await googleToken("https://www.googleapis.com/auth/cloud-vision");
-  if (!tok) return null;
+  const key = Deno.env.get("GEMINI_API_KEY");
+  if (!key) return null;
   const buf = new Uint8Array(await blob.arrayBuffer());
   let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-  const r = await fetch("https://vision.googleapis.com/v1/images:annotate", {
-    method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-    body: JSON.stringify({ requests: [{ image: { content: btoa(s) }, features: [{ type: "TEXT_DETECTION" }] }] }),
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-flash-latest";
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: blob.type || "image/webp", data: btoa(s) } },
+      { text: "Bu ekran görüntüsündeki tüm yazıları olduğu gibi yaz. Başka hiçbir şey ekleme." }] }],
+      generationConfig: { temperature: 0 } }),
   });
-  if (!r.ok) return null;
+  if (!r.ok) { console.log("gemini", r.status); return null; }
   const d = await r.json();
-  return d.responses?.[0]?.fullTextAnnotation?.text ?? "";
+  return d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
 }
 
 Deno.serve(async (req) => {

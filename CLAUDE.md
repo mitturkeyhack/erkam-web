@@ -100,6 +100,13 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   erkamsocialmedya puanı -225 (DENEME). Sadullah (sadullahakca400) aktif. GERİ ALMA: sahte kullanıcıları sil (cascade), testi kayit/baslangic null yap,
   Sadullah'ı 'kayitli', sahibe +225 ve ilgili puan_hareketleri/notifications sil, Sadullah'ın puan hareketlerini/proof'unu sil.
   TASARIM ONAY BEKLİYOR: canvas ImeceEpostalar.dc.html (7 e-posta şablonu: hoş geldin/sıra geldi, vitrinde, test başladı testçi+geliştirici, kanıt onaylanmadı, test bitti, testten çıkarıldın).
+- YAPILDI (2026-12-15 02:10): Google Cloud ödeme hesabı açılmadı (TR'de 1.500 TL ön ödeme istiyor, kullanıcı istemedi) → Cloud Vision YOK.
+  Yerine Gemini API (ücretsiz kota, secret GEMINI_API_KEY, model env GEMINI_MODEL varsayılan gemini-flash-latest). 013 UYGULANDI: proofs.ai_sonuc/ai_at,
+  eski "ekran saati o güne aitse anında onay" kuralı KALDIRILDI; kanıt gelince tetikleyici pg_net ile Edge Function kanit_kontrol'ü çağırır (x-cron-anahtar):
+  Gemini telefon ekranı mı / uygulama açık mı / okunan tarih / düzenleme izi → onay (+1) | supheli (supheler 'ai_supheli', panelde) | belirsiz (geliştirici/24 saat).
+  Gemini yoksa/kota dolarsa eski akış. sahiplik_kontrol v6: görsel yolu Gemini ile okur. Anahtar denemesi 200. GERÇEK KANITLA HENÜZ DENENMEDİ.
+  YAPILACAK: KVKK/Yasal metne "kanıt görselleri Google Gemini ile otomatik incelenir (ücretsiz kotada Google ürün geliştirmede kullanabilir)" + kural metni güncelle (tasarım onayı).
+  Birden çok hesaptan Gemini anahtarı ile kota aşma YAPILMAYACAK (Google kuralı).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
