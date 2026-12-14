@@ -372,7 +372,10 @@ class Page extends Component {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     this.setState({ day: 14 });
     this.load();
-    Erkam.onChange((a) => { this.setState({ user: a.user, prof: a.profile }); this.load(); });
+    Erkam.onChange((a) => {
+      if (a.profile && a.profile.bekleme) { location.replace('sira.html'); return; }
+      this.setState({ user: a.user, prof: a.profile }); this.load();
+    });
     const of = document.getElementById('own-file');
     of.addEventListener('change', async () => {
       const file = of.files && of.files[0]; of.value = '';
@@ -593,6 +596,12 @@ def build_admin():
     body = body.replace('<button type="button" class="btn" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #10B981;', '<button type="button" class="btn" onClick="{{q.ok}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #10B981;')
     body = body.replace('<button type="button" class="btn" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,113,113,.6);', '<button type="button" class="btn" onClick="{{q.no}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,113,113,.6);')
     body = body.replace(' Listede bekleyen olunca sana e-posta gelir.', '')
+    # Kayıt sınırı kartı (ImeceSira tasarımının sağ bölümü)
+    _h, sb, _s = split(SRC / 'ImeceSira.dc.html')
+    a = sb.index('<section aria-labelledby="l-title"'); b = sb.index('</section>', a) + len('</section>')
+    limit = sb[a:b].replace('Yönetim paneli · yeni bölüm', 'Deneme turu').replace(' ve e-posta alır.', '.')
+    q = body.index('<section aria-labelledby="q-title"')
+    body = body[:q] + limit + body[q:]
     k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
     body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
     extra = r"""
@@ -601,9 +610,11 @@ class Page extends Component {
     Erkam.onChange((a) => {
       if (!a.user) { location.replace('index.html?giris=1'); return; }
       if (!a.profile || a.profile.rol !== 'yonetici') { this.setState({ msg: 'Bu sayfa yalnız yöneticiler için.', items: [] }); return; }
-      this.load();
+      this.load(); this.ozet();
     });
   }
+  async ozet() { try { const d = (await Erkam.rpc('kayit_ozet'))[0]; this.setState({ oz: d }); } catch (e) {} }
+  limit(n) { Erkam.rpc('kayit_limiti_ayarla', { p_limit: n }).then((r) => this.setState({ oz: r[0] })).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
   async load() {
     let rows = [];
     try { rows = await Erkam.rpc('sahiplik_kuyrugu'); } catch (e) { this.setState({ msg: Erkam.msg(e), items: [] }); return; }
@@ -627,6 +638,11 @@ class Page extends Component {
         when: 'Yükleme: ' + once(r.tarih), ok: () => this.karar(r.app, true), no: () => this.karar(r.app, false) };
     });
     v.empty = !it.length; v.emptyMsg = this.state.msg || 'Bekleyen yok.';
+    const oz = this.state.oz || { n_uye: 0, n_bekleyen: 0, n_limit: 20 }, L = oz.n_limit;
+    v.uye = String(oz.n_uye); v.limit = L === 0 ? 'sınırsız' : String(L); v.bekleyen = String(oz.n_bekleyen);
+    v.pct = L === 0 ? '100%' : Math.min(100, Math.round(oz.n_uye / L * 100)) + '%';
+    v.opts = [20, 100, 1500, 0].map((n) => ({ l: n === 0 ? 'Sınırsız' : String(n), on: n === L ? 'true' : 'false', go: () => this.limit(n),
+      st: n === L ? 'background:#0A1220;color:#F2F4F1' : 'background:#F2F4F1;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.15)' }));
     return v;
   }
 }
@@ -634,6 +650,66 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
 """
     helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
     page('yonetim.html', 'Yönetim — Erkam', 'Erkam İmece yönetim.', helmet, body, script, extra, pre=AUTH)
+
+
+def build_waitlist():
+    helmet, body, script = split(SRC / 'ImeceSira.dc.html')
+    i = body.index('<section aria-labelledby="l-title"'); j = body.index('</section>', i) + len('</section>')
+    body = body[:i] + body[j:]
+    body = body.replace('grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr))', 'grid-template-columns: minmax(0, 720px); justify-content: center')
+    rep = [
+        ('İmece · deneme dolu olduğunda (21. kişiden sonra)', '<a href="index.html">Erkam</a> · {{t.ust}}'),
+        ('Deneme turu · 20 / 20 dolu', '{{t.rozet}}'),
+        ('Sıradasın. Yer açılınca ilk sen girersin.', '{{t.baslik}}'),
+        ("İmece'yi önce 20 kişiyle deniyoruz ki kurallar herkes için düzgün işlesin. Hesabın açıldı, sıran kayıtlı. Kapılar açılınca sana e-posta göndereceğiz.", '{{t.metin}}'),
+        ('>Sıran<', '>{{t.sira}}<'), ('>Bekleyen<', '>{{t.bekleyen}}<'),
+        ('Beklerken hazırlan', '{{t.hazir}}'),
+        ('İmece Google Grubuna şimdiden katıl.', '{{t.m1}}'), ('Uygulamanın gizlilik sayfasını hazırla.', '{{t.m2}}'),
+        ('İmece kurallarını oku; 14 gün, her gün bir kanıt.', '{{t.m3}}'),
+        ('<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #10B981;', '<a href="https://groups.google.com/g/erkam-imece" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #10B981;'),
+        ('>Google Grubuna katıl<', '>{{t.grup}}<'),
+        ('<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; box-shadow:', '<a href="yasal.html#imece" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; box-shadow:'),
+        ('>İmece kuralları<', '>{{t.kural}}<'),
+    ]
+    for a, b in rep:
+        assert a in body, a
+        body = body.replace(a, b, 1)
+    k = body.index('<span style="align-self: flex-start; padding: 6px 12px')
+    e = body.index('</span>', k) + len('</span>')
+    rozet = body[k:e].replace('align-self: flex-start; ', '')
+    body = body[:k] + '<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">' + rozet + '<span style="display: flex; gap: 8px"><button type="button" class="btn" onClick="{{tr}}" aria-pressed="{{trOn}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; {{trSt}}">TR</button><button type="button" class="btn" onClick="{{en}}" aria-pressed="{{enOn}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; {{enSt}}">EN</button></span></div>' + body[e:]
+    extra = r"""
+class Page extends Component {
+  componentDidMount() {
+    try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    Erkam.onChange(async (a) => {
+      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      try { const d = (await Erkam.rpc('kayit_durumu'))[0] || {}; if (!d.bekleme) { location.replace('imece.html'); return; } this.setState({ d }); } catch (e) {}
+    });
+  }
+  setLang(l) { try { localStorage.setItem('erkam-lang', l); } catch (e) {} document.documentElement.lang = l; this.setState({ lang: l }); }
+  renderVals() {
+    const v = super.renderVals();
+    const en = this.state.lang === 'en', T = (a, b) => en ? b : a, d = this.state.d || {};
+    const L = d.limit_ || 20;
+    v.sira = d.sira ? String(d.sira) : '…'; v.bekleyen = d.bekleyen != null ? String(d.bekleyen) : '…';
+    v.t = { ust: T('İmece', 'İmece'), rozet: T('Deneme turu · ' + L + ' / ' + L + ' dolu', 'Trial round · ' + L + ' / ' + L + ' full'),
+      baslik: T('Sıradasın. Yer açılınca ilk sen girersin.', 'You’re in line. You’ll get in as soon as a spot opens.'),
+      metin: T('İmece’yi önce ' + L + ' kişiyle deniyoruz ki kurallar herkes için düzgün işlesin. Hesabın açıldı, sıran kayıtlı. Sıran gelince bu sayfa seni kendiliğinden İmece’ye alır; Telegram grubundan da duyuracağız.', 'We’re trying İmece with ' + L + ' people first so the rules work well for everyone. Your account is open and your place is saved. When your turn comes, this page takes you into İmece; we’ll also announce it in the Telegram group.'),
+      sira: T('Sıran', 'Your place'), bekleyen: T('Bekleyen', 'Waiting'), hazir: T('Beklerken hazırlan', 'Get ready while you wait'),
+      m1: T('İmece Google Grubuna şimdiden katıl.', 'Join the İmece Google Group now.'), m2: T('Uygulamanın gizlilik sayfasını hazırla.', 'Prepare your app’s privacy page.'),
+      m3: T('İmece kurallarını oku; 14 gün, her gün bir kanıt.', 'Read the İmece rules: 14 days, one proof a day.'),
+      grup: T('Google Grubuna katıl', 'Join the Google Group'), kural: T('İmece kuralları', 'İmece rules') };
+    const on = 'background:#F2F4F1;color:#0A1220', off = 'background:transparent;color:rgba(242,244,241,.7);box-shadow:inset 0 0 0 1px rgba(242,244,241,.3)';
+    v.tr = () => this.setLang('tr'); v.en = () => this.setLang('en');
+    v.trOn = en ? 'false' : 'true'; v.enOn = en ? 'true' : 'false'; v.trSt = en ? off : on; v.enSt = en ? on : off;
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+"""
+    helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
+    page('sira.html', 'Sıradasın — Erkam İmece', 'İmece deneme turu dolu; sıran kayıtlı.', helmet, body, script, extra, pre=AUTH)
 
 
 def main():
@@ -649,6 +725,7 @@ def main():
     build_account()
     build_imece()
     build_admin()
+    build_waitlist()
     print('Site hazır:', OUT)
 
 

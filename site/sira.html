@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sıradasın — Erkam İmece</title>
+<meta name="description" content="İmece deneme turu dolu; sıran kayıtlı.">
+<meta property="og:title" content="Sıradasın — Erkam İmece">
+<meta property="og:description" content="İmece deneme turu dolu; sıran kayıtlı.">
+<link rel="canonical" href="https://erkam-web.vercel.app/sira">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erkam-web.vercel.app/sira">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://erkam-web.vercel.app/img/atolye-masa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07493A">
+<link rel="icon" href="img/erkam-simge.png">
+<meta name="robots" content="noindex, nofollow">
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065F46}
+.btn{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">Bu site JavaScript ile çalışır. Lütfen tarayıcında JavaScript’i aç.</p></noscript>
+<script type="text/x-template" id="tpl">
+<div style="box-sizing: border-box; min-height: 1100px; background: #F2F4F1; color: #0A1220; font-family: 'Source Serif 4', Georgia, serif; padding: 64px 4vw 96px">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; gap: 40px; align-items: start">
+
+<section aria-labelledby="w-title" style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857"><a href="index.html">Erkam</a> · {{t.ust}}</p>
+<div style="padding: 40px 32px; border-radius: 24px; background: #0A1220; color: #F2F4F1; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="padding: 6px 12px; border-radius: 999px; background: rgba(16,185,129,.16); color: #6EE7B7; font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 600">{{t.rozet}}</span><span style="display: flex; gap: 8px"><button type="button" class="btn" onClick="{{tr}}" aria-pressed="{{trOn}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; {{trSt}}">TR</button><button type="button" class="btn" onClick="{{en}}" aria-pressed="{{enOn}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; {{enSt}}">EN</button></span></div>
+<h1 id="w-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1">{{t.baslik}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(242,244,241,.78)">{{t.metin}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(242,244,241,.06); box-shadow: inset 0 0 0 1px rgba(242,244,241,.12)"><div style="font-size: 15px; color: rgba(242,244,241,.65)">{{t.sira}}</div><div style="margin-top: 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 650; color: #F0D080">{{sira}}</div></div>
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(242,244,241,.06); box-shadow: inset 0 0 0 1px rgba(242,244,241,.12)"><div style="font-size: 15px; color: rgba(242,244,241,.65)">{{t.bekleyen}}</div><div style="margin-top: 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 650">{{bekleyen}}</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 600">{{t.hazir}}</span>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: rgba(242,244,241,.85)">
+<li>{{t.m1}}</li>
+<li>{{t.m2}}</li>
+<li>{{t.m3}}</li>
+</ol>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="https://groups.google.com/g/erkam-imece" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #10B981; color: #04261A; text-decoration: none; font: 600 16px 'Bricolage Grotesque', sans-serif">{{t.grup}}</a>
+<a href="yasal.html#imece" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(242,244,241,.4); color: #F2F4F1; text-decoration: none; font: 600 16px 'Bricolage Grotesque', sans-serif">{{t.kural}}</a>
+</div>
+</div>
+</section>
+
+
+
+</div>
+</div>
+</script>
+<script src="js/supabase.js"></script>
+<script src="js/erkam.js"></script>
+<script src="js/mini.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { limit: 20 }; }
+  renderVals() {
+    const L = this.state.limit, uye = 20;
+    return {
+      sira: '7', bekleyen: '12', uye: String(uye), limit: L === 0 ? 'sınırsız' : String(L),
+      pct: L === 0 ? '100%' : Math.min(100, Math.round(uye / L * 100)) + '%',
+      opts: [20, 100, 1500, 0].map((n) => ({ l: n === 0 ? 'Sınırsız' : String(n), on: n === L ? 'true' : 'false',
+        go: () => this.setState({ limit: n }),
+        st: n === L ? 'background:#0A1220;color:#F2F4F1' : 'background:#F2F4F1;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.15)' }))
+    };
+  }
+}
+class Page extends Component {
+  componentDidMount() {
+    try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    Erkam.onChange(async (a) => {
+      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      try { const d = (await Erkam.rpc('kayit_durumu'))[0] || {}; if (!d.bekleme) { location.replace('imece.html'); return; } this.setState({ d }); } catch (e) {}
+    });
+  }
+  setLang(l) { try { localStorage.setItem('erkam-lang', l); } catch (e) {} document.documentElement.lang = l; this.setState({ lang: l }); }
+  renderVals() {
+    const v = super.renderVals();
+    const en = this.state.lang === 'en', T = (a, b) => en ? b : a, d = this.state.d || {};
+    const L = d.limit_ || 20;
+    v.sira = d.sira ? String(d.sira) : '…'; v.bekleyen = d.bekleyen != null ? String(d.bekleyen) : '…';
+    v.t = { ust: T('İmece', 'İmece'), rozet: T('Deneme turu · ' + L + ' / ' + L + ' dolu', 'Trial round · ' + L + ' / ' + L + ' full'),
+      baslik: T('Sıradasın. Yer açılınca ilk sen girersin.', 'You’re in line. You’ll get in as soon as a spot opens.'),
+      metin: T('İmece’yi önce ' + L + ' kişiyle deniyoruz ki kurallar herkes için düzgün işlesin. Hesabın açıldı, sıran kayıtlı. Sıran gelince bu sayfa seni kendiliğinden İmece’ye alır; Telegram grubundan da duyuracağız.', 'We’re trying İmece with ' + L + ' people first so the rules work well for everyone. Your account is open and your place is saved. When your turn comes, this page takes you into İmece; we’ll also announce it in the Telegram group.'),
+      sira: T('Sıran', 'Your place'), bekleyen: T('Bekleyen', 'Waiting'), hazir: T('Beklerken hazırlan', 'Get ready while you wait'),
+      m1: T('İmece Google Grubuna şimdiden katıl.', 'Join the İmece Google Group now.'), m2: T('Uygulamanın gizlilik sayfasını hazırla.', 'Prepare your app’s privacy page.'),
+      m3: T('İmece kurallarını oku; 14 gün, her gün bir kanıt.', 'Read the İmece rules: 14 days, one proof a day.'),
+      grup: T('Google Grubuna katıl', 'Join the Google Group'), kural: T('İmece kuralları', 'İmece rules') };
+    const on = 'background:#F2F4F1;color:#0A1220', off = 'background:transparent;color:rgba(242,244,241,.7);box-shadow:inset 0 0 0 1px rgba(242,244,241,.3)';
+    v.tr = () => this.setLang('tr'); v.en = () => this.setLang('en');
+    v.trOn = en ? 'false' : 'true'; v.enOn = en ? 'true' : 'false'; v.trSt = en ? off : on; v.enSt = en ? on : off;
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+</script>
+</body>
+</html>
