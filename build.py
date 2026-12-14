@@ -435,6 +435,8 @@ class Page extends Component {
     v.toggleRem = () => Erkam.rpc('profil_guncelle', { p_ad: p.ad, p_dil: p.dil, p_saat_dilimi: p.saat_dilimi, p_hatirlatma: p.hatirlatma === false }).then(() => Erkam.refresh()).catch((e) => this.err(Erkam.msg(e)));
     v.remTrack = p.hatirlatma === false ? 'background:rgba(10,18,32,.2)' : 'background:#10B981'; v.remKnob = p.hatirlatma === false ? 'left:3px' : 'left:25px'; v.remDim = p.hatirlatma === false ? 'opacity:.45;pointer-events:none' : '';
     v.errOn = !!S.errMsg; v.errMsg = S.errMsg || ''; v.errSt = S.errOk ? 'background:#065F46' : '';
+    // İmece Google Grubu: gerçek bağlantı (yeni sekmede açılır, döndüğünde onaylı sayılır)
+    v.joinGroup = () => { window.open('https://groups.google.com/g/erkam-imece', '_blank', 'noopener'); this.setState({ g: 'ok' }); };
     v.kNext = () => {
       const ks = S.kstep;
       if (ks === 3) { location.href = 'index.html?giris=1'; return; }
@@ -510,6 +512,7 @@ class Page extends Component {
     if (step === 3) v.nextSt = (S.v === 'ok' || S.v === 'wait') ? '' : 'opacity:.45;cursor:not-allowed';
     v.copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(S.kod || ''); } catch (e) {} this.setState({ copied: true }); };
     v.tx = Object.assign({}, v.tx, {
+      k61: T('Play Console › Kapalı test › Testçiler › Google Grupları: erkam-imece@googlegroups.com', 'Play Console › Closed testing › Testers › Google Groups: erkam-imece@googlegroups.com'),
       k82: S.v === 'wait' ? T((S.fAd || '') + ' onay sırasında', (S.fAd || '') + ' is waiting for review') : T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
       k83: T('Kayıtlar 15’e ulaşınca 14 günlük test herkes için aynı gün başlar ve sana e-posta gelir. Bu arada başkalarını test edebilirsin.', 'When sign-ups reach 15, the 14-day test starts the same day for everyone and you get an email. Meanwhile you can test others.')
     });
