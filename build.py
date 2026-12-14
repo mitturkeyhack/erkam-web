@@ -32,7 +32,7 @@ BLOBS = {
     '43284324925924abbb7c1620b7d1d79d': 'img/atolye-okul.jpg',
 }
 
-ADMIN = 'panel-ef5d4e043699.html'  # yönetim sayfası: gizli adres, yalnız yönetici rolü veri görür
+ADMIN = 'yonetim.html'  # yönetim paneli: Hesabım'dan yalnız yöneticiye görünür; şifre + güvenli cihaz (015)
 AUTH = '<script src="js/supabase.js"></script>\n<script src="js/erkam.js"></script>'
 
 SITE = 'https://erkam-web.vercel.app'   # alan adı alınınca değiştir
@@ -238,7 +238,7 @@ def build_account():
     sub('<h3 ', '<h3 ', 1)
     k = body.index('{{tx.k36}}')
     k = body.rindex('<section', 0, k)
-    body = body[:k] + '<p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
+    body = body[:k] + '<sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 12px"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></p></sc-if><p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
     extra = r"""
 class Page extends Component {
   componentDidMount() {
@@ -288,6 +288,7 @@ class Page extends Component {
         held: T(m.kazanilan + ' puan kazandın', m.kazanilan + ' points earned') };
     });
     v.outL = T('Çıkış yap', 'Sign out');
+    v.yon = !!(this.state.pr && this.state.pr.rol === 'yonetici');
     v.signOut = () => Erkam.signOut();
     const req = (konu) => { location.href = 'mailto:erkamsocialmedya@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(T('Hesap e-postam: ', 'My account email: ') + mail); };
     v.askData = () => req(T('Verilerimin kopyası', 'Copy of my data'));
@@ -655,15 +656,69 @@ def build_admin():
     body = body[:q2] + sup + err + body[q2:]
     k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
     body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
+    gate = ('<sc-if value="{{kapali}}" hint-placeholder-val="{{ false }}"><div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #F2F4F1">'
+      '<div style="width: 100%; max-width: 420px; padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 16px">'
+      '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857"><a href="index.html" style="color: inherit">Erkam</a> · Yönetim</p>'
+      '<h1 style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 650">{{kBaslik}}</h1>'
+      '<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(10,18,32,.7)">{{kMetin}}</p>'
+      '<sc-if value="{{kForm}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Yönetici şifresi</span>'
+      '<input id="y-sifre" class="fld" type="password" autocomplete="{{kAuto}}" minlength="10" required style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(10,18,32,.2); font-size: 16px"></label>'
+      '<sc-if value="{{kYeni}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Şifre tekrar</span>'
+      '<input id="y-sifre2" class="fld" type="password" autocomplete="new-password" minlength="10" required style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(10,18,32,.2); font-size: 16px"></label></sc-if>'
+      '<button type="button" class="btn" onClick="{{gonder}}" disabled="{{kMesgul}}" style="min-height: 48px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 16px \'Bricolage Grotesque\', sans-serif; cursor: pointer">{{kDugme}}</button></sc-if>'
+      '<sc-if value="{{kHata}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 15px">{{kHata}}</p></sc-if>'
+      '<sc-if value="{{kHesap}}" hint-placeholder-val="{{ false }}"><a href="index.html?giris=1" style="font-size: 15px; color: #047857">Erkam Sosyal hesabıyla giriş yap</a></sc-if>'
+      '</div></div></sc-if>')
+    cih = ('<section aria-labelledby="c-title" style="display: flex; flex-direction: column; gap: 20px">'
+      '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Güvenlik</p>'
+      '<div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 12px">'
+      '<h2 id="c-title" style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 650">Güvenli cihazlarım</h2>'
+      '<p style="margin: 0; font-size: 15px; color: rgba(10,18,32,.65)">Bu cihazlarda panel şifre sormaz. Kullanmadığını kaldır; o cihazda bir dahaki girişte şifre sorulur.</p>'
+      '<sc-for list="{{cihazlar}}" as="c" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #F7F7F5">'
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{c.ad}}</span><span style="font-size: 13px; color: rgba(10,18,32,.6)">{{c.alt}}</span></span>'
+      '<button type="button" class="btn" onClick="{{c.sil}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #F87171; background: #FFFFFF; color: #991B1B; font: 600 13px \'Bricolage Grotesque\', sans-serif">Kaldır</button></div></sc-for>'
+      '</div></section>')
+    q3 = body.index('<section aria-labelledby="q-title"')
+    body = gate + '<sc-if value="{{acik}}" hint-placeholder-val="{{ true }}">' + body[:q3] + cih + body[q3:] + '</sc-if>'
     extra = r"""
+const CIHAZ_KEY = 'erkam-yonetici';
+function cihazAdi() {
+  const u = navigator.userAgent;
+  const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Cihaz';
+  const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'Tarayıcı';
+  return br + ' · ' + os;
+}
 class Page extends Component {
   componentDidMount() {
-    Erkam.onChange((a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
-      if (!a.profile || a.profile.rol !== 'yonetici') { this.setState({ msg: 'Bu sayfa yalnız yöneticiler için.', items: [] }); return; }
-      this.load(); this.ozet(); this.sup();
+    this.setState({ kapi: 'bekle' });
+    Erkam.onChange(async (a) => {
+      if (!a.user) { this.setState({ kapi: 'hesap' }); return; }
+      let d;
+      try { d = await Erkam.rpc('yonetici_durum'); } catch (e) { this.setState({ kapi: 'hesap', kHata: Erkam.msg(e) }); return; }
+      if (!d.yonetici) { this.setState({ kapi: 'hesap' }); return; }
+      if (!d.oturum) {
+        let t = null; try { t = localStorage.getItem(CIHAZ_KEY); } catch (e) {}
+        let ok = false; if (t) { try { ok = await Erkam.rpc('yonetici_cihaz', { p_anahtar: t }); } catch (e) {} }
+        if (!ok) { this.setState({ kapi: d.sifre_var ? 'giris' : 'olustur' }); return; }
+      }
+      this.ac();
     });
   }
+  ac() { this.setState({ kapi: 'acik' }); this.load(); this.ozet(); this.sup(); this.cihaz(); }
+  async cihaz() { try { this.setState({ cl: await Erkam.rpc('yonetici_cihaz_listesi') }); } catch (e) {} }
+  async kapiGonder(ev) {
+    if (ev) ev.preventDefault();
+    const s1 = (document.getElementById('y-sifre') || {}).value || '';
+    const yeni = this.state.kapi === 'olustur';
+    if (s1.length < 10) { this.setState({ kHata: 'Şifre en az 10 karakter olmalı.' }); return; }
+    if (yeni && s1 !== ((document.getElementById('y-sifre2') || {}).value || '')) { this.setState({ kHata: 'İki şifre aynı değil.' }); return; }
+    this.setState({ kMesgul: true, kHata: '' });
+    try {
+      const t = await Erkam.rpc(yeni ? 'yonetici_sifre_olustur' : 'yonetici_giris', { p_sifre: s1, p_ad: cihazAdi() });
+      try { localStorage.setItem(CIHAZ_KEY, t); } catch (e) {}
+      this.setState({ kMesgul: false }); this.ac();
+    } catch (e) { this.setState({ kMesgul: false, kHata: Erkam.msg(e) }); }
+  }""" + r"""
   async sup() {
     try {
       const sl = await Erkam.rpc('supheli_listesi');
@@ -686,6 +741,18 @@ class Page extends Component {
   karar(app, onay) { Erkam.rpc('sahiplik_karar', { p_app: app, p_onay: onay }).then(() => this.load()).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
   renderVals() {
     const v = super.renderVals();
+    const K = this.state.kapi || 'bekle';
+    v.acik = K === 'acik'; v.kapali = !v.acik;
+    v.kForm = K === 'olustur' || K === 'giris'; v.kYeni = K === 'olustur'; v.kHesap = K === 'hesap';
+    v.kAuto = K === 'olustur' ? 'new-password' : 'current-password';
+    v.kBaslik = { bekle: 'Kontrol ediliyor…', hesap: 'Bu sayfa yalnız yönetici için', olustur: 'Yönetici şifresi oluştur', giris: 'Yeni cihaz' }[K] || '';
+    v.kMetin = { bekle: '', hesap: 'Erkam Sosyal hesabıyla giriş yapmalısın.', olustur: 'İlk kez giriyorsun. En az 10 karakterlik bir şifre belirle. Bu cihaz güvenli cihaz olarak kaydedilir, burada bir daha şifre sorulmaz.', giris: 'Bu tarayıcıyı tanımıyoruz. Şifreni bir kez gir; bu cihaz güvenli olarak kaydedilir.' }[K] || '';
+    v.kDugme = this.state.kMesgul ? 'Bekle…' : (K === 'olustur' ? 'Şifreyi oluştur' : 'Gir');
+    v.kMesgul = !!this.state.kMesgul; v.kHata = this.state.kHata || '';
+    v.gonder = (e) => this.kapiGonder(e);
+    v.cihazlar = (this.state.cl || []).map((c) => ({ ad: c.ad + (c.bu ? ' (bu cihaz)' : ''),
+      alt: 'Son giriş: ' + new Date(c.son).toLocaleString('tr-TR') + ' · Eklendi: ' + new Date(c.created_at).toLocaleDateString('tr-TR'),
+      sil: () => Erkam.rpc('yonetici_cihaz_sil', { p_id: c.id }).then(() => { if (c.bu) { try { localStorage.removeItem(CIHAZ_KEY); } catch (e) {} location.reload(); } else this.cihaz(); }) }));
     const it = this.state.items || [];
     const once = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? m + ' dakika önce' : Math.round(m / 60) + ' saat önce'; };
     v.queue = it.map((r) => {

@@ -85,7 +85,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   (yeni profil sınır doluysa sıraya; yönetici de sayılır), kayit_durumu(), kayit_ozet(), kayit_limiti_ayarla(n) (yalnız yonetici; sıradakileri kayıt sırasıyla alır,
   notifications 'kayit_acildi'), sıradakiler teste katılamaz/uygulama ekleyemez (tetikleyiciler). Site: sira.html (TR/EN, noindex), imece.html bekleme → sira.html,
   yonetim.html üstte "Kayıt sınırı" kartı. E-POSTA YOK: metinler "Telegram'dan duyuracağız / sayfa seni alır" diye değiştirildi (tasarımda e-posta yazıyordu).
-- YAPILDI (2026-12-15 00:45): Yönetim sayfası GİZLİ adreste: site/panel-ef5d4e043699.html (build.py ADMIN sabiti; yonetim.html silindi; hiçbir yerde bağlantı yok,
+- YAPILDI (2026-12-15 00:45): Yönetim sayfası (ESKİ, 015'te yonetim.html oldu) GİZLİ adreste: site/panel-ef5d4e043699.html (build.py ADMIN sabiti; yonetim.html silindi; hiçbir yerde bağlantı yok,
   noindex; veriler zaten yalnız rol=yonetici'ye açık). 009 UYGULANDI: aynı cihaz/ağ kontrolü — KİMSEYİ ENGELLEMEZ, yalnız yöneticiye: cihaz_izleri (tarayıcı localStorage
   'erkam-cihaz' rastgele kimlik + IP /24|/64 ağının tuzlu sha256 özeti; ham IP yok; 30 gün sonra pg_cron 'imece-cihaz-temizle' siler), cihaz_bildir() (erkam.js girişte çağırır),
   supheler tablosu (ayni_cihaz / ayni_ag / ayni_kanit), supheli_listesi() (ad + e-posta görünür) + supheli_bakildi(). Panelde "Şüpheliler" kartı. KVKK metnine (TR/EN, canvas da) eklendi.
@@ -110,6 +110,10 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   ornek_gorsel_ekle RPC, Storage kanitlar/<uid>/ornek/. kanit_kontrol v2: kanıtı örneklerle karşılaştırır (orneklerle_uyumlu hayir → şüpheli).
   Erkam uygulamasına 3 örnek görsel eklendi (kullanıcının telefon ekranları; geçici ornek_yukle_gecici fonksiyonu ile, sonra 404 yapıldı, panelden silinebilir).
   Birden çok hesaptan Gemini anahtarı ile kota aşma YAPILMAYACAK (Google kuralı).
+- YAPILDI (02:40) 015 UYGULANDI: Yönetim paneli artık site/yonetim.html (gizli panel-ef5d… adresi KALDIRILDI); Hesabım'da yalnız rol=yonetici'ye "Yönetim paneli" düğmesi.
+  Kapı: yonetici_sifre (bcrypt), yonetici_cihazlar (localStorage 'erkam-yonetici' rastgele anahtar, DB'de sha256), yonetici_oturumlar (JWT session_id).
+  İlk giriş şifre oluştur → cihaz güvenli; yeni cihazda bir kez şifre (15 dk'da 5 deneme). TÜM yönetici RPC'leri + Storage yönetici okuması _yonetici_oturum() ister (sunucu tarafı).
+  Panelde "Güvenli cihazlarım" kartı (kaldır). Şifre unutulursa: delete from yonetici_sifre where uye=… (kullanıcı onayıyla). IP ile değil cihaz anahtarıyla (mobil IP değişir).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
