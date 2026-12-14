@@ -328,7 +328,8 @@ def build_imece():
     sub('type="url" value="https://mehmetk.github.io/hesapdefteri/gizlilik"', 'id="f-giz" type="url" value="{{fGiz}}" placeholder="https://..."')
     i = body.index('<sc-if value="{{s3}}"'); j = body.index('<sc-if value="{{s4}}"')
     body = body[:i] + open(ROOT / 'src' / 'imece_s3.html', encoding='utf-8').read() + '\n\n      ' + body[j:]
-    body += '<input type="file" id="own-file" accept="image/*" hidden>'
+    sub('<div style="display:flex;gap:12px;flex-wrap:wrap"><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#0E7A5A,#06281F)"></span><button type="button" style="', '<div style="display:flex;gap:12px;flex-wrap:wrap"><sc-for each="{{refs}}" as="r"><span style="width:96px;height:180px;border-radius:14px;background:#0A1220 center/cover no-repeat;background-image:url({{r.u}});position:relative"><button type="button" onClick="{{r.del}}" aria-label="Sil" style="position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer">×</button></span></sc-for><button type="button" onClick="{{pickRef}}" hidden="{{refFull}}" style="')
+    body += '<input type="file" id="own-file" accept="image/*" hidden><input type="file" id="ref-file" accept="image/*" multiple hidden>'
     sub('>Hesap Defteri</span><span', '>{{fAd}}</span><span')
     sub('>com.mehmetk.hesapdefteri</span>', '>{{fPkg}}</span>')
     # Testlerim
@@ -382,6 +383,14 @@ class Page extends Component {
       const file = of.files && of.files[0]; of.value = '';
       if (!file) return;
       try { this._own = await kucult(file); this.setState({ ownName: file.name.slice(0, 40) }); } catch (e) { this.err('Görüntü okunamadı.'); }
+    });
+    const rf = document.getElementById('ref-file');
+    rf.addEventListener('change', async () => {
+      const fs = Array.from(rf.files || []); rf.value = '';
+      this._refs = this._refs || [];
+      for (const file of fs) { if (this._refs.length >= 4) break;
+        try { const k = await kucult(file); k.u = URL.createObjectURL(k.blob); this._refs.push(k); } catch (e) { this.err('Görüntü okunamadı.'); } }
+      this.setState({ nRef: this._refs.length });
     });
     const f = document.getElementById('pf-file');
     f.addEventListener('change', async () => {
@@ -493,9 +502,23 @@ class Page extends Component {
       }
       this.setState({ v: 'busy' }); ask();
     };
+    const RF = this._refs || [];
+    v.refs = RF.map((k, i) => ({ u: k.u, del: () => { RF.splice(i, 1); this.setState({ nRef: RF.length }); } }));
+    v.refFull = RF.length >= 4;
+    v.pickRef = () => document.getElementById('ref-file').click();
+    const refYukle = async (app) => {
+      const yol = [];
+      for (const k of RF) {
+        const path = S.user.id + '/ornek/' + app + '-' + k.sha.slice(0, 12) + '.webp';
+        const up = await Erkam.sb.storage.from('kanitlar').upload(path, k.blob, { contentType: 'image/webp', upsert: true });
+        if (!up.error) yol.push(path);
+      }
+      if (yol.length) await Erkam.rpc('ornek_gorsel_ekle', { p_app: app, p_dosyalar: yol });
+    };
     v.next = () => {
       if (step === 1) {
         const a = val('f-ad'); if (a.length < 2) { this.err(T('Uygulamanın adını yaz.', 'Enter the app name.')); return; }
+        if (RF.length < 2) { this.err(T('Uygulamanın içinden en az 2 ekran görüntüsü ekle. Testçilerin kanıtları bunlarla karşılaştırılır.', 'Add at least 2 screenshots from inside the app. Testers\' proofs are compared with them.')); return; }
         this.setState({ fAd: a, fSoru: val('f-soru'), step: 2 }); return;
       }
       if (step === 2) {
@@ -506,7 +529,7 @@ class Page extends Component {
         if (g && !/^https:\/\//.test(g)) { this.err(T('Gizlilik bağlantısı https:// ile başlamalı.', 'Privacy link must start with https://')); return; }
         this.setState({ fOpt: o, fPkg: k, fGiz: g });
         Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null })
-          .then((d) => { const r = d && d[0]; this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
+          .then(async (d) => { const r = d && d[0]; try { await refYukle(r.app); } catch (e) {} this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
           .catch((e) => this.err(Erkam.msg(e)));
         return;
       }

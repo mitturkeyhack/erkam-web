@@ -105,7 +105,10 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   eski "ekran saati o güne aitse anında onay" kuralı KALDIRILDI; kanıt gelince tetikleyici pg_net ile Edge Function kanit_kontrol'ü çağırır (x-cron-anahtar):
   Gemini telefon ekranı mı / uygulama açık mı / okunan tarih / düzenleme izi → onay (+1) | supheli (supheler 'ai_supheli', panelde) | belirsiz (geliştirici/24 saat).
   Gemini yoksa/kota dolarsa eski akış. sahiplik_kontrol v6: görsel yolu Gemini ile okur. Anahtar denemesi 200. GERÇEK KANITLA HENÜZ DENENMEDİ.
-  YAPILACAK: KVKK/Yasal metne "kanıt görselleri Google Gemini ile otomatik incelenir (ücretsiz kotada Google ürün geliştirmede kullanabilir)" + kural metni güncelle (tasarım onayı).
+  YAPILDI: KVKK (TR/EN) Gemini cümlesi + İmece kural metni güncellendi (canvas da).
+  014 UYGULANDI: apps.ornek_gorseller (geliştiricinin uygulama içi örnek ekranları, 2-4 adet, 1. adımdaki tasarımdaki "Ekran görüntüleri en az 2" alanı artık gerçek),
+  ornek_gorsel_ekle RPC, Storage kanitlar/<uid>/ornek/. kanit_kontrol v2: kanıtı örneklerle karşılaştırır (orneklerle_uyumlu hayir → şüpheli).
+  Mevcut Erkam uygulamasının örnek görseli YOK (eklemek için panel/yol yok; gerekirse SQL ile).
   Birden çok hesaptan Gemini anahtarı ile kota aşma YAPILMAYACAK (Google kuralı).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).

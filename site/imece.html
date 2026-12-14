@@ -275,7 +275,7 @@ input,textarea,select{font:inherit}
           <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k51}}</span><input class="fld" type="text" placeholder="{{tx.a5}}"></label>
           <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k52}}</span><textarea id="f-soru" class="fld" rows="3" maxlength="200" placeholder="{{tx.a6}}" style="height:auto;padding:14px 16px;line-height:1.5;resize:vertical"></textarea></label>
           <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600">{{tx.k53}} <span style="font-weight:400;color:rgba(10,18,32,.6)">{{tx.k54}}</span></span>
-            <div style="display:flex;gap:12px;flex-wrap:wrap"><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#0E7A5A,#06281F)"></span><button type="button" style="width:96px;height:180px;border-radius:14px;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{tx.k55}}</button></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap"><sc-for each="{{refs}}" as="r"><span style="width:96px;height:180px;border-radius:14px;background:#0A1220 center/cover no-repeat;background-image:url({{r.u}});position:relative"><button type="button" onClick="{{r.del}}" aria-label="Sil" style="position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer">×</button></span></sc-for><button type="button" onClick="{{pickRef}}" hidden="{{refFull}}" style="width:96px;height:180px;border-radius:14px;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);cursor:pointer;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{tx.k55}}</button></div>
           </div>
         </div>
       </sc-if>
@@ -665,7 +665,7 @@ input,textarea,select{font:inherit}
 </sc-if>
 
 <sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:14px;background:#0A1220;color:#F2F4F1;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:16px;line-height:1.5;{{errSt}}">{{errMsg}}</div></sc-if></div>
-<input type="file" id="own-file" accept="image/*" hidden><input type="file" id="pf-file" accept="image/*" hidden></script>
+<input type="file" id="own-file" accept="image/*" hidden><input type="file" id="ref-file" accept="image/*" multiple hidden><input type="file" id="pf-file" accept="image/*" hidden></script>
 <script src="js/supabase.js"></script>
 <script src="js/erkam.js"></script>
 <script src="js/mini.js"></script>
@@ -897,6 +897,14 @@ class Page extends Component {
       if (!file) return;
       try { this._own = await kucult(file); this.setState({ ownName: file.name.slice(0, 40) }); } catch (e) { this.err('Görüntü okunamadı.'); }
     });
+    const rf = document.getElementById('ref-file');
+    rf.addEventListener('change', async () => {
+      const fs = Array.from(rf.files || []); rf.value = '';
+      this._refs = this._refs || [];
+      for (const file of fs) { if (this._refs.length >= 4) break;
+        try { const k = await kucult(file); k.u = URL.createObjectURL(k.blob); this._refs.push(k); } catch (e) { this.err('Görüntü okunamadı.'); } }
+      this.setState({ nRef: this._refs.length });
+    });
     const f = document.getElementById('pf-file');
     f.addEventListener('change', async () => {
       const file = f.files && f.files[0]; f.value = '';
@@ -1007,9 +1015,23 @@ class Page extends Component {
       }
       this.setState({ v: 'busy' }); ask();
     };
+    const RF = this._refs || [];
+    v.refs = RF.map((k, i) => ({ u: k.u, del: () => { RF.splice(i, 1); this.setState({ nRef: RF.length }); } }));
+    v.refFull = RF.length >= 4;
+    v.pickRef = () => document.getElementById('ref-file').click();
+    const refYukle = async (app) => {
+      const yol = [];
+      for (const k of RF) {
+        const path = S.user.id + '/ornek/' + app + '-' + k.sha.slice(0, 12) + '.webp';
+        const up = await Erkam.sb.storage.from('kanitlar').upload(path, k.blob, { contentType: 'image/webp', upsert: true });
+        if (!up.error) yol.push(path);
+      }
+      if (yol.length) await Erkam.rpc('ornek_gorsel_ekle', { p_app: app, p_dosyalar: yol });
+    };
     v.next = () => {
       if (step === 1) {
         const a = val('f-ad'); if (a.length < 2) { this.err(T('Uygulamanın adını yaz.', 'Enter the app name.')); return; }
+        if (RF.length < 2) { this.err(T('Uygulamanın içinden en az 2 ekran görüntüsü ekle. Testçilerin kanıtları bunlarla karşılaştırılır.', 'Add at least 2 screenshots from inside the app. Testers\' proofs are compared with them.')); return; }
         this.setState({ fAd: a, fSoru: val('f-soru'), step: 2 }); return;
       }
       if (step === 2) {
@@ -1020,7 +1042,7 @@ class Page extends Component {
         if (g && !/^https:\/\//.test(g)) { this.err(T('Gizlilik bağlantısı https:// ile başlamalı.', 'Privacy link must start with https://')); return; }
         this.setState({ fOpt: o, fPkg: k, fGiz: g });
         Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null })
-          .then((d) => { const r = d && d[0]; this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
+          .then(async (d) => { const r = d && d[0]; try { await refYukle(r.app); } catch (e) {} this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
           .catch((e) => this.err(Erkam.msg(e)));
         return;
       }
