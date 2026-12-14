@@ -977,8 +977,8 @@ class Page extends Component {
       dot: i === yon ? 'background:#10B981;color:#04261A' : 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.2)',
       tagSt: i === 2 ? 'background:#F2F4F1;color:rgba(10,18,32,.7)' : 'background:#D1FAE5;color:#065F46' }));
     v.ownA = yon === 0; v.ownB = yon === 1; v.ownC = yon === 2;
-    v.robot = T('Robot adresi birkaç gün içinde burada olacak', 'The robot address will be here in a few days');
-    v.copyRobot = () => {};
+    v.robot = 'imece-robot@erkam-web.iam.gserviceaccount.com';
+    v.copyRobot = () => { try { navigator.clipboard && navigator.clipboard.writeText(v.robot); } catch (e) {} this.err(T('Adres kopyalandı.', 'Address copied.'), true); };
     v.vWait = S.v === 'wait'; v.vIdle = S.v === 'idle' || !S.v;
     v.verifyL = yon === 0 ? T('Kodu ekledim, kontrol et', 'I added the code, check') : yon === 1 ? T('Ekledim, kontrol et', 'Added, check') : T('Gönder', 'Send');
     v.ownFileL = S.ownName || T('Ekran görüntüsü seç', 'Choose a screenshot');
