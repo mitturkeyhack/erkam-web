@@ -45,6 +45,11 @@
       self.fns.push(f);
       return 'data-on-' + ev.toLowerCase() + '="' + (self.fns.length - 1) + '"';
     });
+    // Mantıksal öznitelikler: false ise hiç yazılmaz (disabled="false" yine de kilitler)
+    txt = txt.replace(/\b(disabled|checked|hidden|readonly|selected)="\{\{\s*([\w.$]+)\s*\}\}"/g, function (_, at, key) {
+      var v = look(key, scope);
+      return (v === true || v === 'true') ? at : '';
+    });
     return txt.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, function (_, key) {
       var v = look(key, scope);
       if (v === true) return 'true';

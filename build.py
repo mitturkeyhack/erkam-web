@@ -299,6 +299,247 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
     page('hesap.html', 'Hesabım — Erkam', 'Erkam hesabın: İmece puanın, testlerin ve ayarların.', helmet, body, script, extra, pre=AUTH)
 
 
+def build_imece():
+    helmet, body, script = split(SRC / 'Imece.dc.html')
+    for a, b in [('href="Main.dc.html#atolye"', 'href="index.html#atolye"'), ('href="Main.dc.html"', 'href="index.html"'),
+                 ('href="Hesap.dc.html"', 'href="hesap.html"'), ('href="Imece.dc.html"', 'href="imece.html"'),
+                 ('href="ImeceEposta.dc.html"', 'href="hesap.html"'), ('href="Yasal.dc.html"', 'href="yasal.html#imece"')]:
+        body = body.replace(a, b)
+
+    def sub(a, b, n=1):
+        nonlocal body
+        assert body.count(a) >= n, a
+        body = body.replace(a, b, n)
+
+    def wrap_article(marker, cond):
+        nonlocal body
+        i = body.index(marker)
+        s = body.rindex('<article', 0, i)
+        e = body.index('</article>', i) + len('</article>')
+        body = body[:s] + '<sc-if value="{{%s}}" hint-placeholder-val="{{ false }}">' % cond + body[s:e] + '</sc-if>' + body[e:]
+
+    sub('>M</a>', '>{{meIni}}</a>')
+    # Uygulama ekle formu: alanlara kimlik, örnek değerleri kaldır
+    sub('<input class="fld" type="text" placeholder="{{tx.a4}}"', '<input id="f-ad" class="fld" type="text" maxlength="60" value="{{fAd}}" placeholder="{{tx.a4}}"')
+    sub('<textarea class="fld" rows="3" placeholder="{{tx.a6}}"', '<textarea id="f-soru" class="fld" rows="3" maxlength="200" placeholder="{{tx.a6}}"')
+    sub('type="url" value="https://play.google.com/apps/testing/com.mehmetk.hesapdefteri"', 'id="f-opt" type="url" value="{{fOpt}}" placeholder="https://play.google.com/apps/testing/..."')
+    sub('type="text" value="com.mehmetk.hesapdefteri"', 'id="f-pkg" type="text" value="{{fPkg}}" placeholder="com.ornek.uygulama"')
+    sub('type="url" value="https://mehmetk.github.io/hesapdefteri/gizlilik"', 'id="f-giz" type="url" value="{{fGiz}}" placeholder="https://..."')
+    sub('ERKAM-7F3K', '{{kod}}')
+    sub('>Hesap Defteri</span><span', '>{{fAd}}</span><span')
+    sub('>com.mehmetk.hesapdefteri</span>', '>{{fPkg}}</span>')
+    # Testlerim
+    sub('>2</dd>', '>{{nTests}}</dd>')
+    sub('s***@gmail.com</span>', '{{maskMail}}</span>')
+    wrap_article('>8/15<', 'never')
+    wrap_article('{{tx.k102}}', 'hasMyApp')
+    sub('<img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:23%">',
+        '<span aria-hidden="true" style="flex:none;width:56px;height:56px;border-radius:23%;background:#10B981;color:#0A1220;display:flex;align-items:center;justify-content:center;font:700 24px \'Bricolage Grotesque\',sans-serif">{{myL}}</span>')
+    sub('font-size:22px;font-weight:600">Erkam</span><span style="font-size:15px;color:rgba(242,244,241,.65)">{{tx.k102}}', 'font-size:22px;font-weight:600">{{myAd}}</span><span style="font-size:15px;color:rgba(242,244,241,.65)">{{myState}}')
+    wrap_article('{{nx.ferS}}', 'never')
+    # Kanıt: gerçek dosya seçimi ve cevap alanı
+    sub('<input class="fld" type="text" placeholder="{{tx.a10}}"', '<input id="pf-cevap" class="fld" type="text" maxlength="200" placeholder="{{tx.a10}}"')
+    sub('>Ekran_20261211_2014.jpg<', '>{{shotName}}<')
+    sub('>20.14<', '>{{shotTime}}<')
+    # Hata / bilgi kutusu
+    k = body.rindex('</div>')
+    body = body[:k] + '<sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:14px;background:#0A1220;color:#F2F4F1;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:16px;line-height:1.5;{{errSt}}">{{errMsg}}</div></sc-if>' + body[k:]
+    body += '<input type="file" id="pf-file" accept="image/*" hidden>'
+    extra = r"""
+const COLS = ['#2563EB', '#C2410C', '#7C3AED', '#0E7490', '#15803D', '#B45309', '#BE185D'];
+const gunu = (b) => b ? Math.floor((Date.now() - new Date(b + 'T00:00:00+03:00')) / 864e5) + 1 : 0;
+async function sha256(buf) { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function kucult(file) {
+  const bmp = await createImageBitmap(file);
+  const r = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let q = 0.8, blob;
+  do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.15; } while (blob && blob.size > 150000 && q > 0.2);
+  // Algısal özet (8x8 ortalama özeti): aynı ekranın tekrar gönderilmesini yakalar
+  const s = document.createElement('canvas'); s.width = 8; s.height = 8; const g = s.getContext('2d'); g.drawImage(bmp, 0, 0, 8, 8);
+  const px = g.getImageData(0, 0, 8, 8).data, gr = [];
+  for (let i = 0; i < 64; i++) gr.push(px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114);
+  const ort = gr.reduce((a, b) => a + b, 0) / 64;
+  let bits = ''; gr.forEach((v) => { bits += v > ort ? '1' : '0'; });
+  const phash = BigInt('0b' + bits).toString(16).padStart(16, '0');
+  return { blob, phash, sha: await sha256(await blob.arrayBuffer()) };
+}
+class Page extends Component {
+  componentDidMount() {
+    try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    this.setState({ day: 14 });
+    this.load();
+    Erkam.onChange((a) => { this.setState({ user: a.user, prof: a.profile }); this.load(); });
+    const f = document.getElementById('pf-file');
+    f.addEventListener('change', async () => {
+      const file = f.files && f.files[0]; f.value = '';
+      if (!file) return;
+      try {
+        this._shot = await kucult(file); this._shotAt = new Date(file.lastModified || Date.now());
+        const d = this._shotAt;
+        this.setState({ shot: true, shotName: file.name.slice(0, 40), shotTime: String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0') });
+      } catch (e) { this.err('Görüntü okunamadı. Başka bir ekran görüntüsü dene.'); }
+    });
+  }
+  isMember() { return !!this.state.user; }
+  err(m, ok) { super.setState({ errMsg: m, errOk: !!ok }); clearTimeout(this._e); this._e = setTimeout(() => super.setState({ errMsg: '' }), 5000); }
+  async load() {
+    const v = await Erkam.sb.rpc('imece_vitrin');
+    const rows = v.data || [];
+    let mem = [], my = null, prf = [];
+    const u = this.state.user;
+    if (u) {
+      const m = await Erkam.sb.from('test_members').select('test,durum,kazanilan,geri_bildirim_tamam,sira').eq('uye', u.id);
+      mem = m.data || [];
+      const ids = mem.map((x) => x.test);
+      const ex = ids.length ? (await Erkam.sb.from('tests').select('id,durum,baslangic,app:apps(ad,gunluk_soru)').in('id', ids)).data || [] : [];
+      mem.forEach((x) => { x.t = ex.find((t) => t.id === x.test) || {}; });
+      const p = await Erkam.sb.from('proofs').select('test,gun,durum').eq('uye', u.id);
+      prf = p.data || [];
+      const a = await Erkam.sb.from('apps').select('id,ad,package_name,sahiplik_kodu,sahiplik_onay,tests(id,durum,baslangic)').eq('sahip', u.id).order('created_at', { ascending: false }).limit(1);
+      my = (a.data || [])[0] || null;
+      if (my) { const t = (my.tests || []).find((x) => ['kayit', 'suruyor', 'durdu'].includes(x.durum)); my.test = t || null;
+        if (my.test) { const c = rows.find((r) => r.test === my.test.id); my.kisi = c ? c.kisi : 0; } }
+    }
+    this.setState({ vit: rows, mem, my, prf });
+  }
+  renderVals() {
+    const S = this.state, en = S.lang === 'en', T = (a, b) => en ? b : a;
+    const rows = S.vit || [];
+    // Vitrin verisini tasarımın beklediği biçime çevir
+    COMM.length = 0;
+    rows.forEach((r, i) => COMM.push({ id: r.test, n: r.ad, d: r.gelistirici || 'Erkam', c: '', col: COLS[i % COLS.length], L: (r.ad[0] || '?').toLocaleUpperCase('tr'),
+      t: r.durum === 'suruyor' ? 15 : r.kisi, day: Math.max(1, Math.min(14, gunu(r.baslangic))), what: r.gunluk_soru || T('Uygulamayı her gün aç, bir ekran görüntüsü yükle.', 'Open the app daily and upload a screenshot.') }));
+    const mem = S.mem || [];
+    const joined = {}; COMM.forEach((c, i) => { if (mem.some((m) => m.test === c.id)) joined[6 + i] = true; });
+    this.state.joined = joined;
+    const v = super.renderVals();
+    v.cats = []; v.erkam = [];
+    v.comm = (v.comm || []).filter((c) => c.n);
+    const u = S.user || {}, p = S.prof || {};
+    const ad = p.ad || (u.email || '').split('@')[0] || '';
+    v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
+    v.puan = p.puan == null ? 0 : p.puan; v.puanLbl = v.puan + T(' puan', ' points'); v.puanAria = v.puan + T(' imece puanı', ' İmece points');
+    v.trustV = '%' + (p.guven == null ? 100 : p.guven);
+    const mail = u.email || ''; v.maskMail = mail ? mail[0] + '***@' + mail.split('@')[1] : '';
+    v.remOnA = p.hatirlatma === false ? 'false' : 'true';
+    v.toggleRem = () => Erkam.rpc('profil_guncelle', { p_ad: p.ad, p_dil: p.dil, p_saat_dilimi: p.saat_dilimi, p_hatirlatma: p.hatirlatma === false }).then(() => Erkam.refresh()).catch((e) => this.err(Erkam.msg(e)));
+    v.remTrack = p.hatirlatma === false ? 'background:rgba(10,18,32,.2)' : 'background:#10B981'; v.remKnob = p.hatirlatma === false ? 'left:3px' : 'left:25px'; v.remDim = p.hatirlatma === false ? 'opacity:.45;pointer-events:none' : '';
+    v.errOn = !!S.errMsg; v.errMsg = S.errMsg || ''; v.errSt = S.errOk ? 'background:#065F46' : '';
+    v.kNext = () => {
+      const ks = S.kstep;
+      if (ks === 3) { location.href = 'index.html?giris=1'; return; }
+      return super.renderVals().kNext();
+    };
+    // Teste katıl
+    const ap = COMM[S.dr - 6];
+    v.join = () => {
+      if (!S.user) { location.href = 'index.html?giris=1'; return; }
+      if (!S.consent) { this.setState({ consentWarn: true }); return; }
+      if (!ap) return;
+      Erkam.rpc('teste_katil', { p_test: ap.id })
+        .then((d) => { this.setState({ consent: false }); this.err(d === 'yedek' ? T('Yedek olarak kaydoldun.', 'You joined as a spare.') : T('Kaydoldun. 15 kişi dolunca test başlar.', 'You’re in. The test starts at 15.'), true); this.load(); Erkam.refresh(); })
+        .catch((e) => this.err(Erkam.msg(e)));
+    };
+    // Uygulama ekle
+    const step = S.step, val = (id) => ((document.getElementById(id) || {}).value || '').trim();
+    v.fAd = S.fAd || ''; v.fOpt = S.fOpt || ''; v.fPkg = S.fPkg || ''; v.fGiz = S.fGiz || ''; v.kod = S.kod || '…';
+    v.verify = () => {
+      this.setState({ v: 'busy' });
+      Erkam.sb.functions.invoke('sahiplik_kontrol', { body: { app: S.appId } })
+        .then(({ data, error }) => { if (error || !data || !data.ok) { this.setState({ v: 'idle' }); this.err((data && data.hata) || T('Kontrol edilemedi, tekrar dene.', 'Could not check, try again.')); } else this.setState({ v: 'ok' }); });
+    };
+    v.next = () => {
+      if (step === 1) {
+        const a = val('f-ad'); if (a.length < 2) { this.err(T('Uygulamanın adını yaz.', 'Enter the app name.')); return; }
+        this.setState({ fAd: a, fSoru: val('f-soru'), step: 2 }); return;
+      }
+      if (step === 2) {
+        const o = val('f-opt'), k = val('f-pkg'), g = val('f-giz');
+        if (!/^https:\/\/play\.google\.com\/apps\/testing\//.test(o)) { this.err(T('Katılma bağlantısı https://play.google.com/apps/testing/ ile başlamalı.', 'The opt-in link must start with https://play.google.com/apps/testing/')); return; }
+        if (!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$/.test(k)) { this.err(T('Paket adı com.ornek.uygulama gibi olmalı.', 'Package name should look like com.example.app.')); return; }
+        if (o.indexOf(k) < 0) { this.err(T('Paket adı bağlantıdakiyle aynı olmalı.', 'The package name must match the link.')); return; }
+        if (g && !/^https:\/\//.test(g)) { this.err(T('Gizlilik bağlantısı https:// ile başlamalı.', 'Privacy link must start with https://')); return; }
+        this.setState({ fOpt: o, fPkg: k, fGiz: g });
+        Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null })
+          .then((d) => { const r = d && d[0]; this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
+          .catch((e) => this.err(Erkam.msg(e)));
+        return;
+      }
+      if (step === 3) { if (S.v === 'ok') this.setState({ step: 4 }); return; }
+      if (step === 4 && S.rulesOk) { this.setState({ sent: true }); this.load(); }
+    };
+    v.copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(S.kod || ''); } catch (e) {} this.setState({ copied: true }); };
+    v.tx = Object.assign({}, v.tx, {
+      k82: T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
+      k83: T('Kayıtlar 15’e ulaşınca 14 günlük test herkes için aynı gün başlar ve sana e-posta gelir. Bu arada başkalarını test edebilirsin.', 'When sign-ups reach 15, the 14-day test starts the same day for everyone and you get an email. Meanwhile you can test others.')
+    });
+    // Testlerim
+    const prf = S.prf || [];
+    const run = mem.filter((m) => ['kayitli', 'yedek', 'aktif'].includes(m.durum));
+    v.nTests = String(mem.filter((m) => m.durum === 'bitirdi').length);
+    v.emanet = v.puan < 0 ? -v.puan : 0;
+    const mine = run.map((m, k) => {
+      const t = m.t || {}, n = (t.app && t.app.ad) || '', d = t.durum === 'suruyor' ? gunu(t.baslangic) : 0;
+      const ps = prf.filter((x) => x.test === m.test);
+      const today = d >= 1 && d <= 14 && ps.some((x) => x.gun === d);
+      const cells = Array.from({ length: 14 }, (_, i) => {
+        const g = i + 1, pr = ps.find((x) => x.gun === g);
+        if (pr) return { n: g, tip: T(g + '. gün kanıt yüklendi', 'Day ' + g + ': proof uploaded'), st: pr.durum === 'red' ? 'background:#FDE68A;color:#713F12' : 'background:#10B981;color:#04261A' };
+        if (d && g < d) return { n: g, tip: T(g + '. gün kanıt yok', 'Day ' + g + ': no proof'), st: 'background:#F4C7C0;color:#7F1D1D' };
+        if (d && g === d) return { n: g, tip: T('Bugün', 'Today'), st: 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 2px #0A1220' };
+        return { n: g, tip: T(g + '. gün', 'Day ' + g), st: 'background:#F2F4F1;color:rgba(10,18,32,.45)' };
+      });
+      const can = m.durum === 'aktif' && d >= 1 && d <= 14 && !today;
+      return { n, L: (n[0] || '?').toLocaleUpperCase('tr'), col: COLS[k % COLS.length], cells, test: m.test, day: d, q: (t.app && t.app.gunluk_soru) || '',
+        sub: d ? T('14 günün ' + Math.min(d, 14) + '. günü', 'Day ' + Math.min(d, 14) + ' of 14') : (m.durum === 'yedek' ? T('Yedektesin · 15 kişi bekleniyor', 'Spare · waiting for 15') : T('15 kişi bekleniyor', 'Waiting for 15 people')),
+        emL: T('+' + m.kazanilan + ' kazanıldı', '+' + m.kazanilan + ' earned'), aria: n, upd: false, rej: false, canAppeal: false,
+        checked: !can, checkLabel: today ? T('Bugünkü kanıt yüklendi', 'Today’s proof uploaded') : T('Bugünün kanıtını yükle', 'Upload today’s proof'),
+        proof: () => { if (can) this.setState({ proof: k, shot: false }); }, fbDone: m.geri_bildirim_tamam, fbAsk: false, fbOpen: false };
+    });
+    v.mine = mine;
+    const pf = mine[Math.max(0, S.proof)] || { n: '', q: '', day: 0 };
+    v.pf = pf; v.pfSub = pf.n + T(' · ' + pf.day + '. gün', ' · day ' + pf.day);
+    v.shotName = S.shotName || ''; v.shotTime = S.shotTime || '';
+    v.pickShot = () => document.getElementById('pf-file').click();
+    v.sendProof = async () => {
+      if (!S.shot || !this._shot || this._busy) return;
+      this._busy = true;
+      try {
+        const path = S.user.id + '/' + pf.test + '/' + pf.day + '-' + this._shot.sha.slice(0, 12) + '.webp';
+        const up = await Erkam.sb.storage.from('kanitlar').upload(path, this._shot.blob, { contentType: 'image/webp', upsert: false });
+        if (up.error && !/exists/i.test(up.error.message)) throw up.error;
+        await Erkam.rpc('kanit_gonder', { p_test: pf.test, p_dosya: path, p_sha256: this._shot.sha, p_phash: this._shot.phash, p_ekran_saati: this._shotAt.toISOString(), p_cevap: val('pf-cevap') || null });
+        this._shot = null; this.setState({ proof: -1, shot: false }); this.err(T('Kanıt gönderildi. Geliştirici onaylayınca +1 puan.', 'Proof sent. +1 point once approved.'), true); this.load();
+      } catch (e) { this.err(Erkam.msg(e)); } finally { this._busy = false; }
+    };
+    // Benim uygulamam
+    const my = S.my;
+    v.hasMyApp = !!(my && my.test); v.never = false;
+    if (my) {
+      v.myAd = my.ad; v.myL = (my.ad[0] || '?').toLocaleUpperCase('tr');
+      v.myState = !my.sahiplik_onay ? T('Sahiplik onayı bekleniyor', 'Waiting for ownership check') : (my.test && my.test.durum === 'suruyor' ? T('Test sürüyor', 'Test running') : T('Kayıt toplanıyor', 'Gathering sign-ups'));
+      const ok = my.test && my.test.durum === 'suruyor' ? 15 : (my.kisi || 0);
+      v.ok = ok;
+      v.seatBar = Array.from({ length: 15 }, (_, i) => ({ st: i < ok ? 'background:#10B981' : (i >= 12 ? 'background:rgba(242,244,241,.12);box-shadow:inset 0 0 0 1px rgba(242,244,241,.25)' : 'background:rgba(242,244,241,.12)') }));
+      v.seatNote = ok >= 15 ? '' : T((15 - ok) + ' kayıt daha gerekiyor. 15 olunca 14 gün herkes için aynı gün başlar ve testçilere e-posta gider.', (15 - ok) + ' more sign-ups needed. At 15, the 14 days start the same day for everyone and testers get an email.');
+    }
+    v.testers = [];
+    return v;
+  }
+  setState(p) {
+    if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
+    return super.setState(p);
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+"""
+    page('imece.html', 'Erkam İmece — Android kapalı test topluluğu',
+         'Google Play kapalı testi için 15 testçiyi imeceyle bul. Başkasının uygulamasını test et, puan kazan; kendi uygulamanı 14 günlük teste çıkar.',
+         helmet, body, script, extra, pre=AUTH)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -310,6 +551,7 @@ def main():
     build_home()
     build_legal()
     build_account()
+    build_imece()
     print('Site hazır:', OUT)
 
 

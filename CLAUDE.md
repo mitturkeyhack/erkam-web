@@ -56,8 +56,16 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   - vercel.json CSP: connect-src'ye supabase https+wss, img-src'ye blob: ve googleusercontent eklendi.
   - Sahte oturumla Playwright'ta denendi, konsol hatası yok. Gerçek girişle henüz DENENMEDİ (önizleme dağıtımında denenmeli; Supabase yönlendirme izinlerine önizleme adresi eklenmeli).
 - UYGULANDI (2026-12-14): `supabase/migrations/003_site_vitrin_storage.sql` (imece_vitrin() + `kanitlar` Storage kovası/RLS + sahibe yonetici rolü) .
-- SIRADAKİ: imece.html'i design/Imece.dc.html'den derle (şu an static/imece.html "yakında"): vitrin → imece_vitrin(), Katıl → teste_katil,
-  Uygulama ekle → uygulama_ekle, kanıt → tarayıcıda WebP'ye küçült + sha256/phash → Storage `kanitlar/<uid>/...` → kanit_gonder. Sonra Turnstile (Cloudflare hesabı + site key gerekir), itiraz oylaması.
+- YAPILDI (2. kısım): Önizleme https://erkam-web-git-faz1-mitturkeyhack.vercel.app (Vercel korumalı; Supabase yönlendirme izinlerine eklendi). Google girişi gerçek hesapla denendi, çalışıyor.
+  - 004_sahiplik.sql UYGULANDI: apps.gizlilik_link, yeni uygulama_ekle(p_ad,p_package,p_opt_in_link,p_gizlilik_link,p_gunluk_soru) → (test,app,kod); onaysız eski taslak silinir;
+    vitrin + teste_katil yalnız sahiplik_onay uygulamalar. Edge Function `sahiplik_kontrol` (gizlilik sayfası / Play sayfasında kodu arar, onaylar; CORS: canlı + önizleme adresi).
+  - imece.html artık design/Imece.dc.html'den derleniyor (build_imece): vitrin=imece_vitrin(), Katıl=teste_katil, Uygulama ekle 4 adım (2. adımda uygulama_ekle, 3. adımda sahiplik_kontrol),
+    Testlerim = kendi test_members + proofs, kanıt = WebP ≤150KB + sha256 + 8x8 aHash → Storage kanitlar/<uid>/<test>/... → kanit_gonder. Benim uygulamam paneli gerçek kayıt sayısı.
+    Örnek bölümler gizlendi (bekleyen "Hesap Defteri", Fer özeti, testçi adları, kategoriler, Erkam vitrini).
+  - mini.js: disabled/checked/hidden="{{x}}" false ise yazılmıyor (önceden "false" yazıp kilitliyordu).
+- SIRADAKİ: önizlemede uçtan uca deneme (uygulama ekle → sahiplik → 2. hesapla katıl → kanıt). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
+  Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
+  Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
 - Not: Hesap tasarımında eski "emanet" ifadesi koddan "X puan kazandın" diye değiştirildi; tasarım canvas'ında da düzeltilmeli.
 - Yayından önce kullanıcıya göster; main'e birleştirme/yayın ancak "yayınla" deyince.
 
