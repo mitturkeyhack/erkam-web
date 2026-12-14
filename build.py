@@ -556,7 +556,7 @@ class Page extends Component {
         const up = await Erkam.sb.storage.from('kanitlar').upload(path, this._shot.blob, { contentType: 'image/webp', upsert: false });
         if (up.error && !/exists/i.test(up.error.message)) throw up.error;
         await Erkam.rpc('kanit_gonder', { p_test: pf.test, p_dosya: path, p_sha256: this._shot.sha, p_phash: this._shot.phash, p_ekran_saati: this._shotAt.toISOString(), p_cevap: val('pf-cevap') || null });
-        this._shot = null; this.setState({ proof: -1, shot: false }); this.err(T('Kanıt gönderildi. Geliştirici onaylayınca +1 puan.', 'Proof sent. +1 point once approved.'), true); this.load();
+        this._shot = null; this.setState({ proof: -1, shot: false }); this.err(T('Kanıt gönderildi. Otomatik kontrolden geçtiyse +1 puan hemen eklendi.', 'Proof sent. If it passed the automatic check, +1 point was added right away.'), true); Erkam.refresh(); this.load();
       } catch (e) { this.err(Erkam.msg(e)); } finally { this._busy = false; }
     };
     // Benim uygulamam
@@ -611,11 +611,25 @@ def build_admin():
       '<sc-for list="{{sup}}" as="x" hint-placeholder-count="2"><article style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: #F7F7F5">'
       '<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 13px; font-weight: 600; {{x.tagSt}}">{{x.tag}}</span><span style="font-size: 14px; color: rgba(10,18,32,.6)">{{x.when}}</span></div>'
       '<span style="font-size: 16px; line-height: 1.5">{{x.kim}}</span><span style="font-size: 15px; color: rgba(10,18,32,.65)">{{x.not}}</span>'
+      '<sc-if value="{{x.kanit}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap">'
+      '<sc-if value="{{x.img}}" hint-placeholder-val="{{ false }}"><a href="{{x.img}}" target="_blank" rel="noopener" style="display: block; width: 96px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #E5E7EB"><img src="{{x.img}}" alt="Şüpheli kanıt" style="width: 100%; height: 100%; object-fit: cover"></a></sc-if>'
+      '<span style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn" onClick="{{x.onay}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #10B981; color: #04261A; font: 600 14px \'Bricolage Grotesque\', sans-serif">Kanıtı onayla</button>'
+      '<button type="button" class="btn" onClick="{{x.red}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #F87171; background: #FFFFFF; color: #991B1B; font: 600 14px \'Bricolage Grotesque\', sans-serif">Reddet</button></span></div></sc-if>'
       '<button type="button" class="btn" onClick="{{x.ok}}" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 14px \'Bricolage Grotesque\', sans-serif">Baktım</button></article></sc-for>'
       '<sc-if value="{{supYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Şüpheli bir şey yok.</p></sc-if>'
       '</div></section>')
+    err = ('<section aria-labelledby="h-title" style="display: flex; flex-direction: column; gap: 20px">'
+      '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Site sağlığı</p>'
+      '<div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 14px">'
+      '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h2 id="h-title" style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 650">Site hataları</h2>'
+      '<button type="button" class="btn" onClick="{{hTemizle}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #F2F4F1; color: #0A1220; font: 600 14px \'Bricolage Grotesque\', sans-serif">Temizle</button></div>'
+      '<sc-for list="{{hatalar}}" as="h" hint-placeholder-count="2"><div style="padding: 12px 14px; border-radius: 12px; background: #FEF2F2; display: flex; flex-direction: column; gap: 4px">'
+      '<span style="font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #7F1D1D; word-break: break-word">{{h.mesaj}}</span>'
+      '<span style="font-size: 13px; color: rgba(10,18,32,.6)">{{h.alt}}</span></div></sc-for>'
+      '<sc-if value="{{hYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hata yok, her şey yolunda.</p></sc-if>'
+      '</div></section>')
     q2 = body.index('<section aria-labelledby="q-title"')
-    body = body[:q2] + sup + body[q2:]
+    body = body[:q2] + sup + err + body[q2:]
     k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
     body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
     extra = r"""
@@ -627,7 +641,15 @@ class Page extends Component {
       this.load(); this.ozet(); this.sup();
     });
   }
-  async sup() { try { this.setState({ sl: await Erkam.rpc('supheli_listesi') }); } catch (e) {} }
+  async sup() {
+    try {
+      const sl = await Erkam.rpc('supheli_listesi');
+      const paths = sl.map((x) => x.dosya).filter(Boolean); const urls = {};
+      if (paths.length) { const r = await Erkam.sb.storage.from('kanitlar').createSignedUrls(paths, 3600); (r.data || []).forEach((u) => { urls[u.path] = u.signedUrl; }); }
+      this.setState({ sl: sl.map((x) => Object.assign({}, x, { url: urls[x.dosya] || '' })) });
+    } catch (e) {}
+    try { this.setState({ hl: await Erkam.rpc('hata_listesi') }); } catch (e) {}
+  }
   async ozet() { try { const d = (await Erkam.rpc('kayit_ozet'))[0]; this.setState({ oz: d }); } catch (e) {} }
   limit(n) { Erkam.rpc('kayit_limiti_ayarla', { p_limit: n }).then((r) => this.setState({ oz: r[0] })).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
   async load() {
@@ -659,7 +681,13 @@ class Page extends Component {
     const sl = this.state.sl || [];
     v.sup = sl.map((x) => { const t = TUR[x.tur] || [x.tur, '', '']; return { tag: t[0], tagSt: t[1], not: t[2],
       kim: (x.uye_ad || '?') + ' (' + (x.uye_eposta || '') + ') ↔ ' + (x.diger_ad || '?') + ' (' + (x.diger_eposta || '') + ')' + (x.uygulama ? ' · ' + x.uygulama : ''),
-      when: new Date(x.tarih).toLocaleString('tr-TR'), ok: () => Erkam.rpc('supheli_bakildi', { p_id: x.id }).then(() => this.sup()) }; });
+      when: new Date(x.tarih).toLocaleString('tr-TR'), ok: () => Erkam.rpc('supheli_bakildi', { p_id: x.id }).then(() => this.sup()),
+      kanit: !!x.proof && x.kanit_durum === 'bekliyor', img: x.url,
+      onay: () => Erkam.rpc('kanit_karar', { p_proof: x.proof, p_onay: true }).then(() => Erkam.rpc('supheli_bakildi', { p_id: x.id })).then(() => this.sup()),
+      red: () => Erkam.rpc('kanit_karar', { p_proof: x.proof, p_onay: false }).then(() => Erkam.rpc('supheli_bakildi', { p_id: x.id })).then(() => this.sup()) }; });
+    const hl = this.state.hl || [];
+    v.hatalar = hl.map((h) => ({ mesaj: h.mesaj, alt: (h.sayfa || '') + ' · ' + new Date(h.created_at).toLocaleString('tr-TR') + (h.tarayici ? ' · ' + h.tarayici.slice(0, 60) : '') }));
+    v.hYok = !hl.length; v.hTemizle = () => Erkam.rpc('hata_temizle').then(() => this.sup());
     v.supYok = !sl.length;
     const oz = this.state.oz || { n_uye: 0, n_bekleyen: 0, n_limit: 20 }, L = oz.n_limit;
     v.uye = String(oz.n_uye); v.limit = L === 0 ? 'sınırsız' : String(L); v.bekleyen = String(oz.n_bekleyen);

@@ -1070,7 +1070,7 @@ class Page extends Component {
         const up = await Erkam.sb.storage.from('kanitlar').upload(path, this._shot.blob, { contentType: 'image/webp', upsert: false });
         if (up.error && !/exists/i.test(up.error.message)) throw up.error;
         await Erkam.rpc('kanit_gonder', { p_test: pf.test, p_dosya: path, p_sha256: this._shot.sha, p_phash: this._shot.phash, p_ekran_saati: this._shotAt.toISOString(), p_cevap: val('pf-cevap') || null });
-        this._shot = null; this.setState({ proof: -1, shot: false }); this.err(T('Kanıt gönderildi. Geliştirici onaylayınca +1 puan.', 'Proof sent. +1 point once approved.'), true); this.load();
+        this._shot = null; this.setState({ proof: -1, shot: false }); this.err(T('Kanıt gönderildi. Otomatik kontrolden geçtiyse +1 puan hemen eklendi.', 'Proof sent. If it passed the automatic check, +1 point was added right away.'), true); Erkam.refresh(); this.load();
       } catch (e) { this.err(Erkam.msg(e)); } finally { this._busy = false; }
     };
     // Benim uygulamam

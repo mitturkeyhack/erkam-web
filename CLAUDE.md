@@ -90,6 +90,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   'erkam-cihaz' rastgele kimlik + IP /24|/64 ağının tuzlu sha256 özeti; ham IP yok; 30 gün sonra pg_cron 'imece-cihaz-temizle' siler), cihaz_bildir() (erkam.js girişte çağırır),
   supheler tablosu (ayni_cihaz / ayni_ag / ayni_kanit), supheli_listesi() (ad + e-posta görünür) + supheli_bakildi(). Panelde "Şüpheliler" kartı. KVKK metnine (TR/EN, canvas da) eklendi.
 - Google Grubu erkam-imece: üye listesi ve e-postaları YALNIZ grup sahibi görür (2026-12-15).
+- YAPILDI (2026-12-15 00:55) 010+011 UYGULANDI: kanıt OTOMATİK KONTROL (proofs_oto_kontrol): şüpheli değil + ekran_saati o test gününe ait (İstanbul) → anında 'oto_onay' (+1);
+  şüpheli → panelde "Kanıtı onayla/Reddet" (kanit_karar yönetici de yapabilir); diğerleri geliştirici/24 saat. Yasal kural metni (TR/EN, canvas) güncellendi.
+  Site hataları: erkam.js window error/unhandledrejection → hata_bildir() (anon da; dakikada 20, aynı hata saatte 1) → panelde "Site hataları" + Temizle.
+  Edge Function gunluk_rapor (verify_jwt false, x-cron-anahtar = system_settings.cron_anahtar), pg_cron 'imece-gunluk-rapor' 04:00 UTC = 07:00 TR (pg_net):
+  onaylı kanıt + karara bağlanmış sahiplik görüntülerini Storage'dan siler (1 GB), yöneticiye özet e-posta. E-POSTA İÇİN secret SMTP_PASS (Gmail uygulama şifresi) GEREKİR — yoksa yalnız temizlik. Elle deneme 200 döndü.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,

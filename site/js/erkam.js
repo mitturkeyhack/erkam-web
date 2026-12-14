@@ -32,6 +32,13 @@
     if (id) sb.rpc('cihaz_bildir', { p_cihaz: id }).then(function () {}, function () {});
   }
 
+  // Sitede bir hata olursa yöneticinin paneline düşer (kişisel bilgi göndermez)
+  function hata(m) {
+    try { sb.rpc('hata_bildir', { p_sayfa: location.pathname, p_mesaj: String(m).slice(0, 500), p_tarayici: navigator.userAgent.slice(0, 200) }).then(function () {}, function () {}); } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { hata((e.message || 'Hata') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason; hata('Promise: ' + ((r && (r.message || r.error_description)) || r)); });
+
   function back() { return location.origin + location.pathname; }
   function msg(e) {
     var m = (e && (e.message || e.error_description)) || String(e);
