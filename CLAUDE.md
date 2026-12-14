@@ -95,6 +95,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Site hataları: erkam.js window error/unhandledrejection → hata_bildir() (anon da; dakikada 20, aynı hata saatte 1) → panelde "Site hataları" + Temizle.
   Edge Function gunluk_rapor (verify_jwt false, x-cron-anahtar = system_settings.cron_anahtar), pg_cron 'imece-gunluk-rapor' 04:00 UTC = 07:00 TR (pg_net):
   onaylı kanıt + karara bağlanmış sahiplik görüntülerini Storage'dan siler (1 GB), yöneticiye özet e-posta. E-POSTA İÇİN secret SMTP_PASS (Gmail uygulama şifresi) GEREKİR — yoksa yalnız temizlik. Elle deneme 200 döndü.
+- (01:00) SMTP_PASS kondu, günlük rapor e-postası gönderildi (eposta:true). 012: DB saat dilimi Europe/Istanbul (current_date doğru gün).
+  KANIT DENEMESİ SÜRÜYOR: 14 sahte kullanıcı deneme01..14@erkam.invalid (auth.users) Erkam testine teste_katil ile girdi → test 'suruyor', baslangic 2026-12-15,
+  erkamsocialmedya puanı -225 (DENEME). Sadullah (sadullahakca400) aktif. GERİ ALMA: sahte kullanıcıları sil (cascade), testi kayit/baslangic null yap,
+  Sadullah'ı 'kayitli', sahibe +225 ve ilgili puan_hareketleri/notifications sil, Sadullah'ın puan hareketlerini/proof'unu sil.
+  TASARIM ONAY BEKLİYOR: canvas ImeceEpostalar.dc.html (7 e-posta şablonu: hoş geldin/sıra geldi, vitrinde, test başladı testçi+geliştirici, kanıt onaylanmadı, test bitti, testten çıkarıldın).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
