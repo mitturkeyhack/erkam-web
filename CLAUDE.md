@@ -25,6 +25,25 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - E-posta girişi için özel SMTP (Gmail uygulama şifresi ya da Resend) şart; Supabase'in kendi e-postası çok sınırlı.
 - Uygulamalar: yalnız Erkam (sosyal ağ) Google Play kapalı testte → "Teste katıl"; diğerleri "Geliştiriliyor".
 
+## Yol haritası (2026-12-14, Gemini taslağıyla karşılaştırıldı)
+DİKKAT: İmece = Android geliştiricilerinin karşılıklı KAPALI TEST topluluğu. Genel "dayanışma/talep-destek" platformu DEĞİL.
+Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar KULLANILMAYACAK; doğru yapı `supabase/schema.sql`
+(apps, tests, test_members, proofs, appeals, puan_hareketleri, system_settings). Eklenecek: `notifications` tablosu,
+`profiles.rol` (uye / kidemli / yonetici).
+
+- Faz 1 — İmece çekirdeği: Supabase Auth (Google + e-posta, özel SMTP), RLS, sunucu fonksiyonları (join_test kilitli,
+  submit_proof, onay/otomatik onay), Hesabım, İmece sayfaları, Turnstile, pg_cron ile otomatik işler
+  (Vercel ücretsiz planında cron günde 1 kez çalışır; zamanlı işler Supabase pg_cron + Edge Functions'ta).
+  Önce design/Imece.dc.html ve İmece kuralları metni yeni puan modeline göre güncellenip onaylanır.
+- Faz 2 — Yönetim paneli (design/Yonetim.dc.html): kanıtlar, itirazlar, kullanıcılar, bakım anahtarı, 2FA.
+- Faz 3 — Büyüme:
+  1. 20 kişilik deneme turu (Telegram grubundan), sonra 1500 kişilik duyuru.
+  2. Telegram botu (hatırlatma ve bildirim; topluluk Telegram'da olduğu için önce bu).
+  3. Instagram otomasyonu EN SON: resmi Meta Graph API (Instagram profesyonel hesap + Meta uygulaması + DM izni için
+     Meta uygulama incelemesi gerekir). O zamana kadar Meta Business Suite'in ücretsiz otomatik yanıtları kullanılır.
+     Tablolar o zaman eklenir: ig_automation_rules, ig_messages, ig_scheduled_posts (ig_conversations/ig_bot_settings gereksiz,
+     ayarlar system_settings'e).
+
 ## Sıradaki işler
 1. Alan adı (Natro): kullanıcı alınca Vercel'e ekle (`add_project_domain`), Natro DNS: kök için A 76.76.21.21, www için CNAME cname.vercel-dns.com (Vercel'in o an verdiği değerleri kontrol et). Sonra og:image/sitemap'teki erkam-web.vercel.app adresini değiştir, yasal metinlerde [ALAN ADI] doldur.
 2. 2. aşama (Supabase, ücretsiz plan; kullanıcı hesap açmalı):
