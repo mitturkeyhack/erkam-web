@@ -44,6 +44,15 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
      Tablolar o zaman eklenir: ig_automation_rules, ig_messages, ig_scheduled_posts (ig_conversations/ig_bot_settings gereksiz,
      ayarlar system_settings'e).
 
+## YENİ OTURUM BURADAN (2026-12-14 sonu)
+- Bu oturumun işleri `faz1` dalında (main'e gitmedi → yayındaki site değişmedi). Önce: `git fetch origin faz1 && git checkout faz1`.
+- Faz 1 altyapısı TAMAM: Supabase erkam-web (şema + kurallar + pg_cron), Google girişi (üretimde), SMTP (Gmail). Ayrıntı: aşağıda madde 3.
+- SIRADAKİ ADIM: site tarafı — giriş ekranı (Google + e-posta sihirli bağlantı, Turnstile), Hesabım (design/Hesap.dc.html), İmece vitrini/uygulama ekleme/kanıt yükleme
+  (design/Imece.dc.html, ImeceMobil) supabase-js ile RPC'lere bağlanacak (publishable anahtar tarayıcıda olabilir; service_role ASLA).
+  CSP'ye connect-src https://wpdktslokvltfvzffifn.supabase.co eklenmeli. Kanıt görselleri için Storage kovası + RLS. Sonra itiraz oylaması.
+  erkamsocialmedya@gmail.com hesabına `profiles.rol = 'yonetici'` verilecek.
+- Yayından önce kullanıcıya göster; main'e birleştirme/yayın ancak "yayınla" deyince.
+
 ## Sıradaki işler
 1. Alan adı (Natro): kullanıcı alınca Vercel'e ekle (`add_project_domain`), Natro DNS: kök için A 76.76.21.21, www için CNAME cname.vercel-dns.com (Vercel'in o an verdiği değerleri kontrol et). Sonra og:image/sitemap'teki erkam-web.vercel.app adresini değiştir, yasal metinlerde [ALAN ADI] doldur.
 2. 2. aşama (Supabase, ücretsiz plan; kullanıcı hesap açmalı):
@@ -54,5 +63,25 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
    - Grafik: `data/imece.js` yerine `imece_sayac` view'ından oku, `ornek:false`.
    - Teklif formu: mailto yerine edge function + e-posta.
    - Yönetim paneli (design/Yonetim.dc.html), 2FA.
-3. Puan modeline göre güncellenecekler: design/Imece.dc.html (30 puan hediye, 225 kilit ifadeleri, Hesap Defteri), Yasal.dc.html İmece kuralları + İptal/iade (İmece puanları) metinleri. Önce tasarım, kullanıcı onaylayınca kod.
-4. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).
+3. (2026-12-14) Puan modeli tasarımı ONAYLANDI (Imece.dc.html + Yasal İmece kuralları; canvas sürüm 1797265639-3b1b; emanet yok, onaylı gün +1 hemen, bonus +1, 3 gün kaçıran kazandığını korur/güveni düşer).
+   Supabase: YENİ proje `erkam-web` (id wpdktslokvltfvzffifn, eu-central-1; "erkam" projesi sosyal ağ uygulamasına ait, karıştırma).
+   Uygulandı: supabase/migrations/001_imece_cekirdek.sql — tablolar + RLS (yalnız okuma) + fonksiyonlar: uygulama_ekle, teste_katil (FOR UPDATE kilitli,
+   15. kişide test başlar, geliştirici -225), testten_ayril, kanit_gonder, kanit_karar, oto_onay (48 saat), imece_sayac(), profil_guncelle, yeni kullanıcıya profil tetikleyicisi.
+   Akış SQL ile denendi (geri alındı): -225 borç, 12 aktif + 3 yedek, onay +1, borçluyken 2. uygulama engelli.
+   002_kurallar_hiz_siniri.sql uygulandı: rate_limits + _hiz_siniri (her işlemde dakikada 30), geri_bildirim_gonder (bonus), testi_birak
+   (kayıtta 10 gün sonra iptal; süren testte: kapandi, geliştirici test_acabilir=false, güven -30, aktif testçilere 15'e tamamlanır),
+   gunluk_isler (3 gün kaçıran → cikti, güven -10, sıradaki yedek aktif; 14. günde bitti + bonus, artan yedekler serbest).
+   pg_cron: imece-gunluk 21:30 UTC (00:30 İstanbul), imece-oto-onay saatte bir. SQL ile denendi (geri alındı), hepsi doğru.
+   Eksik: itiraz oylaması (3 kıdemli, 48 saat), Storage (kanıt görselleri), Play link kontrolü + hatırlatma e-postası (Edge Function),
+   Auth (2026-12-14): Google Cloud projesi `erkam-web` (erkamsocialmedya@gmail.com hesabında; Chrome'da authuser=2), OAuth onay ekranı "Erkam" (Harici, ÜRETİMDE — yayınlandı;
+   marka: ana sayfa, /yasal#kvkk, /yasal#kosul), Web istemcisi: kaynak https://erkam-web.vercel.app, yönlendirme
+   https://wpdktslokvltfvzffifn.supabase.co/auth/v1/callback. Supabase'de Google ETKİN (ID/secret'ı kullanıcı yapıştırdı), Site URL https://erkam-web.vercel.app,
+   yönlendirme izni https://erkam-web.vercel.app/** (alan adı gelince ikisini de ekle). Özel SMTP KURULDU: smtp.gmail.com:465, gönderen "Erkam" <erkamsocialmedya@gmail.com>, Gmail uygulama şifresi (kullanıcı girdi). Test sihirli bağlantı 200 döndü, sonra site tarafı (Hesabım, İmece sayfaları). Henüz commit/push YOK.
+4. Yayın öncesi kontrol listesi (Instagram 20 madde + güvenlik, 2026-12-14 değerlendirildi):
+   VAR: gizlilik/KVKK, koşullar, çerez onayı, CTA, mobil, sitemap, robots, 404, favicon, og:image, SSS, güvenlik başlıkları (CSP, HSTS).
+   YAPILDI (yerel): canonical + og:url + twitter kartı (build.py SITE sabiti; alan adı gelince orayı + sitemap/robots/llms.txt değiştir), static/llms.txt.
+   alt="" olanlar yalnız ad yanında duran logo/simgeler (süs, doğru); fotoğrafların alt metni var.
+   EKSİK: analytics (çerezsiz Vercel Web Analytics — CSP'ye izin gerekir), kırık link + Lighthouse hız taraması (yayın sonrası), teklif formu (mailto → edge function).
+   Gizli anahtar: .env .gitignore'da, .env.example eklendi. service_role / SMTP / Turnstile secret yalnız Supabase Edge Function secrets'ta.
+   Hız sınırı: statik site Vercel CDN'de; Supabase Auth kendi sınırları + Turnstile; RPC'lere kullanıcı başına sınır (rate_limits tablosu) eklenecek; Cloudflare ancak alan adı alınınca düşünülür.
+5. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).

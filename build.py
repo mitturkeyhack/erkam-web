@@ -32,6 +32,8 @@ BLOBS = {
     '43284324925924abbb7c1620b7d1d79d': 'img/atolye-okul.jpg',
 }
 
+SITE = 'https://erkam-web.vercel.app'   # alan adı alınınca değiştir
+
 LEGAL = ['kosul', 'kvkk', 'cerez', 'hizmet', 'imece', 'iade']
 
 HEAD = '''<!doctype html>
@@ -43,7 +45,12 @@ HEAD = '''<!doctype html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://erkam-web.vercel.app/img/atolye-masa.jpg">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="{site}/img/atolye-masa.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07493A">
 <link rel="icon" href="img/erkam-simge.png">
 {helmet}
@@ -84,7 +91,8 @@ def page(name, title, desc, helmet, body, script, extra, pre=''):
     helmet = fix_blobs(helmet)
     script = fix_blobs(script)
     assert '</script' not in body
-    html = HEAD.format(title=title, desc=desc, helmet=helmet.strip(), body=body, script=script.strip(), extra=extra.strip())
+    url = SITE + ('/' if name == 'index.html' else '/' + name[:-5])
+    html = HEAD.format(url=url, site=SITE, title=title, desc=desc, helmet=helmet.strip(), body=body, script=script.strip(), extra=extra.strip())
     if pre:
         html = html.replace('<script src="js/mini.js"></script>', pre + '\n<script src="js/mini.js"></script>')
     (OUT / name).write_text(html, encoding='utf-8')
