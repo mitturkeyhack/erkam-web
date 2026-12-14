@@ -114,6 +114,9 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Kapı: yonetici_sifre (bcrypt), yonetici_cihazlar (localStorage 'erkam-yonetici' rastgele anahtar, DB'de sha256), yonetici_oturumlar (JWT session_id).
   İlk giriş şifre oluştur → cihaz güvenli; yeni cihazda bir kez şifre (15 dk'da 5 deneme). TÜM yönetici RPC'leri + Storage yönetici okuması _yonetici_oturum() ister (sunucu tarafı).
   Panelde "Güvenli cihazlarım" kartı (kaldır). Şifre unutulursa: delete from yonetici_sifre where uye=… (kullanıcı onayıyla). IP ile değil cihaz anahtarıyla (mobil IP değişir).
+- (02:45) Hesabım'da "Yönetim paneli" düğmesi puan kartına taşındı. imece.html hatası düzeltildi (örnek ekranlar sc-for each= → list=; mini.js:70 TypeError).
+  YARIN BURADAN: kullanıcı yönetim paneline girip şifre oluşturacak → Şüpheliler kartında ai_supheli kanıtı (proof 44dc02f7…) görünmeli → sonra deneme verisini geri al
+  (yukarıdaki GERİ ALMA notu + bu kanıt). Panelde eski "Site hataları" kaydını Temizle.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
