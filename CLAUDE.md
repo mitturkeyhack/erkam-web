@@ -77,6 +77,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   YAPILDI (22:35): kullanıcı GOOGLE_SA_JSON'u koydu. Robot, Play Console'a ERKAM için salt okunur davet edildi. Deneme: Play apps:search com.mitturkeyhack.erkam'ı GÖRÜYOR (play yolu çalışıyor).
   Vision: 'billing disabled' (403) — ödeme hesabı bağlanmadan OCR çalışmaz; o zamana kadar ekran görüntüleri yönetici kuyruğuna düşer. Geçici sa_test fonksiyonu 404 dönen boş koda çevrildi (panelden silinebilir). Eski not: Google Cloud erkam-web projesinde hizmet hesabı + Play Developer Reporting API + Cloud Vision API aç, anahtarı kullanıcı Supabase secrets'a GOOGLE_SA_JSON olarak yapıştırır;
   robot e-postasını sitedeki v.robot'a yaz. Kuyruk e-posta bildirimi yok (yalnız notifications tablosu).
+- YAPILDI (22:45): Google Grubu erkam-imece@googlegroups.com (herkes katılır, yalnız sahip yazar) açıldı; Erkam Play kapalı testine eklendi (eski erkam-testcler de duruyor).
+  Sitede "Gruba katıl" gerçek bağlantı, 2. adımda grup adresi yazıyor. Kanıt otomatik onayı 24 saat (006 + Imece/Yasal/Yonetim metinleri, canvas da).
+  007 UYGULANDI: proofs.supheli (farklı hesaptan aynı sha256/phash → şüpheli, oto_onay atlar, yöneticiye bildirim), yeni hesap ilk 7 gün en fazla 2 teste,
+  güven < 50 yeni teste giremez (test_members tetikleyicisi). Cihaz/IP toplama YAPILMADI (KVKK metni gerekir; kullanıcıya sorulacak).
+  TASARIM ONAY BEKLİYOR: canvas ImeceSira.dc.html (deneme dolu → sıra ekranı + yönetimde kayıt sınırı 20/100/1500/sınırsız).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
   Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
