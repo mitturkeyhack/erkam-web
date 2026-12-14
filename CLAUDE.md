@@ -63,6 +63,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
     Testlerim = kendi test_members + proofs, kanıt = WebP ≤150KB + sha256 + 8x8 aHash → Storage kanitlar/<uid>/<test>/... → kanit_gonder. Benim uygulamam paneli gerçek kayıt sayısı.
     Örnek bölümler gizlendi (bekleyen "Hesap Defteri", Fer özeti, testçi adları, kategoriler, Erkam vitrini).
   - mini.js: disabled/checked/hidden="{{x}}" false ise yazılmıyor (önceden "false" yazıp kilitliyordu).
+- DENEME (2026-12-14 22:05, önizleme): Erkam (com.mitturkeyhack.erkam, Play Console ERKAM YAZILIM, u/2) uygulama_ekle ile kaydedildi, kod ERKAM-AEEE;
+  sahiplik_kontrol kod yokken doğru reddetti. Gizlilik linki https://erkam-web.vercel.app/yasal — onay için kod oraya (main'e yayın) ya da elle onay gerekiyor; kullanıcıya soruldu.
 - SIRADAKİ: önizlemede uçtan uca deneme (uygulama ekle → sahiplik → 2. hesapla katıl → kanıt). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
   Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
