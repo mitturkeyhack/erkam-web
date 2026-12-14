@@ -69,7 +69,13 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Gerçek veride şimdi: Erkam uygulaması + testi (kayit), 1 üye (Sadullah). Gerekirse silinir.
 - KARAR (kullanıcı, 22:04): Kapalı test uygulamalarının Play sayfası herkese açık değil, sunucu okuyamaz. Kodu Play Console'a/ gizlilik sayfasına yapıştırmak + EKRAN GÖRÜNTÜSÜ yükleme
   seçeneği eklenecek: sahiplik_kontrol kodu bulamazsa "Ekran görüntüsü yükle" → yönetici elle onaylar (Yönetim paneline "sahiplik bekleyenler" listesi). Tasarımı canvas'ta yapılıp onaylanacak.
-- SIRADAKİ: sahiplik için ekran görüntüsü seçeneği (yukarıdaki karar); kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
+- YAPILDI (22:25, tasarım onaylı: canvas ImeceSahiplik.dc.html, design/ kopyası): sahiplik 3 yol. 005 UYGULANDI (apps.sahiplik_yontem/gorsel/okunan/bekliyor/tarih,
+  sahiplik_gorsel_gonder, sahiplik_kuyrugu, sahiplik_karar — yalnız yonetici). sahiplik_kontrol v2: yontem sayfa|play|gorsel. play = Play Developer Reporting apps:search,
+  gorsel = Cloud Vision OCR (kod+paket okunursa otomatik onay, yoksa kuyruk). İkisi de Supabase secret GOOGLE_SA_JSON ister — HENÜZ YOK (play "birkaç gün içinde" der, gorsel kuyruğa düşer).
+  Site: imece 3. adım 3 sekme (src/imece_s3.html), yonetim.html = sahiplik kuyruğu (noindex). Önizlemede denendi (Deneme uygulaması silindi).
+  GEREKEN: Google Cloud erkam-web projesinde hizmet hesabı + Play Developer Reporting API + Cloud Vision API aç, anahtarı kullanıcı Supabase secrets'a GOOGLE_SA_JSON olarak yapıştırır;
+  robot e-postasını sitedeki v.robot'a yaz. Kuyruk e-posta bildirimi yok (yalnız notifications tablosu).
+- SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
   Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
 - Not: Hesap tasarımında eski "emanet" ifadesi koddan "X puan kazandın" diye değiştirildi; tasarım canvas'ında da düzeltilmeli.
