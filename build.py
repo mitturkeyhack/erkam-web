@@ -234,11 +234,14 @@ def build_account():
     # Veri düğmeleri: e-postayla talep
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)', '<button type="button" onClick="{{askData}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)')
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)', '<button type="button" onClick="{{askDelete}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)')
+    # Yönetim paneli düğmesi puan kartının altında (yalnız yönetici)
+    i7 = body.index('{{tx.k7}}</a>') + len('{{tx.k7}}</a>')
+    body = body[:i7] + '<sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
     # Çıkış düğmesi profil bölümüne
     sub('<h3 ', '<h3 ', 1)
     k = body.index('{{tx.k36}}')
     k = body.rindex('<section', 0, k)
-    body = body[:k] + '<sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 12px"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></p></sc-if><p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
+    body = body[:k] + '<p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
     extra = r"""
 class Page extends Component {
   componentDidMount() {
