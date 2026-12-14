@@ -112,6 +112,8 @@ def build_home():
     body = body[:foot] + re.sub(r'href="Yasal\.dc\.html"', legal, body[foot:])
     body = body.replace('href="Yasal.dc.html"', 'href="yasal.html#cerez"')
     body = body.replace('href="Hesap.dc.html"', 'href="hesap.html"')
+    # Hesap menüsünde örnek kişi yerine gerçek kullanıcı
+    body = body.replace('>M<', '>{{meIni}}<').replace('>Mert Yılmaz<', '>{{meAd}}<').replace('>mert.yilmaz@gmail.com<', '>{{meMail}}<')
     i = body.index('<sc-if value="{{lgSent}}"')
     body = body[:i] + '<sc-if value="{{lgErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:relative;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(248,113,113,.12);color:#FECACA;font-size:15px;line-height:1.5">{{lgErr}}</div></sc-if>' + body[i:]
     # Giriş penceresindeki koşul bağlantıları
@@ -127,7 +129,7 @@ class Page extends Component {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     try { const c = localStorage.getItem('erkam-cerez'); if (c) this.setState({ ck: 'no', ckPref: JSON.parse(c) }); } catch (e) {}
     if (super.componentDidMount) super.componentDidMount();
-    Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, lgBusy: false }));
+    Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, meMail: a.user ? a.user.email : '', lgBusy: false }));
     if (/[?&]giris=1/.test(location.search)) { this.setState({ loginOpen: true }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
   setState(p) {
@@ -148,6 +150,8 @@ class Page extends Component {
     };
     v.signOut = () => { this.setState({ menuOpen: false }); Erkam.signOut(); };
     v.lgErr = this.state.lgErr || '';
+    const ad = (this.state.me && this.state.me.ad) || (this.state.meMail || '').split('@')[0];
+    v.meAd = ad; v.meMail = this.state.meMail || ''; v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir
     if (!window.IMECE_DATA || window.IMECE_DATA.ornek) {
       const en = this.state.lang === 'en';
