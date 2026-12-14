@@ -21,9 +21,16 @@
     cur.user = u;
     if (changed || !cur.ready) {
       // Supabase önerisi: bu geri çağrıda doğrudan await yapma
-      setTimeout(async function () { await loadProfile(); cur.ready = true; emit(); }, 0);
+      setTimeout(async function () { await loadProfile(); cur.ready = true; emit(); if (u) cihaz(); }, 0);
     }
   });
+
+  // Hile kontrolü için tarayıcıya rastgele bir kimlik (kişisel bilgi içermez). Sunucu yalnız özetini saklar; kimseyi engellemez.
+  function cihaz() {
+    var id = null;
+    try { id = localStorage.getItem('erkam-cihaz'); if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ''); localStorage.setItem('erkam-cihaz', id); } } catch (e) {}
+    if (id) sb.rpc('cihaz_bildir', { p_cihaz: id }).then(function () {}, function () {});
+  }
 
   function back() { return location.origin + location.pathname; }
   function msg(e) {

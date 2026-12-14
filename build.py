@@ -32,6 +32,7 @@ BLOBS = {
     '43284324925924abbb7c1620b7d1d79d': 'img/atolye-okul.jpg',
 }
 
+ADMIN = 'panel-ef5d4e043699.html'  # yönetim sayfası: gizli adres, yalnız yönetici rolü veri görür
 AUTH = '<script src="js/supabase.js"></script>\n<script src="js/erkam.js"></script>'
 
 SITE = 'https://erkam-web.vercel.app'   # alan adı alınınca değiştir
@@ -602,6 +603,19 @@ def build_admin():
     limit = sb[a:b].replace('Yönetim paneli · yeni bölüm', 'Deneme turu').replace(' ve e-posta alır.', '.')
     q = body.index('<section aria-labelledby="q-title"')
     body = body[:q] + limit + body[q:]
+    sup = ('<section aria-labelledby="s-title" style="display: flex; flex-direction: column; gap: 20px">'
+      '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Hile kontrolü</p>'
+      '<div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 16px">'
+      '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h2 id="s-title" style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 650">Şüpheliler</h2>'
+      '<span style="font-size: 15px; color: rgba(10,18,32,.6)">Kimse engellenmez, yalnız sana bildirilir</span></div>'
+      '<sc-for list="{{sup}}" as="x" hint-placeholder-count="2"><article style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: #F7F7F5">'
+      '<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 13px; font-weight: 600; {{x.tagSt}}">{{x.tag}}</span><span style="font-size: 14px; color: rgba(10,18,32,.6)">{{x.when}}</span></div>'
+      '<span style="font-size: 16px; line-height: 1.5">{{x.kim}}</span><span style="font-size: 15px; color: rgba(10,18,32,.65)">{{x.not}}</span>'
+      '<button type="button" class="btn" onClick="{{x.ok}}" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 14px \'Bricolage Grotesque\', sans-serif">Baktım</button></article></sc-for>'
+      '<sc-if value="{{supYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Şüpheli bir şey yok.</p></sc-if>'
+      '</div></section>')
+    q2 = body.index('<section aria-labelledby="q-title"')
+    body = body[:q2] + sup + body[q2:]
     k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
     body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
     extra = r"""
@@ -610,9 +624,10 @@ class Page extends Component {
     Erkam.onChange((a) => {
       if (!a.user) { location.replace('index.html?giris=1'); return; }
       if (!a.profile || a.profile.rol !== 'yonetici') { this.setState({ msg: 'Bu sayfa yalnız yöneticiler için.', items: [] }); return; }
-      this.load(); this.ozet();
+      this.load(); this.ozet(); this.sup();
     });
   }
+  async sup() { try { this.setState({ sl: await Erkam.rpc('supheli_listesi') }); } catch (e) {} }
   async ozet() { try { const d = (await Erkam.rpc('kayit_ozet'))[0]; this.setState({ oz: d }); } catch (e) {} }
   limit(n) { Erkam.rpc('kayit_limiti_ayarla', { p_limit: n }).then((r) => this.setState({ oz: r[0] })).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
   async load() {
@@ -638,6 +653,14 @@ class Page extends Component {
         when: 'Yükleme: ' + once(r.tarih), ok: () => this.karar(r.app, true), no: () => this.karar(r.app, false) };
     });
     v.empty = !it.length; v.emptyMsg = this.state.msg || 'Bekleyen yok.';
+    const TUR = { ayni_cihaz: ['Aynı cihaz', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı tarayıcıdan girdi. Aile ya da ortak bilgisayar olabilir; aynı teste birlikte girdiyse dikkat.'],
+      ayni_ag: ['Aynı ağ', 'background:#FEF3C7;color:#713F12', 'Aynı teste aynı internet ağından girdiler. Mobil operatörlerde ve yurtlarda normaldir; tek başına hile değildir.'],
+      ayni_kanit: ['Aynı kanıt', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı ya da neredeyse aynı ekran görüntüsünü yükledi. Kanıt otomatik onaylanmadı.'] };
+    const sl = this.state.sl || [];
+    v.sup = sl.map((x) => { const t = TUR[x.tur] || [x.tur, '', '']; return { tag: t[0], tagSt: t[1], not: t[2],
+      kim: (x.uye_ad || '?') + ' (' + (x.uye_eposta || '') + ') ↔ ' + (x.diger_ad || '?') + ' (' + (x.diger_eposta || '') + ')' + (x.uygulama ? ' · ' + x.uygulama : ''),
+      when: new Date(x.tarih).toLocaleString('tr-TR'), ok: () => Erkam.rpc('supheli_bakildi', { p_id: x.id }).then(() => this.sup()) }; });
+    v.supYok = !sl.length;
     const oz = this.state.oz || { n_uye: 0, n_bekleyen: 0, n_limit: 20 }, L = oz.n_limit;
     v.uye = String(oz.n_uye); v.limit = L === 0 ? 'sınırsız' : String(L); v.bekleyen = String(oz.n_bekleyen);
     v.pct = L === 0 ? '100%' : Math.min(100, Math.round(oz.n_uye / L * 100)) + '%';
@@ -649,7 +672,7 @@ class Page extends Component {
 ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
 """
     helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
-    page('yonetim.html', 'Yönetim — Erkam', 'Erkam İmece yönetim.', helmet, body, script, extra, pre=AUTH)
+    page(ADMIN, 'Yönetim — Erkam', 'Erkam İmece yönetim.', helmet, body, script, extra, pre=AUTH)
 
 
 def build_waitlist():

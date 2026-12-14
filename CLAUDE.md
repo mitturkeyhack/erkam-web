@@ -85,6 +85,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   (yeni profil sınır doluysa sıraya; yönetici de sayılır), kayit_durumu(), kayit_ozet(), kayit_limiti_ayarla(n) (yalnız yonetici; sıradakileri kayıt sırasıyla alır,
   notifications 'kayit_acildi'), sıradakiler teste katılamaz/uygulama ekleyemez (tetikleyiciler). Site: sira.html (TR/EN, noindex), imece.html bekleme → sira.html,
   yonetim.html üstte "Kayıt sınırı" kartı. E-POSTA YOK: metinler "Telegram'dan duyuracağız / sayfa seni alır" diye değiştirildi (tasarımda e-posta yazıyordu).
+- YAPILDI (2026-12-15 00:45): Yönetim sayfası GİZLİ adreste: site/panel-ef5d4e043699.html (build.py ADMIN sabiti; yonetim.html silindi; hiçbir yerde bağlantı yok,
+  noindex; veriler zaten yalnız rol=yonetici'ye açık). 009 UYGULANDI: aynı cihaz/ağ kontrolü — KİMSEYİ ENGELLEMEZ, yalnız yöneticiye: cihaz_izleri (tarayıcı localStorage
+  'erkam-cihaz' rastgele kimlik + IP /24|/64 ağının tuzlu sha256 özeti; ham IP yok; 30 gün sonra pg_cron 'imece-cihaz-temizle' siler), cihaz_bildir() (erkam.js girişte çağırır),
+  supheler tablosu (ayni_cihaz / ayni_ag / ayni_kanit), supheli_listesi() (ad + e-posta görünür) + supheli_bakildi(). Panelde "Şüpheliler" kartı. KVKK metnine (TR/EN, canvas da) eklendi.
+- PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
   Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
