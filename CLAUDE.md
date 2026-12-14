@@ -128,6 +128,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
 - RAKİP (2026-12-15): Destek Hub (destekhub.net) — ÜCRETLİ (paket ~500 TL), 12 SANAL Android cihaz 14 gün her gün ~3 dk uygulamayı açar. Bizim farkımız: ücretsiz, GERÇEK insan,
   geri bildirim, yedekli 15 kişi (sanal cihaz/ücretli testçi Google'ca reddedilme riski taşır). Onlardan alınacak: ana sayfada "Google'ın şartı 12 kişi / 14 gün" açıklama kartı,
   "4 adımda" anlatım şeridi, 1–14 gün takvim çizelgesi (bugün vurgulu), Play Console adım adım rehber (test bağlantısı web/Android kopyala), temiz panel önizlemesi.
+- KARAR (kullanıcı, 2026-12-15 02:50): ANA SAYFA YENİDEN SIRALANACAK — İmece (testçi ol / uygulamanı test ettir) EN ÜSTE, "Uygulama atölyesi" (ısmarlama uygulama) aşağıya.
+  Yeni, gelişmiş renkli tema ile canvas'ta Main tasarımı yeniden çizilecek (rakip analizindeki 12/14 kartı, 4 adım şeridi, panel önizlemesi, "neden gerçek insan" bölümü dahil) → onay → kod.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
