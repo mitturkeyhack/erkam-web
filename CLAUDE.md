@@ -122,6 +122,9 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Uygulanacak yerler: testçi ekranı (Testlerim), geliştirici paneli (+ analitik), yönetim paneli, giriş penceresi. Yaklaşım: sol kenar çubuğu (açılır/kapanır),
   üstte özet kartları (puan, süren test, kanıt), grafik + çizelge (14 gün x 15 testçi ısı haritası = cohort tablosu gibi), cam/blur kartlar, yumuşak geçiş animasyonları,
   koyu + açık tema. Erkam renkleri (#10B981 yeşil, #0A1220 lacivert) korunur. ÖNCE canvas'ta tasarım → onay → kod.
+  KULLANICI ÖZELLİKLE İSTEDİ: grafikler ve analitik ÇOK İYİ olmalı. Öneri: günlük kanıt oranı çizgi grafiği (onaylı/bekleyen/eksik), testçi tutma eğrisi (14 gün),
+  kohort ısı haritası, Gemini karar dağılımı (onay/şüpheli/belirsiz), en aktif testçiler, geri bildirim sayısı, geliştiriciye "Google'a başvuruya hazır mısın" ilerleme halkası.
+  Gerçek veriden (RPC), etkileşimli (üzerine gelince değer), mobilde de okunur; tasarımdan önce dataviz kurallarına bak.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
