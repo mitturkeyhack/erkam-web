@@ -298,20 +298,73 @@ input,textarea,select{font:inherit}
       </sc-if>
 
       <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-        <div class="pane" style="display:flex;flex-direction:column;gap:22px">
-          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">{{tx.k67}}</h2>
-          <p style="margin:-8px 0 0;font-size:17px;line-height:1.55;color:rgba(10,18,32,.75)">{{tx.k68}}</p>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:16px;background:#0A1220;color:#F2F4F1">
-            <span style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(26px,3cqw,36px);font-weight:600;letter-spacing:.08em">{{kod}}</span>
-            <button type="button" class="btn" onClick="{{copy}}" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border:1px solid rgba(242,244,241,.3);border-radius:999px;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>{{copyLabel}}</button>
+        <div class="pane" style="display: flex; flex-direction: column; gap: 22px">
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15">Uygulamanın senin olduğunu göster</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.55; color: rgba(10,18,32,.72)">Üç yoldan birini seç. İlk ikisi birkaç dakikada kendiliğinden onaylanır.</p>
+          <div role="tablist" aria-label="Sahiplik yöntemi" style="display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{own}}" as="t" hint-placeholder-count="3">
+              <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.go}}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border-radius: 16px; border: 0; text-align: left; font: inherit; color: #0A1220; cursor: pointer; {{t.st}}">
+                <span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; {{t.dot}}">{{t.n}}</span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 600">{{t.title}}</span><span style="font-size: 15px; color: rgba(10,18,32,.65)">{{t.sub}}</span></span>
+                <span style="flex: none; padding: 4px 10px; border-radius: 999px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; {{t.tagSt}}">{{t.tag}}</span>
+              </button>
+            </sc-for>
           </div>
+          <sc-if value="{{ownA}}" hint-placeholder-val="{{ true }}">
+            <div role="tabpanel" style="display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 16px; background: #0A1220; color: #F2F4F1">
+                <span style="font-family: ui-monospace, Menlo, monospace; font-size: 26px; font-weight: 700; letter-spacing: .06em">{{kod}}</span>
+                <button type="button" class="btn" onClick="{{copy}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(242,244,241,.35); background: transparent; color: #F2F4F1; font: 600 15px 'Bricolage Grotesque', sans-serif">{{copyLabel}}</button>
+              </div>
+              <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+                <li>Kodu uygulamanın gizlilik politikası sayfasının herhangi bir yerine yapıştır.</li>
+                <li>Sayfayı kaydet. Play'e verdiğin bağlantı bu sayfa olmalı.</li>
+                <li>Aşağıdan kontrol et. Kodu bulunca uygulaman hemen onaylanır.</li>
+              </ol>
+              <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(10,18,32,.65)">Onaydan sonra kodu silebilirsin.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ownB}}" hint-placeholder-val="{{ false }}">
+            <div role="tabpanel" style="display: flex; flex-direction: column; gap: 16px">
+              <p style="margin: 0; font-size: 16px; line-height: 1.5">Play Console'a bu adresi <b>yalnız görüntüleme</b> izniyle ekle:</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 16px; background: #0A1220; color: #F2F4F1">
+                <span style="font-family: ui-monospace, Menlo, monospace; font-size: 16px; word-break: break-all">{{robot}}</span>
+                <button type="button" class="btn" onClick="{{copyRobot}}" style="flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(242,244,241,.35); background: transparent; color: #F2F4F1; font: 600 15px 'Bricolage Grotesque', sans-serif">Kopyala</button>
+              </div>
+              <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+                <li>Play Console › Kullanıcılar ve izinler › Yeni kullanıcı davet et.</li>
+                <li>Adresi yapıştır, yalnız bu uygulamayı seç.</li>
+                <li>Sadece "Uygulama bilgilerini görüntüle" kutusunu işaretle, davet et.</li>
+              </ol>
+              <div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #ECFDF5; color: #065F46; font-size: 15px; line-height: 1.5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Bu izinle yayın yapamaz, para göremez, hiçbir şeyi değiştiremeyiz. Onaydan sonra kullanıcıyı silebilirsin.</span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ownC}}" hint-placeholder-val="{{ false }}">
+            <div role="tabpanel" style="display: flex; flex-direction: column; gap: 16px">
+              <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+                <li>Kodu (<b style="font-family: ui-monospace, Menlo, monospace">{{kod}}</b>) Play Console › Mağaza girişi › Tam açıklama'ya yapıştır.</li>
+                <li>Kodun ve paket adının birlikte göründüğü ekranın görüntüsünü al.</li>
+                <li>Buraya yükle.</li>
+              </ol>
+              <button type="button" onClick="{{pickOwn}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 160px; border-radius: 16px; border: 2px dashed rgba(10,18,32,.25); background: #FAFAF9; cursor: pointer; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 600; color: rgba(10,18,32,.75)">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
+                {{ownFileL}}
+              </button>
+              <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(10,18,32,.65)">Görüntüdeki kodu ve paket adını kendimiz okuruz. İkisi de görünürse hemen onaylanır; okuyamazsak yönetici 24 saat içinde bakar.</p>
+            </div>
+          </sc-if>
           <div aria-live="polite">
-            <sc-if value="{{vIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bg-ink" onClick="{{verify}}" style="height:54px;padding:0 26px;border:0;border-radius:999px;background:#0A1220;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600;cursor:pointer">{{tx.k70}}</button></sc-if>
-            <sc-if value="{{vBusy}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px;height:54px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600"><span class="spin" style="width:22px;height:22px;border-radius:50%;border:3px solid rgba(10,18,32,.15);border-top-color:#0A1220"></span>{{tx.k71}}</div></sc-if>
-            <sc-if value="{{vOk}}" hint-placeholder-val="{{ false }}"><div class="pop" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:#ECFDF5;color:#064E3B;font-size:17px"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{tx.k72}}</div></sc-if>
+            <sc-if value="{{vIdle}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bg-ink" onClick="{{verify}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 16px 'Bricolage Grotesque', sans-serif; cursor: pointer">{{verifyL}}</button></sc-if>
+            <sc-if value="{{vBusy}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; font-size: 16px"><span class="spin" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(10,18,32,.2); border-top-color: #0A1220"></span>Kontrol ediliyor</div></sc-if>
+            <sc-if value="{{vOk}}" hint-placeholder-val="{{ false }}"><div class="pop" style="padding: 14px 16px; border-radius: 14px; background: #ECFDF5; color: #065F46; font-size: 16px; font-weight: 600">Onaylandı. Uygulama senin.</div></sc-if>
+            <sc-if value="{{vWait}}" hint-placeholder-val="{{ false }}"><div class="pop" style="padding: 14px 16px; border-radius: 14px; background: #FEF3C7; color: #713F12; font-size: 16px; line-height: 1.5">Görüntüyü otomatik okuyamadık. Yönetici 24 saat içinde bakacak; onaylanınca e-posta gelir. Şimdilik devam edebilirsin.</div></sc-if>
           </div>
         </div>
       </sc-if>
+
 
       <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
         <div class="pane" style="display:flex;flex-direction:column;gap:22px">
@@ -612,7 +665,7 @@ input,textarea,select{font:inherit}
 </sc-if>
 
 <sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:14px;background:#0A1220;color:#F2F4F1;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:16px;line-height:1.5;{{errSt}}">{{errMsg}}</div></sc-if></div>
-<input type="file" id="pf-file" accept="image/*" hidden></script>
+<input type="file" id="own-file" accept="image/*" hidden><input type="file" id="pf-file" accept="image/*" hidden></script>
 <script src="js/supabase.js"></script>
 <script src="js/erkam.js"></script>
 <script src="js/mini.js"></script>
@@ -835,6 +888,12 @@ class Page extends Component {
     this.setState({ day: 14 });
     this.load();
     Erkam.onChange((a) => { this.setState({ user: a.user, prof: a.profile }); this.load(); });
+    const of = document.getElementById('own-file');
+    of.addEventListener('change', async () => {
+      const file = of.files && of.files[0]; of.value = '';
+      if (!file) return;
+      try { this._own = await kucult(file); this.setState({ ownName: file.name.slice(0, 40) }); } catch (e) { this.err('Görüntü okunamadı.'); }
+    });
     const f = document.getElementById('pf-file');
     f.addEventListener('change', async () => {
       const file = f.files && f.files[0]; f.value = '';
@@ -909,10 +968,39 @@ class Page extends Component {
     // Uygulama ekle
     const step = S.step, val = (id) => ((document.getElementById(id) || {}).value || '').trim();
     v.fAd = S.fAd || ''; v.fOpt = S.fOpt || ''; v.fPkg = S.fPkg || ''; v.fGiz = S.fGiz || ''; v.kod = S.kod || '…';
-    v.verify = () => {
-      this.setState({ v: 'busy' });
-      Erkam.sb.functions.invoke('sahiplik_kontrol', { body: { app: S.appId } })
-        .then(({ data, error }) => { if (error || !data || !data.ok) { this.setState({ v: 'idle' }); this.err((data && data.hata) || T('Kontrol edilemedi, tekrar dene.', 'Could not check, try again.')); } else this.setState({ v: 'ok' }); });
+    const yon = S.own || 0, YON = ['sayfa', 'play', 'gorsel'];
+    v.own = [[T('Gizlilik sayfasına kod', 'Code on privacy page'), T('Kodu yapıştır, biz okuyalım', 'Paste the code, we read it'), T('Önerilen', 'Recommended')],
+             [T('Play Console’a robot ekle', 'Add our robot to Play Console'), T('Salt okunur izin, en sağlam yol', 'Read-only access, the strongest way'), T('Otomatik', 'Automatic')],
+             [T('Ekran görüntüsü', 'Screenshot'), T('Kodun göründüğü ekranı yükle', 'Upload a screen showing the code'), T('Yedek', 'Fallback')]].map((t, i) => ({
+      n: String(i + 1), title: t[0], sub: t[1], tag: t[2], sel: i === yon ? 'true' : 'false', go: () => this.setState({ own: i, v: S.v === 'ok' ? 'ok' : 'idle' }),
+      st: i === yon ? 'background:#ECFDF5;box-shadow:inset 0 0 0 2px #10B981' : 'background:#F7F7F5;box-shadow:inset 0 0 0 1px rgba(10,18,32,.1)',
+      dot: i === yon ? 'background:#10B981;color:#04261A' : 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.2)',
+      tagSt: i === 2 ? 'background:#F2F4F1;color:rgba(10,18,32,.7)' : 'background:#D1FAE5;color:#065F46' }));
+    v.ownA = yon === 0; v.ownB = yon === 1; v.ownC = yon === 2;
+    v.robot = T('Robot adresi birkaç gün içinde burada olacak', 'The robot address will be here in a few days');
+    v.copyRobot = () => {};
+    v.vWait = S.v === 'wait'; v.vIdle = S.v === 'idle' || !S.v;
+    v.verifyL = yon === 0 ? T('Kodu ekledim, kontrol et', 'I added the code, check') : yon === 1 ? T('Ekledim, kontrol et', 'Added, check') : T('Gönder', 'Send');
+    v.ownFileL = S.ownName || T('Ekran görüntüsü seç', 'Choose a screenshot');
+    v.pickOwn = () => document.getElementById('own-file').click();
+    const ask = () => Erkam.sb.functions.invoke('sahiplik_kontrol', { body: { app: S.appId, yontem: YON[yon] } }).then(({ data, error }) => {
+      if (!error && data && data.ok) { this.setState({ v: 'ok' }); return; }
+      if (data && data.bekliyor) { this.setState({ v: 'wait' }); return; }
+      this.setState({ v: 'idle' }); this.err((data && data.hata) || T('Kontrol edilemedi, tekrar dene.', 'Could not check, try again.'));
+    });
+    v.verify = async () => {
+      if (yon === 2) {
+        if (!this._own) { this.err(T('Önce ekran görüntüsü seç.', 'Choose a screenshot first.')); return; }
+        this.setState({ v: 'busy' });
+        try {
+          const path = S.user.id + '/sahiplik/' + S.appId + '-' + this._own.sha.slice(0, 12) + '.webp';
+          const up = await Erkam.sb.storage.from('kanitlar').upload(path, this._own.blob, { contentType: 'image/webp', upsert: true });
+          if (up.error) throw up.error;
+          await Erkam.rpc('sahiplik_gorsel_gonder', { p_app: S.appId, p_dosya: path });
+        } catch (e) { this.setState({ v: 'idle' }); this.err(Erkam.msg(e)); return; }
+        return ask();
+      }
+      this.setState({ v: 'busy' }); ask();
     };
     v.next = () => {
       if (step === 1) {
@@ -931,12 +1019,13 @@ class Page extends Component {
           .catch((e) => this.err(Erkam.msg(e)));
         return;
       }
-      if (step === 3) { if (S.v === 'ok') this.setState({ step: 4 }); return; }
+      if (step === 3) { if (S.v === 'ok' || S.v === 'wait') this.setState({ step: 4 }); return; }
       if (step === 4 && S.rulesOk) { this.setState({ sent: true }); this.load(); }
     };
+    if (step === 3) v.nextSt = (S.v === 'ok' || S.v === 'wait') ? '' : 'opacity:.45;cursor:not-allowed';
     v.copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(S.kod || ''); } catch (e) {} this.setState({ copied: true }); };
     v.tx = Object.assign({}, v.tx, {
-      k82: T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
+      k82: S.v === 'wait' ? T((S.fAd || '') + ' onay sırasında', (S.fAd || '') + ' is waiting for review') : T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
       k83: T('Kayıtlar 15’e ulaşınca 14 günlük test herkes için aynı gün başlar ve sana e-posta gelir. Bu arada başkalarını test edebilirsin.', 'When sign-ups reach 15, the 14-day test starts the same day for everyone and you get an email. Meanwhile you can test others.')
     });
     // Testlerim

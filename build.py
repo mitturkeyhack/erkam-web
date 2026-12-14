@@ -325,7 +325,9 @@ def build_imece():
     sub('type="url" value="https://play.google.com/apps/testing/com.mehmetk.hesapdefteri"', 'id="f-opt" type="url" value="{{fOpt}}" placeholder="https://play.google.com/apps/testing/..."')
     sub('type="text" value="com.mehmetk.hesapdefteri"', 'id="f-pkg" type="text" value="{{fPkg}}" placeholder="com.ornek.uygulama"')
     sub('type="url" value="https://mehmetk.github.io/hesapdefteri/gizlilik"', 'id="f-giz" type="url" value="{{fGiz}}" placeholder="https://..."')
-    sub('ERKAM-7F3K', '{{kod}}')
+    i = body.index('<sc-if value="{{s3}}"'); j = body.index('<sc-if value="{{s4}}"')
+    body = body[:i] + open(ROOT / 'src' / 'imece_s3.html', encoding='utf-8').read() + '\n\n      ' + body[j:]
+    body += '<input type="file" id="own-file" accept="image/*" hidden>'
     sub('>Hesap Defteri</span><span', '>{{fAd}}</span><span')
     sub('>com.mehmetk.hesapdefteri</span>', '>{{fPkg}}</span>')
     # Testlerim
@@ -371,6 +373,12 @@ class Page extends Component {
     this.setState({ day: 14 });
     this.load();
     Erkam.onChange((a) => { this.setState({ user: a.user, prof: a.profile }); this.load(); });
+    const of = document.getElementById('own-file');
+    of.addEventListener('change', async () => {
+      const file = of.files && of.files[0]; of.value = '';
+      if (!file) return;
+      try { this._own = await kucult(file); this.setState({ ownName: file.name.slice(0, 40) }); } catch (e) { this.err('Görüntü okunamadı.'); }
+    });
     const f = document.getElementById('pf-file');
     f.addEventListener('change', async () => {
       const file = f.files && f.files[0]; f.value = '';
@@ -445,10 +453,39 @@ class Page extends Component {
     // Uygulama ekle
     const step = S.step, val = (id) => ((document.getElementById(id) || {}).value || '').trim();
     v.fAd = S.fAd || ''; v.fOpt = S.fOpt || ''; v.fPkg = S.fPkg || ''; v.fGiz = S.fGiz || ''; v.kod = S.kod || '…';
-    v.verify = () => {
-      this.setState({ v: 'busy' });
-      Erkam.sb.functions.invoke('sahiplik_kontrol', { body: { app: S.appId } })
-        .then(({ data, error }) => { if (error || !data || !data.ok) { this.setState({ v: 'idle' }); this.err((data && data.hata) || T('Kontrol edilemedi, tekrar dene.', 'Could not check, try again.')); } else this.setState({ v: 'ok' }); });
+    const yon = S.own || 0, YON = ['sayfa', 'play', 'gorsel'];
+    v.own = [[T('Gizlilik sayfasına kod', 'Code on privacy page'), T('Kodu yapıştır, biz okuyalım', 'Paste the code, we read it'), T('Önerilen', 'Recommended')],
+             [T('Play Console’a robot ekle', 'Add our robot to Play Console'), T('Salt okunur izin, en sağlam yol', 'Read-only access, the strongest way'), T('Otomatik', 'Automatic')],
+             [T('Ekran görüntüsü', 'Screenshot'), T('Kodun göründüğü ekranı yükle', 'Upload a screen showing the code'), T('Yedek', 'Fallback')]].map((t, i) => ({
+      n: String(i + 1), title: t[0], sub: t[1], tag: t[2], sel: i === yon ? 'true' : 'false', go: () => this.setState({ own: i, v: S.v === 'ok' ? 'ok' : 'idle' }),
+      st: i === yon ? 'background:#ECFDF5;box-shadow:inset 0 0 0 2px #10B981' : 'background:#F7F7F5;box-shadow:inset 0 0 0 1px rgba(10,18,32,.1)',
+      dot: i === yon ? 'background:#10B981;color:#04261A' : 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.2)',
+      tagSt: i === 2 ? 'background:#F2F4F1;color:rgba(10,18,32,.7)' : 'background:#D1FAE5;color:#065F46' }));
+    v.ownA = yon === 0; v.ownB = yon === 1; v.ownC = yon === 2;
+    v.robot = T('Robot adresi birkaç gün içinde burada olacak', 'The robot address will be here in a few days');
+    v.copyRobot = () => {};
+    v.vWait = S.v === 'wait'; v.vIdle = S.v === 'idle' || !S.v;
+    v.verifyL = yon === 0 ? T('Kodu ekledim, kontrol et', 'I added the code, check') : yon === 1 ? T('Ekledim, kontrol et', 'Added, check') : T('Gönder', 'Send');
+    v.ownFileL = S.ownName || T('Ekran görüntüsü seç', 'Choose a screenshot');
+    v.pickOwn = () => document.getElementById('own-file').click();
+    const ask = () => Erkam.sb.functions.invoke('sahiplik_kontrol', { body: { app: S.appId, yontem: YON[yon] } }).then(({ data, error }) => {
+      if (!error && data && data.ok) { this.setState({ v: 'ok' }); return; }
+      if (data && data.bekliyor) { this.setState({ v: 'wait' }); return; }
+      this.setState({ v: 'idle' }); this.err((data && data.hata) || T('Kontrol edilemedi, tekrar dene.', 'Could not check, try again.'));
+    });
+    v.verify = async () => {
+      if (yon === 2) {
+        if (!this._own) { this.err(T('Önce ekran görüntüsü seç.', 'Choose a screenshot first.')); return; }
+        this.setState({ v: 'busy' });
+        try {
+          const path = S.user.id + '/sahiplik/' + S.appId + '-' + this._own.sha.slice(0, 12) + '.webp';
+          const up = await Erkam.sb.storage.from('kanitlar').upload(path, this._own.blob, { contentType: 'image/webp', upsert: true });
+          if (up.error) throw up.error;
+          await Erkam.rpc('sahiplik_gorsel_gonder', { p_app: S.appId, p_dosya: path });
+        } catch (e) { this.setState({ v: 'idle' }); this.err(Erkam.msg(e)); return; }
+        return ask();
+      }
+      this.setState({ v: 'busy' }); ask();
     };
     v.next = () => {
       if (step === 1) {
@@ -467,12 +504,13 @@ class Page extends Component {
           .catch((e) => this.err(Erkam.msg(e)));
         return;
       }
-      if (step === 3) { if (S.v === 'ok') this.setState({ step: 4 }); return; }
+      if (step === 3) { if (S.v === 'ok' || S.v === 'wait') this.setState({ step: 4 }); return; }
       if (step === 4 && S.rulesOk) { this.setState({ sent: true }); this.load(); }
     };
+    if (step === 3) v.nextSt = (S.v === 'ok' || S.v === 'wait') ? '' : 'opacity:.45;cursor:not-allowed';
     v.copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(S.kod || ''); } catch (e) {} this.setState({ copied: true }); };
     v.tx = Object.assign({}, v.tx, {
-      k82: T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
+      k82: S.v === 'wait' ? T((S.fAd || '') + ' onay sırasında', (S.fAd || '') + ' is waiting for review') : T((S.fAd || '') + ' vitrinde', (S.fAd || '') + ' is live on Explore'),
       k83: T('Kayıtlar 15’e ulaşınca 14 günlük test herkes için aynı gün başlar ve sana e-posta gelir. Bu arada başkalarını test edebilirsin.', 'When sign-ups reach 15, the 14-day test starts the same day for everyone and you get an email. Meanwhile you can test others.')
     });
     // Testlerim
@@ -540,6 +578,61 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
          helmet, body, script, extra, pre=AUTH)
 
 
+def build_admin():
+    helmet, body, script = split(SRC / 'ImeceSahiplik.dc.html')
+    # Yalnız sağdaki yönetici kuyruğu
+    i = body.index('<section aria-labelledby="s3-title"'); j = body.index('<section aria-labelledby="q-title"')
+    body = body[:i] + body[j:]
+    body = body.replace('grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr))', 'grid-template-columns: minmax(0, 760px); justify-content: center')
+    body = body.replace('Yönetim paneli · yeni bölüm', '<a href="index.html">Erkam</a> · Yönetim')
+    body = body.replace('<div style="width: 120px; aspect-ratio: 9 / 16; border-radius: 12px; background: rgba(242,244,241,.12); display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgba(242,244,241,.6)">Ekran görüntüsü</div>',
+        '<a href="{{q.img}}" target="_blank" rel="noopener" style="display: block; width: 120px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: rgba(242,244,241,.12)"><img src="{{q.img}}" alt="{{q.alt}}" style="width: 100%; height: 100%; object-fit: cover"></a>')
+    body = body.replace('<button type="button" class="btn" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #10B981;', '<button type="button" class="btn" onClick="{{q.ok}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #10B981;')
+    body = body.replace('<button type="button" class="btn" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,113,113,.6);', '<button type="button" class="btn" onClick="{{q.no}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,113,113,.6);')
+    body = body.replace(' Listede bekleyen olunca sana e-posta gelir.', '')
+    k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
+    body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
+    extra = r"""
+class Page extends Component {
+  componentDidMount() {
+    Erkam.onChange((a) => {
+      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.profile || a.profile.rol !== 'yonetici') { this.setState({ msg: 'Bu sayfa yalnız yöneticiler için.', items: [] }); return; }
+      this.load();
+    });
+  }
+  async load() {
+    let rows = [];
+    try { rows = await Erkam.rpc('sahiplik_kuyrugu'); } catch (e) { this.setState({ msg: Erkam.msg(e), items: [] }); return; }
+    const paths = rows.map((r) => r.gorsel).filter(Boolean);
+    const urls = {};
+    if (paths.length) { const s = await Erkam.sb.storage.from('kanitlar').createSignedUrls(paths, 3600); (s.data || []).forEach((x) => { urls[x.path] = x.signedUrl; }); }
+    this.setState({ items: rows.map((r) => Object.assign({}, r, { url: urls[r.gorsel] || '' })), msg: '' });
+  }
+  karar(app, onay) { Erkam.rpc('sahiplik_karar', { p_app: app, p_onay: onay }).then(() => this.load()).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
+  renderVals() {
+    const v = super.renderVals();
+    const it = this.state.items || [];
+    const once = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? m + ' dakika önce' : Math.round(m / 60) + ' saat önce'; };
+    v.queue = it.map((r) => {
+      const o = r.okunan;
+      return { n: r.ad, pkg: r.package_name, img: r.url, alt: r.ad + ' sahiplik ekran görüntüsü',
+        code: o ? (o.kod ? 'Kod okundu: ' + r.sahiplik_kodu : 'Kod okunamadı (' + r.sahiplik_kodu + ')') : 'Otomatik okuma yapılmadı (' + r.sahiplik_kodu + ')',
+        codeDot: o && o.kod ? 'background:#10B981' : (o ? 'background:#F87171' : 'background:#F59E0B'),
+        pkgRead: o ? (o.paket ? 'Paket adı okundu' : 'Paket adı okunamadı') : 'Paket adını görüntüde kontrol et',
+        pkgDot: o && o.paket ? 'background:#10B981' : (o ? 'background:#F87171' : 'background:#F59E0B'),
+        when: 'Yükleme: ' + once(r.tarih), ok: () => this.karar(r.app, true), no: () => this.karar(r.app, false) };
+    });
+    v.empty = !it.length; v.emptyMsg = this.state.msg || 'Bekleyen yok.';
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+"""
+    helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
+    page('yonetim.html', 'Yönetim — Erkam', 'Erkam İmece yönetim.', helmet, body, script, extra, pre=AUTH)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -552,6 +645,7 @@ def main():
     build_legal()
     build_account()
     build_imece()
+    build_admin()
     print('Site hazır:', OUT)
 
 
