@@ -117,6 +117,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
 - (02:45) Hesabım'da "Yönetim paneli" düğmesi puan kartına taşındı. imece.html hatası düzeltildi (örnek ekranlar sc-for each= → list=; mini.js:70 TypeError).
   YARIN BURADAN: kullanıcı yönetim paneline girip şifre oluşturacak → Şüpheliler kartında ai_supheli kanıtı (proof 44dc02f7…) görünmeli → sonra deneme verisini geri al
   (yukarıdaki GERİ ALMA notu + bu kanıt). Panelde eski "Site hataları" kaydını Temizle.
+- PLAN (kullanıcı, 2026-12-15 02:45) EN SON İŞ — "profesyonel panel görünümü": kullanıcı 6 Instagram videosu gösterdi (Glassy Sidebar V12, Liquid login animasyonu,
+  SaaS revenue analytics / cohort tablosu, Dashboard V15 açık pastel, Admin Dashboard V2 cam efektli, Dashboard V22 yeşil-beyaz kartlı). Yalnız ŞABLON/ilham; kopya değil.
+  Uygulanacak yerler: testçi ekranı (Testlerim), geliştirici paneli (+ analitik), yönetim paneli, giriş penceresi. Yaklaşım: sol kenar çubuğu (açılır/kapanır),
+  üstte özet kartları (puan, süren test, kanıt), grafik + çizelge (14 gün x 15 testçi ısı haritası = cohort tablosu gibi), cam/blur kartlar, yumuşak geçiş animasyonları,
+  koyu + açık tema. Erkam renkleri (#10B981 yeşil, #0A1220 lacivert) korunur. ÖNCE canvas'ta tasarım → onay → kod.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
