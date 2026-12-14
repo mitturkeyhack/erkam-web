@@ -89,6 +89,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   noindex; veriler zaten yalnız rol=yonetici'ye açık). 009 UYGULANDI: aynı cihaz/ağ kontrolü — KİMSEYİ ENGELLEMEZ, yalnız yöneticiye: cihaz_izleri (tarayıcı localStorage
   'erkam-cihaz' rastgele kimlik + IP /24|/64 ağının tuzlu sha256 özeti; ham IP yok; 30 gün sonra pg_cron 'imece-cihaz-temizle' siler), cihaz_bildir() (erkam.js girişte çağırır),
   supheler tablosu (ayni_cihaz / ayni_ag / ayni_kanit), supheli_listesi() (ad + e-posta görünür) + supheli_bakildi(). Panelde "Şüpheliler" kartı. KVKK metnine (TR/EN, canvas da) eklendi.
+- Google Grubu erkam-imece: üye listesi ve e-postaları YALNIZ grup sahibi görür (2026-12-15).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
