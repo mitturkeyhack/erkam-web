@@ -136,7 +136,7 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
         <button type="submit" style="height:52px;border:1.5px solid rgba(242,244,241,.4);border-radius:999px;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{t.lgSend}}</button>
         <p style="margin:0;font-size:14px;line-height:1.5;color:rgba(242,244,241,.6)">{{t.lgMailNote}}</p>
       </form></sc-if>
-      <sc-if value="{{lgSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(52,211,153,.12);color:#A7F3D0;font-size:16px;line-height:1.5">{{t.lgSentP}}</div></sc-if>
+      <sc-if value="{{lgErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:relative;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(248,113,113,.12);color:#FECACA;font-size:15px;line-height:1.5">{{lgErr}}</div></sc-if><sc-if value="{{lgSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(52,211,153,.12);color:#A7F3D0;font-size:16px;line-height:1.5">{{t.lgSentP}}</div></sc-if>
       <p style="position:relative;margin:18px 0 0;font-size:14px;line-height:1.55;color:rgba(242,244,241,.6);text-align:center">{{t.lgTerms1}} <a href="yasal.html#kosul" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms2}}</a> {{t.lgTerms3}} <a href="yasal.html#kvkk" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms4}}</a> {{t.lgTerms5}}</p>
     </div>
   </div>
@@ -272,8 +272,8 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
         <button type="button" onClick="{{toggleMenu}}" aria-label="{{t.mAcct}}" aria-expanded="{{menuOpenStr}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 4px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:rgba(10,18,32,.25);color:#F2F4F1;cursor:pointer"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700">M</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="pop" role="menu" style="position:absolute;right:0;top:56px;z-index:70;width:270px;padding:8px;border-radius:14px;background:#0F1B30;border:1px solid rgba(242,244,241,.12);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left">
           <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-bottom:1px solid rgba(242,244,241,.1)"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">M</span><div style="min-width:0"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;color:#F2F4F1">Mert Yılmaz</div><div style="font-size:14px;color:rgba(242,244,241,.6);overflow:hidden;text-overflow:ellipsis">mert.yilmaz@gmail.com</div></div></div>
-          <a class="mi" role="menuitem" href="#" style="font-weight:600">{{t.mAcc}}</a>
-          <a class="mi" role="menuitem" href="#">{{t.mOffers}}</a>
+          <a class="mi" role="menuitem" href="hesap.html" style="font-weight:600">{{t.mAcc}}</a>
+          <a class="mi" role="menuitem" href="hesap.html">{{t.mOffers}}</a>
           <a class="mi" role="menuitem" href="#uygulamalar">{{t.mTests}}</a>
           <button class="mi" role="menuitem" type="button" onClick="{{signOut}}" style="color:rgba(242,244,241,.7);border-top:1px solid rgba(242,244,241,.1);border-radius:0 0 8px 8px">{{t.mOut}}</button>
         </div></sc-if>
@@ -480,6 +480,8 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
 </div>
 </script>
 <script src="data/imece.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/erkam.js"></script>
 <script src="js/mini.js"></script>
 <script>
 const CM_TR = {"cm0": "Kredi kazan", "cm1": "Şimdilik kredi satmıyoruz. Sitede yaptıklarınla kazanırsın; kredilerin süresi dolmaz.", "cm2": "Erkam uygulamalarını test et", "cm3": "Şimdilik Erkam’ın testi açık; yeni uygulamalar teste girdikçe her biri ayrıca kazandırır. En çok kredi buradan.", "cm4": "Testlere bak", "cm5": "İmece’de bir testi bitir", "cm6": "14 günün kanıtı ve geri bildirimin tamamsa.", "cm7": "İmece’ye git", "cm8": "Uygulamalarımızda hata bul", "cm9": "Bildirdiğin hata gerçekten varsa ve düzeltirsek. Ayda en fazla 5.", "cm10": "Hata bildir", "cm11": "Arkadaşını davet et", "cm12": "Arkadaşın ilk taslağını oluşturunca, ayda en fazla 5 davet.", "cm13": "Taslağını puanla", "cm14": "Oluşturduğun taslağa kısa bir yorum yaz. Haftada en fazla 3 kez.", "cm15": "Taslaklara git", "cm16": "Teklifin işe dönüşsün", "cm17": "Gönderdiğin film ya da uygulama talebiyle birlikte çalışmaya başlarsak.", "cm18": "Teklif iste", "cm19": "Hesabını aç", "cm20": "Erkam’a ilk girişte bir kez.", "cm21": "Alındı", "cm22": "Krediler satılamaz, başkasına aktarılamaz. Sahte hesap ya da kendi kendini davetle kazanılan krediler silinir.", "cm23": "Neye kaç kredi?", "cm24": "Film taslağı (senaryo ve sahne kareleri)", "cm25": "2 kredi", "cm26": "Tek bir sahneyi değiştirme", "cm27": "1 kredi", "cm28": "Hareketli film önizlemesi", "cm29": "6 kredi", "cm30": "Yeni üyelere 4 kredi hediye.", "cm31": "İptal ve iade koşulları", "close": "Kapat"};
@@ -643,6 +645,8 @@ class Page extends Component {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     try { const c = localStorage.getItem('erkam-cerez'); if (c) this.setState({ ck: 'no', ckPref: JSON.parse(c) }); } catch (e) {}
     if (super.componentDidMount) super.componentDidMount();
+    Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, lgBusy: false }));
+    if (/[?&]giris=1/.test(location.search)) { this.setState({ loginOpen: true }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
   setState(p) {
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
@@ -651,8 +655,17 @@ class Page extends Component {
   }
   renderVals() {
     const v = super.renderVals();
-    // 1. aşama: giriş ve hesap henüz yok
-    v.signedOut = false; v.signedIn = false;
+    // Giriş: Google + e-posta sihirli bağlantı (Supabase)
+    const fail = (e) => this.setState({ lgBusy: false, lgErr: Erkam.msg(e) });
+    v.signIn = () => { this.setState({ lgBusy: true, lgErr: '' }); Erkam.google().catch(fail); };
+    v.sendLink = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const m = (document.getElementById('lgmail') || {}).value;
+      this.setState({ lgBusy: true, lgErr: '' });
+      Erkam.magic(m).then(() => this.setState({ lgSent: true, lgBusy: false })).catch(fail);
+    };
+    v.signOut = () => { this.setState({ menuOpen: false }); Erkam.signOut(); };
+    v.lgErr = this.state.lgErr || '';
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir
     if (!window.IMECE_DATA || window.IMECE_DATA.ornek) {
       const en = this.state.lang === 'en';

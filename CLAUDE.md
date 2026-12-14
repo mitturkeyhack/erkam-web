@@ -44,13 +44,21 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
      Tablolar o zaman eklenir: ig_automation_rules, ig_messages, ig_scheduled_posts (ig_conversations/ig_bot_settings gereksiz,
      ayarlar system_settings'e).
 
-## YENİ OTURUM BURADAN (2026-12-14 sonu)
-- Bu oturumun işleri `faz1` dalında (main'e gitmedi → yayındaki site değişmedi). Önce: `git fetch origin faz1 && git checkout faz1`.
-- Faz 1 altyapısı TAMAM: Supabase erkam-web (şema + kurallar + pg_cron), Google girişi (üretimde), SMTP (Gmail). Ayrıntı: aşağıda madde 3.
-- SIRADAKİ ADIM: site tarafı — giriş ekranı (Google + e-posta sihirli bağlantı, Turnstile), Hesabım (design/Hesap.dc.html), İmece vitrini/uygulama ekleme/kanıt yükleme
-  (design/Imece.dc.html, ImeceMobil) supabase-js ile RPC'lere bağlanacak (publishable anahtar tarayıcıda olabilir; service_role ASLA).
-  CSP'ye connect-src https://wpdktslokvltfvzffifn.supabase.co eklenmeli. Kanıt görselleri için Storage kovası + RLS. Sonra itiraz oylaması.
-  erkamsocialmedya@gmail.com hesabına `profiles.rol = 'yonetici'` verilecek.
+## YENİ OTURUM BURADAN (2026-12-14 gece)
+- İşler `faz1` dalında (main'e gitmedi, yayın değişmedi). Önce: `git fetch origin faz1 && git checkout faz1`.
+- Faz 1 altyapısı TAMAM: Supabase erkam-web (şema + kurallar + pg_cron), Google girişi (üretimde), SMTP (Gmail).
+- YAPILDI (bu oturum, site tarafı 1. kısım):
+  - `src/vendor/supabase.js` (supabase-js 2.120 UMD, kendi sunucumuzdan; CSP script-src 'self' kalsın diye CDN yok).
+  - `src/erkam.js`: `window.Erkam` — istemci (publishable anahtar), `google()`, `magic(email)`, `signOut()`, `rpc()`, `onChange(f)` (user + profiles satırı).
+  - Ana sayfa: giriş penceresi gerçek (Google + sihirli bağlantı, hata kutusu `lgErr`), oturum açıkken hesap menüsü, `?giris=1` pencereyi açar.
+  - `hesap.html` (build_account): ad, e-posta, puan, İmece testlerim (test_members), bildirim anahtarı → profil_guncelle(hatirlatma), çıkış, veri indir/sil → mailto.
+    Oturum yoksa index.html?giris=1'e gider. Teklif bölümü teklif yoksa gizli (teklifler hâlâ e-postayla).
+  - vercel.json CSP: connect-src'ye supabase https+wss, img-src'ye blob: ve googleusercontent eklendi.
+  - Sahte oturumla Playwright'ta denendi, konsol hatası yok. Gerçek girişle henüz DENENMEDİ (önizleme dağıtımında denenmeli; Supabase yönlendirme izinlerine önizleme adresi eklenmeli).
+- BEKLEYEN ONAY: `supabase/migrations/003_site_vitrin_storage.sql` (imece_vitrin() + `kanitlar` Storage kovası/RLS + sahibe yonetici rolü) — otomatik mod engelledi, UYGULANMADI.
+- SIRADAKİ: imece.html'i design/Imece.dc.html'den derle (şu an static/imece.html "yakında"): vitrin → imece_vitrin(), Katıl → teste_katil,
+  Uygulama ekle → uygulama_ekle, kanıt → tarayıcıda WebP'ye küçült + sha256/phash → Storage `kanitlar/<uid>/...` → kanit_gonder. Sonra Turnstile (Cloudflare hesabı + site key gerekir), itiraz oylaması.
+- Not: Hesap tasarımında eski "emanet" ifadesi koddan "X puan kazandın" diye değiştirildi; tasarım canvas'ında da düzeltilmeli.
 - Yayından önce kullanıcıya göster; main'e birleştirme/yayın ancak "yayınla" deyince.
 
 ## Sıradaki işler

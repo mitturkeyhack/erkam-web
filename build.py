@@ -32,6 +32,8 @@ BLOBS = {
     '43284324925924abbb7c1620b7d1d79d': 'img/atolye-okul.jpg',
 }
 
+AUTH = '<script src="js/supabase.js"></script>\n<script src="js/erkam.js"></script>'
+
 SITE = 'https://erkam-web.vercel.app'   # alan adı alınınca değiştir
 
 LEGAL = ['kosul', 'kvkk', 'cerez', 'hizmet', 'imece', 'iade']
@@ -109,7 +111,9 @@ def build_home():
     foot = body.find('<footer')
     body = body[:foot] + re.sub(r'href="Yasal\.dc\.html"', legal, body[foot:])
     body = body.replace('href="Yasal.dc.html"', 'href="yasal.html#cerez"')
-    body = body.replace('href="Hesap.dc.html"', 'href="#"')
+    body = body.replace('href="Hesap.dc.html"', 'href="hesap.html"')
+    i = body.index('<sc-if value="{{lgSent}}"')
+    body = body[:i] + '<sc-if value="{{lgErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:relative;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(248,113,113,.12);color:#FECACA;font-size:15px;line-height:1.5">{{lgErr}}</div></sc-if>' + body[i:]
     # Giriş penceresindeki koşul bağlantıları
     body = body.replace('{{t.lgTerms1}} <a href="#"', '{{t.lgTerms1}} <a href="yasal.html#kosul"', 1)
     body = body.replace('{{t.lgTerms3}} <a href="#"', '{{t.lgTerms3}} <a href="yasal.html#kvkk"', 1)
@@ -123,6 +127,8 @@ class Page extends Component {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     try { const c = localStorage.getItem('erkam-cerez'); if (c) this.setState({ ck: 'no', ckPref: JSON.parse(c) }); } catch (e) {}
     if (super.componentDidMount) super.componentDidMount();
+    Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, lgBusy: false }));
+    if (/[?&]giris=1/.test(location.search)) { this.setState({ loginOpen: true }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
   setState(p) {
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
@@ -131,8 +137,17 @@ class Page extends Component {
   }
   renderVals() {
     const v = super.renderVals();
-    // 1. aşama: giriş ve hesap henüz yok
-    v.signedOut = false; v.signedIn = false;
+    // Giriş: Google + e-posta sihirli bağlantı (Supabase)
+    const fail = (e) => this.setState({ lgBusy: false, lgErr: Erkam.msg(e) });
+    v.signIn = () => { this.setState({ lgBusy: true, lgErr: '' }); Erkam.google().catch(fail); };
+    v.sendLink = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const m = (document.getElementById('lgmail') || {}).value;
+      this.setState({ lgBusy: true, lgErr: '' });
+      Erkam.magic(m).then(() => this.setState({ lgSent: true, lgBusy: false })).catch(fail);
+    };
+    v.signOut = () => { this.setState({ menuOpen: false }); Erkam.signOut(); };
+    v.lgErr = this.state.lgErr || '';
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir
     if (!window.IMECE_DATA || window.IMECE_DATA.ornek) {
       const en = this.state.lang === 'en';
@@ -156,7 +171,7 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
 '''
     page('index.html', 'Erkam — Uygulama atölyesi',
          'Esnafa, derneğe, okula ve kendi fikriyle gelen herkese Android uygulaması yazan atölye. Reklamsız Erkam uygulamaları ve Erkam İmece test topluluğu.',
-         helmet, body, script, extra, pre='<script src="data/imece.js"></script>')
+         helmet, body, script, extra, pre='<script src="data/imece.js"></script>\n' + AUTH)
 
 
 def build_legal():
@@ -190,14 +205,107 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
     page('yasal.html', 'Yasal metinler — Erkam', 'Erkam kullanım koşulları, KVKK aydınlatma metni, çerez politikası, hizmet sözleşmesi, İmece kuralları ve iptal-iade koşulları.', helmet, body, script, extra)
 
 
+def build_account():
+    helmet, body, script = split(SRC / 'Hesap.dc.html')
+    script = re.sub(r'const IM = \[[^\]]*\];', 'const IM = [];', script)
+    script = script.replace("['teklif', 'Teklif taleplerim', '2']", "['teklif', 'Teklif taleplerim', '']")  # eski taslak görselleri (kullanılmıyor)
+    body = body.replace('href="Main.dc.html#atolye"', 'href="index.html#atolye"').replace('href="Main.dc.html#teklif"', 'href="index.html#teklif"').replace('href="Main.dc.html"', 'href="index.html"')
+    body = body.replace('href="Imece.dc.html"', 'href="imece.html"').replace('href="Yasal.dc.html"', 'href="yasal.html#kvkk"')
+    def sub(a, b, n=1):
+        nonlocal body
+        assert body.count(a) >= n, a
+        body = body.replace(a, b, n)
+    # Gerçek sayılar ve ad
+    sub('>M</span>', '>{{ini}}</span>', 2)
+    sub('color:#F0D080">42</span>', 'color:#F0D080">{{puan}}</span>')
+    sub('line-height:1">2</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k8}}', 'line-height:1">{{nOffer}}</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k8}}')
+    sub('line-height:1">1</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k9}}', 'line-height:1">{{nDone}}</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k9}}')
+    sub('line-height:1">2</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k10}}', 'line-height:1">{{nRun}}</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k10}}')
+    sub('Mert Yılmaz', '{{adSoyad}}')
+    # Teklif kutusu yalnız teklif varsa (teklifler şimdilik e-postayla geliyor)
+    i = body.index('<div style="margin-top:44px', body.index('{{tests}}'))
+    j = body.index('</article>', i) + len('</article>')
+    body = body[:i] + '<sc-if value="{{hasOffer}}" hint-placeholder-val="{{ false }}">' + body[i:j] + '</sc-if>' + body[j:]
+    # Veri düğmeleri: e-postayla talep
+    sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)', '<button type="button" onClick="{{askData}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)')
+    sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)', '<button type="button" onClick="{{askDelete}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)')
+    # Çıkış düğmesi profil bölümüne
+    sub('<h3 ', '<h3 ', 1)
+    k = body.index('{{tx.k36}}')
+    k = body.rindex('<section', 0, k)
+    body = body[:k] + '<p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
+    extra = r"""
+class Page extends Component {
+  componentDidMount() {
+    try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    Erkam.onChange(async (a) => {
+      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      const p = a.profile || {};
+      this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
+      const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
+      this.setState({ my: r.data || [] });
+    });
+  }
+  setState(p) {
+    if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
+    if (p && p.notif && this.state.pr && p.notif.mail !== this.state.notif.mail) {
+      const pr = this.state.pr;
+      Erkam.rpc('profil_guncelle', { p_ad: pr.ad, p_dil: pr.dil, p_saat_dilimi: pr.saat_dilimi, p_hatirlatma: p.notif.mail }).catch((e) => this.toast(Erkam.msg(e)));
+    }
+    return super.setState(p);
+  }
+  toast(m) { super.setState({ toast: true, toastMsg: m }); clearTimeout(this._to); this._to = setTimeout(() => super.setState({ toast: false }), 4000); }
+  renderVals() {
+    const v = super.renderVals();
+    const s = this.state, en = s.lang === 'en', T = (a, b) => en ? b : a;
+    const u = s.me || {}, p = s.pr || {}, mail = u.email || '';
+    const ad = p.ad || mail.split('@')[0] || '';
+    const google = ((u.app_metadata || {}).provider) === 'google';
+    v.tx = Object.assign({}, v.tx, {
+      k3: T('Merhaba, ', 'Hi, ') + (ad.split(' ')[0] || ''),
+      k4: T(mail + ' ile giriş yaptın', 'Signed in as ' + mail),
+      k34: (google ? T('Google hesabı, ', 'Google account, ') : T('E-posta, ', 'Email, ')) + mail
+    });
+    v.adSoyad = ad; v.ini = (ad[0] || '?').toLocaleUpperCase('tr');
+    v.puan = String(p.puan == null ? 0 : p.puan);
+    const my = s.my || [];
+    v.nOffer = '0'; v.hasOffer = false; v.offers = []; v.o0 = { steps: [] };
+    v.nDone = String(my.filter((m) => m.durum === 'bitirdi').length);
+    const run = my.filter((m) => m.test && (m.durum === 'aktif' || m.durum === 'kayitli' || m.durum === 'yedek'));
+    v.nRun = String(run.length);
+    const COLS = ['#2563EB', '#C2410C', '#7C3AED', '#0E7490', '#15803D', '#B45309'];
+    v.tests = run.map((m, i) => {
+      const n = (m.test.app && m.test.app.ad) || '';
+      const d = m.test.baslangic ? Math.min(14, Math.max(1, Math.floor((Date.now() - new Date(m.test.baslangic)) / 864e5) + 1)) : 0;
+      return { n, dev: m.durum === 'yedek' ? T('Yedektesin', 'You are a spare') : (d ? T('Test sürüyor', 'Test running') : T('15 kişi bekleniyor', 'Waiting for 15 people')),
+        col: COLS[i % COLS.length], L: (n[0] || '?').toLocaleUpperCase('tr'), pct: Math.round(d / 14 * 100) + '%',
+        day: d ? T('14 günün ' + d + '. günü', 'Day ' + d + ' of 14') : T('Henüz başlamadı', 'Not started yet'),
+        held: T(m.kazanilan + ' puan kazandın', m.kazanilan + ' points earned') };
+    });
+    v.outL = T('Çıkış yap', 'Sign out');
+    v.signOut = () => Erkam.signOut();
+    const req = (konu) => { location.href = 'mailto:erkamsocialmedya@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(T('Hesap e-postam: ', 'My account email: ') + mail); };
+    v.askData = () => req(T('Verilerimin kopyası', 'Copy of my data'));
+    v.askDelete = () => req(T('Hesabımı silin', 'Delete my account'));
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+"""
+    page('hesap.html', 'Hesabım — Erkam', 'Erkam hesabın: İmece puanın, testlerin ve ayarların.', helmet, body, script, extra, pre=AUTH)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'static', OUT)
     (OUT / 'js').mkdir(exist_ok=True)
     shutil.copy(ROOT / 'src' / 'mini.js', OUT / 'js' / 'mini.js')
+    shutil.copy(ROOT / 'src' / 'erkam.js', OUT / 'js' / 'erkam.js')
+    shutil.copy(ROOT / 'src' / 'vendor' / 'supabase.js', OUT / 'js' / 'supabase.js')
     build_home()
     build_legal()
+    build_account()
     print('Site hazır:', OUT)
 
 
