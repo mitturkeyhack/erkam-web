@@ -55,7 +55,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
     Oturum yoksa index.html?giris=1'e gider. Teklif bölümü teklif yoksa gizli (teklifler hâlâ e-postayla).
   - vercel.json CSP: connect-src'ye supabase https+wss, img-src'ye blob: ve googleusercontent eklendi.
   - Sahte oturumla Playwright'ta denendi, konsol hatası yok. Gerçek girişle henüz DENENMEDİ (önizleme dağıtımında denenmeli; Supabase yönlendirme izinlerine önizleme adresi eklenmeli).
-- BEKLEYEN ONAY: `supabase/migrations/003_site_vitrin_storage.sql` (imece_vitrin() + `kanitlar` Storage kovası/RLS + sahibe yonetici rolü) — otomatik mod engelledi, UYGULANMADI.
+- UYGULANDI (2026-12-14): `supabase/migrations/003_site_vitrin_storage.sql` (imece_vitrin() + `kanitlar` Storage kovası/RLS + sahibe yonetici rolü) .
 - SIRADAKİ: imece.html'i design/Imece.dc.html'den derle (şu an static/imece.html "yakında"): vitrin → imece_vitrin(), Katıl → teste_katil,
   Uygulama ekle → uygulama_ekle, kanıt → tarayıcıda WebP'ye küçült + sha256/phash → Storage `kanitlar/<uid>/...` → kanit_gonder. Sonra Turnstile (Cloudflare hesabı + site key gerekir), itiraz oylaması.
 - Not: Hesap tasarımında eski "emanet" ifadesi koddan "X puan kazandın" diye değiştirildi; tasarım canvas'ında da düzeltilmeli.

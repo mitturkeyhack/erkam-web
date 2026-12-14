@@ -1,4 +1,3 @@
--- HENÜZ UYGULANMADI (2026-12-14: otomatik mod engelledi, kullanıcı onayı bekliyor)
 -- Vitrin: açık testler + kişi sayısı (kişisel bilgi yok)
 create function public.imece_vitrin()
 returns table (test uuid, app uuid, ad text, play_link text, gunluk_soru text, durum public.test_durum,
