@@ -81,7 +81,10 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Sitede "Gruba katıl" gerçek bağlantı, 2. adımda grup adresi yazıyor. Kanıt otomatik onayı 24 saat (006 + Imece/Yasal/Yonetim metinleri, canvas da).
   007 UYGULANDI: proofs.supheli (farklı hesaptan aynı sha256/phash → şüpheli, oto_onay atlar, yöneticiye bildirim), yeni hesap ilk 7 gün en fazla 2 teste,
   güven < 50 yeni teste giremez (test_members tetikleyicisi). Cihaz/IP toplama YAPILMADI (KVKK metni gerekir; kullanıcıya sorulacak).
-  TASARIM ONAY BEKLİYOR: canvas ImeceSira.dc.html (deneme dolu → sıra ekranı + yönetimde kayıt sınırı 20/100/1500/sınırsız).
+  ONAYLANDI + KODLANDI (22:55): canvas ImeceSira.dc.html. 008 UYGULANDI: system_settings.kayit_limiti (varsayılan 20, 0=sınırsız), profiles.bekleme
+  (yeni profil sınır doluysa sıraya; yönetici de sayılır), kayit_durumu(), kayit_ozet(), kayit_limiti_ayarla(n) (yalnız yonetici; sıradakileri kayıt sırasıyla alır,
+  notifications 'kayit_acildi'), sıradakiler teste katılamaz/uygulama ekleyemez (tetikleyiciler). Site: sira.html (TR/EN, noindex), imece.html bekleme → sira.html,
+  yonetim.html üstte "Kayıt sınırı" kartı. E-POSTA YOK: metinler "Telegram'dan duyuracağız / sayfa seni alır" diye değiştirildi (tasarımda e-posta yazıyordu).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
   Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
