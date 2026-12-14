@@ -74,7 +74,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   gorsel = Cloud Vision OCR (kod+paket okunursa otomatik onay, yoksa kuyruk). İkisi de Supabase secret GOOGLE_SA_JSON ister — HENÜZ YOK (play "birkaç gün içinde" der, gorsel kuyruğa düşer).
   Site: imece 3. adım 3 sekme (src/imece_s3.html), yonetim.html = sahiplik kuyruğu (noindex). Önizlemede denendi (Deneme uygulaması silindi).
   YAPILDI (22:30): Play Developer Reporting API + Cloud Vision API etkin; hizmet hesabı imece-robot@erkam-web.iam.gserviceaccount.com (rol yok) açıldı, sitede yazıyor.
-  KALAN: anahtar (JSON) — kullanıcı oluşturup Supabase Edge Function secrets'a GOOGLE_SA_JSON olarak yapıştıracak. Eski not: Google Cloud erkam-web projesinde hizmet hesabı + Play Developer Reporting API + Cloud Vision API aç, anahtarı kullanıcı Supabase secrets'a GOOGLE_SA_JSON olarak yapıştırır;
+  YAPILDI (22:35): kullanıcı GOOGLE_SA_JSON'u koydu. Robot, Play Console'a ERKAM için salt okunur davet edildi. Deneme: Play apps:search com.mitturkeyhack.erkam'ı GÖRÜYOR (play yolu çalışıyor).
+  Vision: 'billing disabled' (403) — ödeme hesabı bağlanmadan OCR çalışmaz; o zamana kadar ekran görüntüleri yönetici kuyruğuna düşer. Geçici sa_test fonksiyonu 404 dönen boş koda çevrildi (panelden silinebilir). Eski not: Google Cloud erkam-web projesinde hizmet hesabı + Play Developer Reporting API + Cloud Vision API aç, anahtarı kullanıcı Supabase secrets'a GOOGLE_SA_JSON olarak yapıştırır;
   robot e-postasını sitedeki v.robot'a yaz. Kuyruk e-posta bildirimi yok (yalnız notifications tablosu).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
