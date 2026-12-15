@@ -164,7 +164,7 @@ class Page extends Component {
   vitrinTik() { clearTimeout(this._vt); this._vt = setTimeout(() => { this.setState({ vi: ((this.state.vi || 0) + 1) % 4 }); this.vitrinTik(); }, 6000); }
   vitrinGit(k) { this.setState({ vi: (k + 4) % 4 }); this.vitrinTik(); }
   setState(p) {
-    if (p && p.loginOpen === true) { location.href = 'giris.html'; return; }
+    if (p && p.loginOpen === true) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
     if (p && p.ck === 'no') { try { localStorage.setItem('erkam-cerez', JSON.stringify(p.ckPref || this.state.ckPref)); } catch (e) {} }
     return super.setState(p);
@@ -302,7 +302,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('giris.html'); return; }
+      if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       const p = a.profile || {};
       this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
       const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
@@ -511,13 +511,13 @@ class Page extends Component {
     v.joinGroup = () => { window.open('https://groups.google.com/g/erkam-imece', '_blank', 'noopener'); this.setState({ g: 'ok' }); };
     v.kNext = () => {
       const ks = S.kstep;
-      if (ks === 3) { location.href = 'giris.html'; return; }
+      if (ks === 3) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
       return super.renderVals().kNext();
     };
     // Teste katıl
     const ap = COMM[S.dr - 6];
     v.join = () => {
-      if (!S.user) { location.href = 'giris.html'; return; }
+      if (!S.user) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
       if (!S.consent) { this.setState({ consentWarn: true }); return; }
       if (!ap) return;
       Erkam.rpc('teste_katil', { p_test: ap.id })
@@ -918,7 +918,7 @@ class Page extends Component {
     if (super.componentDidMount) super.componentDidMount();
     try { const l = localStorage.getItem('erkam-lang'); this.setState({ lang: l === 'en' || l === 'tr' ? l : (/^tr\\b/i.test(navigator.language || '') ? 'tr' : 'en') }); } catch (e) {}
     Erkam.onChange((a) => {
-      if (!a.user) { location.replace('giris.html'); return; }
+      if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
     });
   }
@@ -1028,7 +1028,7 @@ def build_login():
     GT = [('Google ile devam et', 'Continue with Google'), ('Google ile hesap aç', 'Sign up with Google'), ('Giriş bağlantısı gönder', 'Send sign-in link'),
           ('Hesabımı aç', 'Create my account'), ('Google ile tek dokunuş ya da e-postana giriş bağlantısı.', 'One tap with Google, or a sign-in link to your email.'),
           ('Ücretsiz. Şifre yok; Google ya da e-posta yeter.', 'Free. No password; Google or email is enough.'), ('ya da', 'or'),
-          ('Devam ederek', 'By continuing you accept the'), ('Kullanım koşullarını', 'Terms of use'), ('KVKK metnini', 'Privacy notice'), ('kabul edersin.', ''), (' ve ', ' and ')]
+          ('Devam ederek', 'By continuing you accept the'), ('Kullanım koşullarını', 'Terms of use'), ('KVKK metnini', 'Privacy notice'), ('kabul edersin.', '.'), (' ve ', ' and ')]
     for i, (tr, en) in enumerate(GT):
         k = '>' + tr + '<'
         if k in body: body = body.replace(k, '>{{gt.g%d}}<' % i); continue
@@ -1043,12 +1043,35 @@ def build_login():
     body = body.replace('<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">Giriş yap</h2>', '<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">{{gt.h1}}</h2>', 1)
     body = body.replace('<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">Hesap oluştur</h2>', '<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">{{gt.h2}}</h2>', 1)
     body = body.replace('<div style="box-sizing:border-box;min-height:100vh', '<div style="position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px"><button type="button" class="btn" onClick="{{trSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px \'Bricolage Grotesque\',sans-serif;{{trSt}}">TR</button><button type="button" class="btn" onClick="{{enSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px \'Bricolage Grotesque\',sans-serif;{{enSt}}">EN</button></div><div style="box-sizing:border-box;min-height:100vh', 1)
+    # Google simgesi + "ya da" ayırıcısı hesap oluştur formunda da
+    svg = body[body.index('<svg width="20" height="20" viewBox="0 0 48 48"'):]
+    svg = svg[:svg.index('</svg>') + 6]
+    ayr = '<div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,18,32,.5)"><span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span>{{gt.g6}}<span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span></div>'
+    body = body.replace('<b style="color:#4285F4">G</b> {{gt.g1}}</button>', svg + ' {{gt.g1}}</button>' + ayr, 1)
+    # Turnstile kutuları çizimde silinmesin
+    body = body.replace('<div id="ts1" style="min-height:65px">', '<div id="ts1" data-static="1" style="min-height:65px">', 1)
+    body = body.replace('<div id="ts2" style="min-height:65px">', '<div id="ts2" data-static="1" style="min-height:65px">', 1)
+    # erişilebilirlik
+    body = body.replace('<input id="gm1"', '<input id="gm1" aria-label="{{gt.ph}}" enterkeyhint="send"', 1).replace('<input id="gm2"', '<input id="gm2" aria-label="{{gt.ph}}" enterkeyhint="send"', 1)
+    body = body.replace('href="yasal.html#kosul" style', 'href="yasal.html#kosul" target="_blank" rel="noopener" style').replace('href="yasal.html#kvkk" style', 'href="yasal.html#kvkk" target="_blank" rel="noopener" style')
+    body = body.replace('</a> {{gt.g10}}<', '</a>{{gt.g10}}<')
+    # logo ana sayfaya gider
+    k = body.index('<img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc"'); a = body.rindex('<span ', 0, k); b = body.index('</span>', k)
+    body = body[:a] + '<a href="/" aria-label="Erkam ana sayfa" class="logo-a" ' + body[a + 6:b] + '</a>' + body[b + 7:]
+    # dil düğmeleri: görünür hap çerçeve
+    body = body.replace('<div style="position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px">', '<div style="position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(10,18,32,.12);box-shadow:0 4px 14px rgba(0,0,0,.08)">', 1)
     helmet = helmet.replace('</style>', CSS_GIRIS + '</style>', 1)
     extra = 'const GT_TR = ' + json.dumps([t.strip() for t, _ in GT], ensure_ascii=False) + ', GT_EN = ' + json.dumps([e for _, e in GT], ensure_ascii=False) + ';\n' + (ROOT / 'src' / 'giris_page.js').read_text(encoding='utf-8')
     page('giris.html', 'Giriş — Erkam', 'Erkam İmece’ye Google ya da e-posta ile gir.', helmet, body, script, extra, pre=AUTH)
 
 CSS_GIRIS = """
-@media (max-width:760px){
+.form.kapali,.pano.kapali{visibility:hidden;transition:opacity .5s,transform .5s,visibility 0s linear .5s}
+.alan:focus-visible{border-color:#10B981!important;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+.btn:focus-visible{outline:2px solid #10B981;outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.logo-a{color:inherit;text-decoration:none}
+@media (min-width:921px){.form{padding-left:clamp(24px,3vw,48px)!important;padding-right:clamp(24px,3vw,48px)!important}}
+@media (max-width:920px){
  .kartg{height:auto!important;display:flex;flex-direction:column}
  .akis,.top{display:none!important}
  .pano{order:-1;position:static!important;width:auto!important;padding:28px 24px!important;background:linear-gradient(135deg,#10B981,#047857 55%,#064E3B);transform:none!important;transition:none!important}
@@ -1129,7 +1152,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('giris.html'); return; }
+      if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       try { const d = (await Erkam.rpc('kayit_durumu'))[0] || {}; if (!d.bekleme) { location.replace('imece.html'); return; } this.setState({ d }); } catch (e) {}
     });
   }

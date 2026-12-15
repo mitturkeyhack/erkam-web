@@ -85,6 +85,7 @@
       from.parentNode.replaceChild(to.cloneNode(true), from);
       return;
     }
+    if (from.nodeType === 1 && from.hasAttribute('data-static')) return; // içini dış kod yönetir (ör. Turnstile)
     if (from.nodeType === 3 || from.nodeType === 8) {
       if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue;
       return;

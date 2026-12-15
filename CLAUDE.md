@@ -162,6 +162,14 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   BULUNAN/DÜZELTİLEN: (1) reddedilen kanıttan sonra aynı gün yeniden yükleme engelliydi → 021 kısmi unique; gunluk_isler red kanıtı saymıyor.
   (2) Gemini 503 / pg_net DNS zaman aşımı → kanıt sonsuza dek beklerdi: kanit_kontrol v3 yedek modeller (flash-lite, 2.5-flash), 020 pg_cron 'imece-kanit-tekrar' 5 dk, 6 deneme; sonra geliştirici/24 saat.
   (3) Hatalı form girişlerinde ham İngilizce veritabanı hatası çıkıyordu → erkam.js msg() TR/EN anlaşılır mesajlar (paket adı, Play bağlantısı, gizlilik bağlantısı, ad).
+- DIŞ İNCELEME (2026-12-15 13:20, Antigravity/Gemini raporları) DÜZELTİLDİ: 022 (yukarıdaki dosyada özet; system_settings artık gizli, cron_anahtar+tuz YENİLENDİ),
+  e-postalar "yarın başlıyor" (eposta_gonder v4; başlangıç = 15. kişiden sonraki gün).
+  Giriş: mini.js data-static (Turnstile kutusu çizimde silinmez), Turnstile iki ayrı token/widget, Enter ile gönderme, form değişince mesaj temizlenir,
+  ?sonra= temiz adres (/imece) + korumalı sayfalar geldikleri sayfayı gönderir, pageshow'da kilit açılır, 'Gönderiliyor…', bağlantı "bu cihazda aç" notu,
+  html lang/title dile göre, EN yasal cümle noktalı, logo ana sayfaya gider, TR/EN hap çerçeve, kapalı form visibility:hidden, aria-label, focus-visible,
+  yasal bağlantılar yeni sekme, tablet kırılımı 920px, hesap oluştur'da Google SVG + "ya da".
+  KALAN (orta): sahiplik_kontrol SSRF filtresi (172.16/12, 0.0.0.0, IPv6 yerel, yönlendirme elle), _kayit_sirasi kilit, sa_test/ornek_yukle_gecici sil (panel),
+  2 yetim Storage dosyası, indekssiz FK'ler, giriş ekranında shouldCreateUser ayrımı (bilerek tek akış).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,

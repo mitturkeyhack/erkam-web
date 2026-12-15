@@ -1,0 +1,6 @@
+-- (DB'ye uygulandı 2026-12-15) Dış inceleme raporu düzeltmeleri:
+-- system_settings herkese açık SELECT kaldırıldı + cron_anahtar/tuz yenilendi; apps RLS: onaylı herkese, taslak sahibine;
+-- imece-gunluk-rapor ve _kanit_oto_kontrol pg_net timeout 60 sn; hata_temizle "where true";
+-- teste_katil: asıl sayısı durum='kayitli' ile, sira=max+1, testçiler önce 'aktif' sonra test 'suruyor' (e-posta herkese);
+-- testten_ayril: asıl ayrılırsa ilk yedek asıl olur; _ep_uye: "çıkarıldın" yalnız aktif→cikti;
+-- kanit_gonder: p_dosya '<uid>/<test>/...' olmalı, '..' yok; gelistirici_paneli: başlamamış testte gün 0.
