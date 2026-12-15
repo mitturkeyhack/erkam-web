@@ -54,10 +54,16 @@ Test edilen uygulama: "${b.uygulama}" (paket: ${b.paket}). Beklenen gün: ${b.gu
 ${nOrnek ? "ÖRNEK görseller aynı uygulamanın geliştirici tarafından verilen ekranları; KANIT'ın aynı uygulamaya ait olup olmadığını onlarla karşılaştır (ekran birebir aynı olmak zorunda değil, uygulama aynı olmalı)." : "Örnek görsel yok, orneklerle_uyumlu=ornek_yok de."}
 Şemaya göre cevap ver. Emin değilsen uygulama_gorunuyor=false de.` });
 
-  const r = await fetch(URL_G, {
-    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: SEMA } }),
-  });
+  const istek = JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: SEMA } });
+  let r: Response | null = null, kullanilan = MODEL;
+  // Yoğunlukta (503/429/500) yedek modele geç
+  for (const m of [MODEL, "gemini-flash-lite-latest", "gemini-2.5-flash"]) {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: istek });
+    kullanilan = m;
+    if (r.ok || ![429, 500, 503].includes(r.status)) break;
+    console.log("gemini", m, r.status);
+  }
+  r = r!;
   if (!r.ok) { console.log("gemini", r.status, (await r.text()).slice(0, 300)); return Response.json({ belirsiz: "gemini " + r.status }); }
   const d = await r.json();
   let s;
@@ -71,6 +77,6 @@ ${nOrnek ? "ÖRNEK görseller aynı uygulamanın geliştirici tarafından verile
     const yStr = `${yGun.getFullYear()}-${String(yGun.getMonth() + 1).padStart(2, "0")}-${String(yGun.getDate()).padStart(2, "0")}`;
     if (s.okunan_tarih || yStr === b.gun_tarihi) karar = "onay";
   }
-  await sb.rpc("kanit_ai_karar", { p_proof: proof, p_karar: karar, p_sonuc: { ...s, ornek: nOrnek, model: MODEL } });
+  await sb.rpc("kanit_ai_karar", { p_proof: proof, p_karar: karar, p_sonuc: { ...s, ornek: nOrnek, model: kullanilan } });
   return Response.json({ karar, s });
 });

@@ -52,7 +52,16 @@
   function back() { return location.origin + location.pathname; }
   function msg(e) {
     var m = (e && (e.message || e.error_description)) || String(e);
-    if (/rate limit|too many/i.test(m)) return 'Çok sık denedin. Biraz bekleyip tekrar dene.';
+    var en = false; try { en = localStorage.getItem('erkam-lang') === 'en'; } catch (x) {}
+    var T = function (a, b) { return en ? b : a; };
+    if (/rate limit|too many/i.test(m)) return T('Çok sık denedin. Biraz bekleyip tekrar dene.', 'Too many tries. Wait a bit and try again.');
+    var K = { apps_ad_check: T('Uygulama adını yaz (2–60 harf).', 'Enter the app name (2–60 characters).'),
+      apps_package_name_check: T('Paket adı com.ornek.uygulama biçiminde olmalı.', 'Package name must look like com.example.app.'),
+      apps_opt_in_link_check: T('Play test bağlantısı https://play.google.com/apps/testing/... olmalı.', 'The Play test link must be https://play.google.com/apps/testing/...'),
+      apps_gizlilik_link_check: T('Gizlilik politikası bağlantısı https:// ile başlamalı.', 'The privacy policy link must start with https://') };
+    for (var k in K) if (m.indexOf(k) >= 0) return K[k];
+    if (/violates|constraint|duplicate key|null value/i.test(m)) return T('Bilgilerden biri eksik ya da hatalı. Kontrol edip tekrar dene.', 'Something is missing or invalid. Check and try again.');
+    if (/Failed to fetch|NetworkError|network/i.test(m)) return T('İnternet bağlantısı yok gibi. Tekrar dene.', 'Looks like you are offline. Try again.');
     return m;
   }
 

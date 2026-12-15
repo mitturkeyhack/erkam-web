@@ -156,6 +156,12 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Site: itiraz.html (build_itiraz + src/itiraz_page.js; sol testçi, sağ kıdemli), Hesabım'da "İtirazlar" düğmesi, yönetim panelinde "Karar bekleyen itirazlar" kartı. Sahte veriyle Playwright temiz.
   YAPILDI (2026-12-15 13:00): eposta_gonder v3 deploy (kanit_red → /itiraz.html, geliştirici e-postaları → /gelistirici.html); gunluk_rapor v4 panel bağlantısı yonetim.html.
   giris.html + gelistirici.html + itiraz.html TR/EN (localStorage erkam-lang). itiraz: çizimden sonra metin çevirisi (IT_EN sözlüğü; mini.js artık her çizimden sonra componentDidUpdate çağırır).
+- DENEME (2026-12-15 13:00) 14 GÜN SİMÜLASYONU BAŞARILI, SONRA TEMİZLENDİ: 14 sahte + 2 sahte kıdemli; Gemini yanlış uygulamayı şüpheli buldu, geliştirici reddetti,
+  itiraz → 2 kıdemli "ret doğru" → haksız. 14 gün: Sadullah 14 puan + geri bildirim bonusu = 15, kıdemli oldu; 3 gün kaçıran 8. gün çıktı, yedek aktif oldu; test 15. gün 'bitti'.
+  Geliştirici -225'te kalır (borç yalnız başkasını test ederek kapanır — model böyle).
+  BULUNAN/DÜZELTİLEN: (1) reddedilen kanıttan sonra aynı gün yeniden yükleme engelliydi → 021 kısmi unique; gunluk_isler red kanıtı saymıyor.
+  (2) Gemini 503 / pg_net DNS zaman aşımı → kanıt sonsuza dek beklerdi: kanit_kontrol v3 yedek modeller (flash-lite, 2.5-flash), 020 pg_cron 'imece-kanit-tekrar' 5 dk, 6 deneme; sonra geliştirici/24 saat.
+  (3) Hatalı form girişlerinde ham İngilizce veritabanı hatası çıkıyordu → erkam.js msg() TR/EN anlaşılır mesajlar (paket adı, Play bağlantısı, gizlilik bağlantısı, ad).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
