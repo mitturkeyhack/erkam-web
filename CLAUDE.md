@@ -131,7 +131,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
 - KARAR (kullanıcı, 2026-12-15 02:50): ANA SAYFA YENİDEN SIRALANACAK — İmece (testçi ol / uygulamanı test ettir) EN ÜSTE, "Uygulama atölyesi" (ısmarlama uygulama) aşağıya.
   Yeni, gelişmiş renkli tema ile canvas'ta Main tasarımı yeniden çizilecek (rakip analizindeki 12/14 kartı, 4 adım şeridi, panel önizlemesi, "neden gerçek insan" bölümü dahil) → onay → kod.
 - YAPILDI (2026-12-15 11:30): AnaSayfaYeni.dc.html ONAYLANDI ("güzel beğendim") → index.html'de nav altına kayan vitrin (4 slayt, 6 sn) + "Dört adımda" eklendi (build_home);
-  eski atölye hero'su (id=top) ve diğer bölümler aşağıda kaldı. Vitrin metinleri şimdilik yalnız TR (EN çevirisi eksik). Mobil/masaüstü Playwright ekran görüntüsü temiz.
+  eski atölye hero'su (id=top) ve diğer bölümler aşağıda kaldı. Vitrin + Dört adım TR/EN (12:30). giris.html ve gelistirici.html henüz yalnız TR. Mobil/masaüstü Playwright ekran görüntüsü temiz.
 - YAPILDI (2026-12-15 11:40): DENEME VERİSİ TEMİZLENDİ (14 sahte kullanıcı, -225, deneme kanıtları; Erkam testi tekrar 'kayit', 1 üye Sadullah). Yönetici şifresi oluşturuldu (1 güvenli cihaz).
   E-POSTALAR (tasarım onaylı): 016 UYGULANDI eposta_kuyrugu + tetikleyiciler (hos_geldin: profil açılınca/sıra gelince; vitrinde: sahiplik_onay; test_basladi_testci/_gelistirici; test_bitti;
   kanit_red; cikarildin) + pg_cron 'imece-eposta' 2 dk → Edge Function eposta_gonder (Gmail SMTP, HTML + düz metin, dil profiles.dil tr/en, hatirlatma=false ise hos_geldin dışı atlanır,

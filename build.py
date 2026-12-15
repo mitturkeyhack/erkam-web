@@ -136,6 +136,17 @@ def build_home():
     vit = vit.replace('grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px', 'grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:900px') \
         .replace('border-radius:22px;padding:26px"><div style="font:700 72px/1', 'border-radius:22px;padding:clamp(14px,2.4vw,26px)"><div style="font:700 clamp(40px,7vw,72px)/1') \
         .replace('<div style="margin-top:8px;font-size:17px;', '<div style="margin-top:8px;font-size:clamp(13px,1.6vw,17px);')
+    VT = [('Ücretsiz · Gerçek insanlar · Karşılıklı', 'Free · Real people · Mutual'), ('Uygulamanı Google Play’e', 'Get your app on Google Play'), ('imeceyle', 'together'), ('çıkar.', '.'), ('Google yeni hesaplardan 12 testçiyle 14 günlük kapalı test istiyor. İmece’de geliştiriciler birbirinin uygulamasını test eder; sanal cihaz yok, ücret yok.', 'Google asks new accounts for a 14-day closed test with 12 testers. On İmece, developers test each other’s apps: no virtual devices, no fees.'), ('Hesap Defteri · kapalı test', 'Hesap Defteri · closed test'), ('9. gün', 'Day 9'), ('onaylı', 'approved'), ('bekliyor', 'pending'), ('eksik', 'missing'), ('Google Play · yeni kişisel geliştirici hesapları', 'Google Play · new personal developer accounts'), ('Yayına almadan önce kapalı test şart.', 'A closed test is required before you publish.'), ('test kullanıcısı, en az', 'testers, at least'), ('gün boyunca kesintisiz', 'days without a break'), ('İmece’de yedek testçi, biri bırakırsa testin yanmaz', 'spare testers on İmece, so one dropping out won’t sink your test'), ('Neden sanal cihaz değil?', 'Why not virtual devices?'), ('Gerçek insan, gerçek geri bildirim.', 'Real people, real feedback.'), ('Google kapalı testte uygulamanın gerçekten kullanılmasını ister. İmece’de her testçi her gün kanıt yükler, yapay zekâ kontrol eder, 14. gün geri bildirim yazar.', 'Google wants your app to be genuinely used during the closed test. On İmece every tester uploads daily proof, AI checks it, and on day 14 they write feedback.'), ('Uygulama atölyesi', 'App workshop'), ('Uygulaman yok mu? Senin için yapalım.', 'No app yet? We’ll build it for you.'), ('Esnaf, dernek, okul ya da kendi fikrin için ısmarlama Android uygulaması. Reklamsız, verini satmadan.', 'Custom Android apps for shops, associations, schools or your own idea. No ads, and we never sell your data.'), ('Dört adımda', 'In four steps')]
+    for i, (tr, en) in enumerate(VT):
+        k = '>' + tr + '<'
+        if k in vit: vit = vit.replace(k, '>{{t.vt%d}}<' % i)
+        else:
+            k2 = '>' + tr
+            if k2 in vit: vit = vit.replace(k2, '>{{t.vt%d}}' % i, 1)
+            else:
+                k3 = ' ' + tr + '<'
+                assert k3 in vit, tr
+                vit = vit.replace(k3, ' {{t.vt%d}}<' % i, 1)
     css = yh[yh.index('.slide{'):yh.index('</style>')]
     helmet = helmet.replace('</style>', css + '</style>', 1)
     t0 = body.index('<div id="top"')
@@ -186,7 +197,15 @@ class Page extends Component {
       { n: '02', t: 'Uygulamanı ekle', d: 'Play kapalı test bağlantısı ve 2 ekran görüntüsü.' },
       { n: '03', t: '15 testçi gelsin', d: '12 asıl, 3 yedek. Dolunca test aynı gün başlar.' },
       { n: '04', t: 'Gün gün izle', d: 'Kanıtlar, grafikler, 14. gün Google’a başvur.' }];
-    v.t = Object.assign({}, v.t, { v_ekle: 'Uygulamanı ekle', v_testci: 'Testçi ol', v_teklif: 'Teklif iste' });
+    const EN = this.state.lang === 'en', VT = [["Ücretsiz · Gerçek insanlar · Karşılıklı", "Free · Real people · Mutual"], ["Uygulamanı Google Play’e", "Get your app on Google Play"], ["imeceyle", "together"], ["çıkar.", ""], ["Google yeni hesaplardan 12 testçiyle 14 günlük kapalı test istiyor. İmece’de geliştiriciler birbirinin uygulamasını test eder; sanal cihaz yok, ücret yok.", "Google asks new accounts for a 14-day closed test with 12 testers. On İmece, developers test each other’s apps: no virtual devices, no fees."], ["Hesap Defteri · kapalı test", "Hesap Defteri · closed test"], ["9. gün", "Day 9"], ["onaylı", "approved"], ["bekliyor", "pending"], ["eksik", "missing"], ["Google Play · yeni kişisel geliştirici hesapları", "Google Play · new personal developer accounts"], ["Yayına almadan önce kapalı test şart.", "A closed test is required before you publish."], ["test kullanıcısı, en az", "testers, at least"], ["gün boyunca kesintisiz", "days without a break"], ["İmece’de yedek testçi, biri bırakırsa testin yanmaz", "spare testers on İmece, so one dropping out won’t sink your test"], ["Neden sanal cihaz değil?", "Why not virtual devices?"], ["Gerçek insan, gerçek geri bildirim.", "Real people, real feedback."], ["Google kapalı testte uygulamanın gerçekten kullanılmasını ister. İmece’de her testçi her gün kanıt yükler, yapay zekâ kontrol eder, 14. gün geri bildirim yazar.", "Google wants your app to be genuinely used during the closed test. On İmece every tester uploads daily proof, AI checks it, and on day 14 they write feedback."], ["Uygulama atölyesi", "App workshop"], ["Uygulaman yok mu? Senin için yapalım.", "No app yet? We’ll build it for you."], ["Esnaf, dernek, okul ya da kendi fikrin için ısmarlama Android uygulaması. Reklamsız, verini satmadan.", "Custom Android apps for shops, associations, schools or your own idea. No ads, and we never sell your data."], ["Dört adımda", "In four steps"]];
+    const tx = { v_ekle: EN ? 'Add your app' : 'Uygulamanı ekle', v_testci: EN ? 'Become a tester' : 'Testçi ol', v_teklif: EN ? 'Get a quote' : 'Teklif iste' };
+    VT.forEach((p, i) => { tx['vt' + i] = p[EN ? 1 : 0]; });
+    v.t = Object.assign({}, v.t, tx);
+    if (EN) {
+      v.nedenler = [{ i: '1', t: 'Daily proof', d: 'Each tester opens the app and uploads a screenshot.' }, { i: '2', t: 'AI check', d: 'Proof from another day or another app won’t pass.' }, { i: '3', t: 'Feedback', d: 'On day 14 testers write what they saw.' }];
+      v.adimlar = [{ n: '01', t: 'Open an account', d: 'One tap with Google. No fees.' }, { n: '02', t: 'Add your app', d: 'Play closed-test link and 2 screenshots.' },
+        { n: '03', t: '15 testers join', d: '12 main, 3 spares. The test starts the same day for all.' }, { n: '04', t: 'Follow day by day', d: 'Proofs, charts, and apply to Google on day 14.' }];
+    }
     const ad = (this.state.me && this.state.me.ad) || (this.state.meMail || '').split('@')[0];
     v.meAd = ad; v.meMail = this.state.meMail || ''; v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir
