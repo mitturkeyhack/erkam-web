@@ -291,7 +291,7 @@ def build_account():
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)', '<button type="button" onClick="{{askDelete}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)')
     # Yönetim paneli düğmesi puan kartının altında (yalnız yönetici)
     i7 = body.index('{{tx.k7}}</a>') + len('{{tx.k7}}</a>')
-    body = body[:i7] + '<a href="gelistirici.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Geliştirici paneli</a><sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
+    body = body[:i7] + '<a href="gelistirici.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Geliştirici paneli</a><a href="itiraz.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">İtirazlar</a><sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
     # Çıkış düğmesi profil bölümüne
     sub('<h3 ', '<h3 ', 1)
     k = body.index('{{tx.k36}}')
@@ -712,8 +712,19 @@ def build_admin():
       '<span style="font-size: 13px; color: rgba(10,18,32,.6)">{{h.alt}}</span></div></sc-for>'
       '<sc-if value="{{hYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hata yok, her şey yolunda.</p></sc-if>'
       '</div></section>')
+    itz = ('<section aria-labelledby="i-title" style="display: flex; flex-direction: column; gap: 20px">'
+      '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857">İtirazlar</p>'
+      '<div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 14px">'
+      '<h2 id="i-title" style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 28px; font-weight: 650">Karar bekleyen itirazlar</h2>'
+      '<span style="font-size: 15px; color: rgba(10,18,32,.6)">48 saatte kıdemli oyu tamamlanmayanlar ve kıdemli olmayan dönemde gelenler. Oylanırken de karar verebilirsin.</span>'
+      '<sc-for list="{{itz}}" as="x" hint-placeholder-count="1"><article style="display: flex; gap: 14px; padding: 14px; border-radius: 16px; background: #F7F7F5; align-items: flex-start; flex-wrap: wrap">'
+      '<a href="{{x.img}}" target="_blank" rel="noopener" style="width: 64px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #0A1220; display: block"><sc-if value="{{x.img}}" hint-placeholder-val="{{ false }}"><img src="{{x.img}}" alt="Kanıt" style="width: 100%; height: 100%; object-fit: cover"></sc-if></a>'
+      '<span style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px"><b style="font-family: \'Bricolage Grotesque\', sans-serif">{{x.baslik}}</b><span style="font-size: 14px; color: rgba(10,18,32,.65)">Ret: {{x.ret}}</span><span style="font-size: 15px">“{{x.not}}”</span><span style="font-size: 13px; color: #B45309">{{x.durum}}</span></span>'
+      '<span style="display: flex; flex-direction: column; gap: 6px"><button type="button" class="btn" onClick="{{x.hakli}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: #10B981; color: #04261A; font: 600 13px \'Bricolage Grotesque\', sans-serif">Testçi haklı</button>'
+      '<button type="button" class="btn" onClick="{{x.haksiz}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #F87171; background: #fff; color: #991B1B; font: 600 13px \'Bricolage Grotesque\', sans-serif">Ret doğru</button></span></article></sc-for>'
+      '<sc-if value="{{itzYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Bekleyen itiraz yok.</p></sc-if></div></section>')
     q2 = body.index('<section aria-labelledby="q-title"')
-    body = body[:q2] + sup + err + body[q2:]
+    body = body[:q2] + sup + itz + err + body[q2:]
     k = body.index('<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik')
     body = body[:k] + '<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if>' + body[k:]
     gate = ('<sc-if value="{{kapali}}" hint-placeholder-val="{{ false }}"><div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #F2F4F1">'
@@ -787,6 +798,11 @@ class Page extends Component {
       this.setState({ sl: sl.map((x) => Object.assign({}, x, { url: urls[x.dosya] || '' })) });
     } catch (e) {}
     try { this.setState({ hl: await Erkam.rpc('hata_listesi') }); } catch (e) {}
+    try {
+      const il = await Erkam.rpc('itiraz_yonetici_listesi'); const ip = il.map((x) => x.dosya).filter(Boolean), iu = {};
+      if (ip.length) { const r = await Erkam.sb.storage.from('kanitlar').createSignedUrls(ip, 3600); (r.data || []).forEach((u) => { iu[u.path] = u.signedUrl; }); }
+      this.setState({ il: il.map((x) => Object.assign({}, x, { url: iu[x.dosya] || '' })) });
+    } catch (e) {}
   }
   async ozet() { try { const d = (await Erkam.rpc('kayit_ozet'))[0]; this.setState({ oz: d }); } catch (e) {} }
   limit(n) { Erkam.rpc('kayit_limiti_ayarla', { p_limit: n }).then((r) => this.setState({ oz: r[0] })).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
@@ -840,6 +856,12 @@ class Page extends Component {
     v.hatalar = hl.map((h) => ({ mesaj: h.mesaj, alt: (h.sayfa || '') + ' · ' + new Date(h.created_at).toLocaleString('tr-TR') + (h.tarayici ? ' · ' + h.tarayici.slice(0, 60) : '') }));
     v.hYok = !hl.length; v.hTemizle = () => Erkam.rpc('hata_temizle').then(() => this.sup());
     v.supYok = !sl.length;
+    const il = this.state.il || [];
+    v.itz = il.map((x) => ({ img: x.url, baslik: x.uygulama + ' · ' + x.gun + '. gün', ret: x.ret || '—', not: x.aciklama,
+      durum: x.durum === 'yonetici' ? 'Süre doldu: ' + x.oy + ' oy (' + x.hakli + ' haklı)' : 'Oylanıyor: ' + x.oy + '/3',
+      hakli: () => Erkam.rpc('itiraz_karar', { p_itiraz: x.id, p_hakli: true }).then(() => this.sup()),
+      haksiz: () => Erkam.rpc('itiraz_karar', { p_itiraz: x.id, p_hakli: false }).then(() => this.sup()) }));
+    v.itzYok = !il.length;
     const oz = this.state.oz || { n_uye: 0, n_bekleyen: 0, n_limit: 20 }, L = oz.n_limit;
     v.uye = String(oz.n_uye); v.limit = L === 0 ? 'sınırsız' : String(L); v.bekleyen = String(oz.n_bekleyen);
     v.pct = L === 0 ? '100%' : Math.min(100, Math.round(oz.n_uye / L * 100)) + '%';
@@ -1010,6 +1032,47 @@ CSS_GIRIS = """
 }
 """
 
+def build_itiraz():
+    helmet, body, script = split(SRC / 'ImeceItiraz.dc.html')
+    R = [
+        # Sol: reddedilen kanıtlar listesi
+        ('<div class="kart gir" style="padding:26px;display:flex;flex-direction:column;gap:18px">', '<sc-if value="{{redYok}}" hint-placeholder-val="{{ false }}"><div class="kart" style="padding:22px 26px;font-size:16px;color:rgba(10,18,32,.7)">İtiraz edilecek kanıtın yok. Onaylanmayan bir kanıt olursa burada görünür; 3 gün içinde itiraz edebilirsin.</div></sc-if><sc-for list="{{redler}}" as="r" hint-placeholder-count="1"><div class="kart gir" style="padding:26px;display:flex;flex-direction:column;gap:18px">'),
+        ('<span style="width:74px;aspect-ratio:9/16;flex:none;border-radius:12px;background:linear-gradient(170deg,#1E3A5F,#0A1220);box-shadow:0 10px 24px -12px rgba(0,0,0,.5)"></span>',
+         '<a href="{{r.img}}" target="_blank" rel="noopener" style="width:74px;aspect-ratio:9/16;flex:none;border-radius:12px;overflow:hidden;background:linear-gradient(170deg,#1E3A5F,#0A1220);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);display:block"><sc-if value="{{r.img}}" hint-placeholder-val="{{ false }}"><img src="{{r.img}}" alt="Kanıt" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></a>'),
+        ('Hesap Defteri · 6. gün</h2>', '{{r.baslik}}</h2>'),
+        ('Gerekçe: <i>Görselde başka bir uygulama görünüyor.</i>', 'Gerekçe: <i>{{r.neden}}</i>'),
+        ('<textarea class="alan" placeholder=', '<textarea id="{{r.alanId}}" class="alan" maxlength="500" placeholder='),
+        ('<span style="font-size:13px;color:rgba(10,18,32,.55)">İstersen yeni bir ekran görüntüsü de ekleyebilirsin.</span>', '<span style="font-size:13px;color:rgba(10,18,32,.55)">{{r.ekDurum}}</span>'),
+        ('<button type="button" class="btn" style="min-height:48px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#10B981,#047857);', '<button type="button" class="btn" onClick="{{r.gonder}}" disabled="{{mesgul}}" style="min-height:48px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#10B981,#047857);'),
+        ('<button type="button" class="btn" style="min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(10,18,32,.15);background:#fff;', '<button type="button" class="btn" onClick="{{r.ekle}}" style="min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(10,18,32,.15);background:#fff;'),
+        ('Testte en fazla 2 itiraz hakkın var.</span>\n    </div>\n  </div>', 'Testte en fazla 2 itiraz hakkın var.</span>\n    </div>\n  </div></sc-for>'),
+        # İtiraz durumları
+        ('<div class="kart gir" style="padding:22px 26px;display:flex;flex-direction:column;gap:14px;animation-delay:.08s">', '<sc-for list="{{benim}}" as="b" hint-placeholder-count="1"><div class="kart gir" style="padding:22px 26px;display:flex;flex-direction:column;gap:14px;animation-delay:.08s">'),
+        ('<b style="font:650 18px \'Bricolage Grotesque\',sans-serif">İtirazın oylanıyor</b><span style="padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;font:600 12px \'Bricolage Grotesque\',sans-serif">31 saat kaldı</span>',
+         '<b style="font:650 18px \'Bricolage Grotesque\',sans-serif">{{b.baslik}}</b><span style="padding:4px 10px;border-radius:999px;font:600 12px \'Bricolage Grotesque\',sans-serif;{{b.etiketSt}}">{{b.etiket}}</span>'),
+        ('<sc-for list="{{oyNokta}}" as="o"', '<sc-for list="{{b.nokta}}" as="o"'),
+        ('<span>2 / 3 kıdemli oy verdi · 2 haklı</span><span>Karar: 2 haklı oyla</span>', '<span>{{b.oy}} / 3 kıdemli oy verdi</span><span>Karar: 2 aynı oyla</span>'),
+        ('Haklı çıkarsan gün onaylanır ve +1 puan alırsın.</p>\n  </div>', 'Haklı çıkarsan gün onaylanır ve +1 puan alırsın.</p>\n  </div></sc-for>'),
+        # Sağ: kıdemli
+        ('<div class="kart gir" style="padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">', '<sc-if value="{{kidemliDegil}}" hint-placeholder-val="{{ false }}"><div class="kart" style="padding:22px 26px;font-size:16px;line-height:1.55;color:rgba(10,18,32,.7)">Oylama kıdemli üyelere açık. Bir testi baştan sona bitirip güvenin 80 ve üstündeyse kendiliğinden kıdemli olursun.</div></sc-if><sc-if value="{{kidemli}}" hint-placeholder-val="{{ true }}"><div class="kart gir" style="padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'),
+        ('<div style="font:700 28px \'Bricolage Grotesque\',sans-serif">3</div><div style="font-size:13px;color:rgba(10,18,32,.6)">oyunu bekliyor</div>', '<div style="font:700 28px \'Bricolage Grotesque\',sans-serif">{{kBekleyen}}</div><div style="font-size:13px;color:rgba(10,18,32,.6)">oyunu bekliyor</div>'),
+        ('color:#047857">%86</div>', 'color:#047857">{{kUyum}}</div>'),
+        ('color:#B45309">+14</div><div style="font-size:13px;color:rgba(10,18,32,.6)">güven puanın (oylardan)</div>', 'color:#B45309">{{kGuven}}</div><div style="font-size:13px;color:rgba(10,18,32,.6)">güven puanın</div>'),
+        ('<span style="width:70px;aspect-ratio:9/16;border-radius:10px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span><span style="font-size:11px;color:rgba(10,18,32,.55)">Kanıt</span>',
+         '<a href="{{i.img}}" target="_blank" rel="noopener" style="width:70px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:linear-gradient(170deg,#1E3A5F,#0A1220);display:block"><sc-if value="{{i.img}}" hint-placeholder-val="{{ false }}"><img src="{{i.img}}" alt="Kanıt" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></a><span style="font-size:11px;color:rgba(10,18,32,.55)">Kanıt</span>'),
+        ('<span style="width:70px;aspect-ratio:9/16;border-radius:10px;background:linear-gradient(170deg,#0E7A5A,#06281F)"></span><span style="font-size:11px;color:rgba(10,18,32,.55)">Örnek ekran</span>',
+         '<a href="{{i.ornekImg}}" target="_blank" rel="noopener" style="width:70px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:linear-gradient(170deg,#0E7A5A,#06281F);display:block"><sc-if value="{{i.ornekImg}}" hint-placeholder-val="{{ false }}"><img src="{{i.ornekImg}}" alt="Örnek ekran" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></a><span style="font-size:11px;color:rgba(10,18,32,.55)">Örnek ekran</span>'),
+        ('Çoğunlukla aynı oyu veren kıdemlilerin güveni artar.</p>', 'Çoğunlukla aynı oyu veren kıdemlilerin güveni artar.</p><sc-if value="{{kuyrukYok}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:rgba(10,18,32,.6)">Şu an oyunu bekleyen itiraz yok.</p></sc-if></sc-if>'),
+        ('<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857">Testçi · Testlerim</p>', '<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857"><a href="index.html" style="color:inherit">Erkam</a> · <a href="imece.html" style="color:inherit">İmece</a> · İtirazlarım</p><sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 16px;border-radius:14px;{{mesajSt}}">{{mesaj}}</div></sc-if>'),
+    ]
+    for a, b in R:
+        assert a in body, a[:70]
+        body = body.replace(a, b, 1)
+    body += '<input type="file" id="ek-dosya" accept="image/*" hidden>'
+    helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
+    extra = (ROOT / 'src' / 'itiraz_page.js').read_text(encoding='utf-8')
+    page('itiraz.html', 'İtirazlar — Erkam İmece', 'Onaylanmayan kanıta itiraz ve kıdemli oylaması.', helmet, body, script, extra, pre=AUTH)
+
 def build_waitlist():
     helmet, body, script = split(SRC / 'ImeceSira.dc.html')
     i = body.index('<section aria-labelledby="l-title"'); j = body.index('</section>', i) + len('</section>')
@@ -1086,6 +1149,7 @@ def main():
     build_waitlist()
     build_dev()
     build_login()
+    build_itiraz()
     print('Site hazır:', OUT)
 
 

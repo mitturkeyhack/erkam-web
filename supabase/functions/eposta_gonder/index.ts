@@ -45,7 +45,7 @@ const S: Record<string, (v: V) => T> = {
       "Your screenshot didn’t pass the check. If you think that’s wrong you can appeal; three senior members decide within 48 hours."],
     rows: [["·", "Gün hakkın", "Your day", "Bugün yeni kanıt yükleyerek günü kurtarabilirsin", "Upload a new proof today to save the day"],
       ["·", "İtiraz", "Appeal", "İmece › Testlerim › İtiraz et", "İmece › My tests › Appeal"]],
-    btn: ["İtiraz et", "Appeal"], url: "/imece.html" }),
+    btn: ["İtiraz et", "Appeal"], url: "/itiraz.html" }),
   test_bitti: (v) => ({
     subj: [`${v.uygulama} 14 günü tamamladı`, `${v.uygulama} completed 14 days`],
     body: ["Tebrikler. Google Play’e üretim başvurusu için gereken kapalı test şartı tamamlandı. Başvuru formunda kullanabileceğin özet aşağıda.",
