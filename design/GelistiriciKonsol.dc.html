@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Erkam Console — masaüstü</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ek{--bg:#070D18;--y1:#0E1726;--y2:#142033;--y3:#1B2A41;--cz:rgba(255,255,255,.08);--m1:#E8EEF5;--m2:#93A1B5;--m3:#64748B;--vu:#34D399;--vuz:rgba(16,185,129,.14);--iyi:#10B981;--uyr:#C78A10;--kot:#F0607A;--bos:#22314A;--gol:0 0 0 1px rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.7);color-scheme:dark}
+.ek.acik{--bg:#F3F6F9;--y1:#FFFFFF;--y2:#F0F3F7;--y3:#E6EBF1;--cz:rgba(10,18,32,.09);--m1:#0A1220;--m2:#4E5B6C;--m3:#6B7787;--vu:#047857;--vuz:rgba(5,150,105,.10);--iyi:#059669;--uyr:#D99A0B;--kot:#DC2626;--bos:#E3E8EE;--gol:0 0 0 1px rgba(10,18,32,.06),0 18px 36px -26px rgba(10,18,32,.35);color-scheme:light}
+.ek{background:var(--bg);color:var(--m1);font-family:Geist,system-ui,sans-serif;transition:background .3s,color .3s}
+.kart{background:var(--y1);border-radius:14px;box-shadow:var(--gol)}
+.dg{cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.dg:hover{background:var(--y2)}
+.dg:focus-visible{outline:2px solid var(--iyi);outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.gir{animation:gir .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.isk{background:linear-gradient(90deg,var(--y2) 0%,var(--y3) 50%,var(--y2) 100%);background-size:200% 100%;animation:isk 1.4s linear infinite;border-radius:8px}
+@keyframes isk{from{background-position:200% 0}to{background-position:-200% 0}}
+.hc{transition:transform .12s}.hc:hover{transform:scale(1.18)}
+@media (prefers-reduced-motion: reduce){.gir,.isk{animation:none}}
+a{color:var(--vu)}
+</style>
+</helmet>
+<div class="ek {{tema}}" style="min-height:1500px;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<!-- KENAR ÇUBUĞU -->
+<aside style="width:{{yanW}};flex:none;box-sizing:border-box;padding:16px 12px;border-right:1px solid var(--cz);display:flex;flex-direction:column;gap:4px;transition:width .25s">
+  <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 18px;min-height:36px">
+    <span style="width:32px;height:32px;flex:none;border-radius:9px;background:linear-gradient(135deg,#10B981,#047857);display:grid;place-items:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04261A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"></path><path d="M16 7l5 5-5 5"></path></svg>
+    </span>
+    <sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;line-height:1.1"><b style="font-size:15px;letter-spacing:-.01em">{{marka}}</b><span class="mono" style="font-size:11px;color:var(--m3)">geliştirici konsolu</span></span></sc-if>
+  </div>
+  <sc-for list="{{menu}}" as="m" hint-placeholder-count="6"><button type="button" class="dg" onClick="{{m.git}}" aria-label="{{m.l}}" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;border:0;text-align:left;font:500 14px Geist,sans-serif;{{m.st}}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{m.p}}"></path></svg>
+    <sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><span style="flex:1">{{m.l}}</span><sc-if value="{{m.rozet}}" hint-placeholder-val="{{ false }}"><span class="mono" style="padding:1px 7px;border-radius:999px;background:var(--kot);color:#fff;font-size:11px">{{m.rozet}}</span></sc-if></sc-if>
+  </button></sc-for>
+  <div style="flex:1"></div>
+  <sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><div style="padding:12px;border-radius:12px;background:var(--y2);display:flex;flex-direction:column;gap:4px">
+    <span style="font-size:12px;color:var(--m2)">İmece puanın</span>
+    <b class="mono" style="font-size:22px;color:var(--uyr)">−187</b>
+    <span style="font-size:12px;color:var(--m2)">Borç her onaylı günle kapanır</span>
+  </div></sc-if>
+  <button type="button" class="dg" onClick="{{yanDegis}}" aria-label="Kenar çubuğunu daralt ya da genişlet" style="margin-top:8px;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--m2);font:500 13px Geist,sans-serif">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{yanOk}}"></path></svg><sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><span>Daralt</span></sc-if>
+  </button>
+</aside>
+
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+  <!-- ÜST ÇUBUK -->
+  <header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--cz);background:var(--bg)">
+    <button type="button" class="dg" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 6px;border-radius:10px;border:1px solid var(--cz);background:var(--y1);color:var(--m1);font:600 14px Geist,sans-serif">
+      <span style="width:30px;height:30px;border-radius:23%;background:linear-gradient(160deg,#1E3A5F,#0A1220);display:grid;place-items:center;color:#34D399;font-size:13px;font-weight:700">HD</span>
+      Hesap Defteri <span class="mono" style="font-size:11px;padding:2px 6px;border-radius:6px;background:var(--vuz);color:var(--vu)">9/14</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <label style="flex:1;min-width:120px;max-width:420px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--y2);color:var(--m3)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input type="search" placeholder="Testçi, kanıt ya da gün ara…" aria-label="Ara" style="flex:1;min-width:0;border:0;background:transparent;color:var(--m1);font:400 14px Geist,sans-serif;outline:none">
+      <span class="mono" style="font-size:11px;padding:2px 6px;border-radius:5px;border:1px solid var(--cz)">/</span>
+    </label>
+    <div style="flex:1"></div>
+    <div role="group" aria-label="Dil" style="display:flex;padding:3px;border-radius:10px;background:var(--y2)"><button type="button" class="dg" style="min-height:38px;min-width:44px;border:0;border-radius:8px;background:var(--y1);color:var(--m1);font:600 12px Geist,sans-serif">TR</button><button type="button" class="dg" style="min-height:38px;min-width:44px;border:0;border-radius:8px;background:transparent;color:var(--m2);font:600 12px Geist,sans-serif">EN</button></div>
+    <button type="button" class="dg" onClick="{{temaDegis}}" aria-label="Temayı değiştir" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--cz);background:var(--y1);color:var(--m1);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{temaIkon}}"></path></svg></button>
+    <button type="button" class="dg" aria-label="Bildirimler, 3 yeni" style="position:relative;width:44px;height:44px;border-radius:10px;border:1px solid var(--cz);background:var(--y1);color:var(--m1);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--kot);box-shadow:0 0 0 2px var(--y1)"></span></button>
+    <button type="button" class="dg" aria-label="Profil menüsü" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border-radius:999px;border:1px solid var(--cz);background:var(--y1);color:var(--m1);font:500 13px Geist,sans-serif"><span style="width:34px;height:34px;border-radius:50%;background:#10B981;color:#04261A;display:grid;place-items:center;font-weight:700">S</span></button>
+  </header>
+
+  <main style="padding:24px;display:flex;flex-direction:column;gap:20px;max-width:1240px;width:100%;box-sizing:border-box">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><p class="mono" style="margin:0;font-size:12px;color:var(--m3)">hesap-defteri / {{yolAd}}</p><h1 style="margin:4px 0 0;font-size:28px;font-weight:650;letter-spacing:-.02em">{{baslik}}</h1></div>
+      <span style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--m2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--iyi)"></span>Test sürüyor · 9. gün · son güncelleme 2 dk önce</span>
+    </div>
+
+    <!-- DURUM: YÜKLENİYOR -->
+    <sc-if value="{{yukleniyor}}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px"><sc-for list="{{bes}}" as="x" hint-placeholder-count="5"><div class="kart" style="padding:18px;display:flex;flex-direction:column;gap:10px"><span class="isk" style="height:12px;width:60%"></span><span class="isk" style="height:30px;width:40%"></span><span class="isk" style="height:10px;width:80%"></span></div></sc-for></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px"><div class="kart isk" style="height:300px"></div><div class="kart isk" style="height:300px"></div></div>
+      <p class="mono" style="margin:0;font-size:12px;color:var(--m3)">Veriler yükleniyor…</p></sc-if>
+
+    <!-- DURUM: HATA -->
+    <sc-if value="{{hata}}" hint-placeholder-val="{{ false }}"><div class="kart" style="padding:40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      <span style="width:56px;height:56px;border-radius:16px;background:rgba(240,96,122,.14);color:var(--kot);display:grid;place-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg></span>
+      <h2 style="margin:0;font-size:20px">Veriler yüklenemedi</h2>
+      <p style="margin:0;max-width:440px;color:var(--m2);font-size:14px;line-height:1.5">İnternet bağlantın kopmuş olabilir. Kanıtların ve puanın güvende; sayfayı yenileyince kaldığın yerden devam eder.</p>
+      <div style="display:flex;gap:10px"><button type="button" class="dg" style="min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#10B981;color:#04261A;font:600 14px Geist,sans-serif">Tekrar dene</button><button type="button" class="dg" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--cz);background:transparent;color:var(--m1);font:500 14px Geist,sans-serif">Durum sayfası</button></div>
+      <code class="mono" style="font-size:11px;color:var(--m3)">hata: ağ zaman aşımı · gelistirici_paneli</code>
+    </div></sc-if>
+
+    <!-- DURUM: BOŞ -->
+    <sc-if value="{{bos}}" hint-placeholder-val="{{ false }}"><div class="kart gir" style="padding:48px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="mono" style="font-size:12px;color:var(--vu)">başlarken</span>
+        <h2 style="margin:0;font-size:26px;letter-spacing:-.02em">Henüz uygulaman yok</h2>
+        <p style="margin:0;color:var(--m2);font-size:15px;line-height:1.55">Uygulamanı ekle; 15 gerçek testçi dolunca 14 günlük kapalı test herkes için aynı gün başlar. Bu konsol o andan itibaren her şeyi gösterir.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#10B981;color:#04261A;font-weight:600;font-size:14px;text-decoration:none">Uygulama ekle</a><a href="#" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--cz);color:var(--m1);font-size:14px;text-decoration:none">Nasıl çalışır?</a></div>
+      </div>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{adimlar}}" as="a" hint-placeholder-count="4"><li style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--y2)"><span class="mono" style="width:28px;height:28px;flex:none;border-radius:8px;background:var(--vuz);color:var(--vu);display:grid;place-items:center;font-size:12px">{{a.n}}</span><span style="font-size:14px">{{a.l}}</span></li></sc-for>
+      </ol>
+    </div></sc-if>
+
+    <sc-if value="{{normal}}" hint-placeholder-val="{{ true }}">
+
+    <!-- ===== GENEL BAKIŞ ===== -->
+    <sc-if value="{{b0}}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px">
+        <sc-for list="{{ozet}}" as="o" hint-placeholder-count="5"><div class="kart gir" style="padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:13px;color:var(--m2)">{{o.l}}</span>
+          <span style="display:flex;align-items:baseline;gap:8px"><b class="mono" style="font-size:28px;font-weight:600;letter-spacing:-.02em">{{o.v}}</b><span class="mono" style="font-size:12px;color:var(--m2)">{{o.d}}</span></span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--m2)"><span style="width:6px;height:6px;border-radius:50%;background:{{o.c}}"></span>{{o.alt}}</span>
+        </div></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px">
+        <section class="kart gir" style="padding:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+          <svg viewBox="0 0 140 140" style="width:150px;flex:none" role="img" aria-label="Google başvurusuna hazırlık yüzde 64">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--y3)" stroke-width="12"></circle>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="var(--iyi)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{halka}}" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="72" text-anchor="middle" font-family="Geist Mono" font-size="28" font-weight="600" fill="var(--m1)">%64</text>
+            <text x="70" y="92" text-anchor="middle" font-family="Geist" font-size="11" fill="var(--m2)">hazır</text>
+          </svg>
+          <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px">
+            <h2 style="margin:0;font-size:17px;font-weight:600">Google’a başvuruya hazır mısın?</h2>
+            <sc-for list="{{sartlar}}" as="s" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{s.l}}</span><b class="mono" style="font-weight:500;color:var(--m2)">{{s.v}}</b></div><span style="height:6px;border-radius:99px;background:var(--y3);overflow:hidden"><span style="display:block;height:100%;width:{{s.w}};border-radius:99px;background:var(--iyi)"></span></span></div></sc-for>
+            <span style="font-size:12px;color:var(--m3)">Üçü tamamlanınca Play Console’da “Üretime başvur” düğmesi açılır.</span>
+          </div>
+        </section>
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:600">Bekleyen kanıtlar</h2><button type="button" class="dg" onClick="{{kanitaGit}}" style="min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--vu);font:500 13px Geist,sans-serif">Tümü (3) →</button></div>
+          <sc-for list="{{kuyrukKisa}}" as="k" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--y2)"><span style="width:32px;height:32px;border-radius:50%;background:var(--y3);display:grid;place-items:center;font-size:13px;font-weight:600">{{k.h}}</span><span style="flex:1;min-width:0"><b style="font-size:14px;font-weight:600">{{k.ad}}</b><span style="display:block;font-size:12px;color:var(--m2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.not}}</span></span><span class="mono" style="font-size:12px;color:var(--uyr)">{{k.kalan}}</span></div></sc-for>
+        </section>
+      </div>
+      <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:600">Günlük kanıt</h2>
+          <span style="display:flex;gap:14px;font-size:12px;color:var(--m2)"><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--iyi)"></i>Onaylı</span><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--uyr)"></i>Bekleyen</span><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--kot)"></i>Eksik</span></span></div>
+        <div style="position:relative">
+          <svg viewBox="0 0 760 240" role="img" aria-label="14 günlük kanıt grafiği: her gün onaylı, bekleyen ve eksik kanıt sayısı" style="width:100%;height:auto;display:block">
+            <sc-for list="{{izgara}}" as="g" hint-placeholder-count="4"><line x1="34" x2="752" y1="{{g.y}}" y2="{{g.y}}" stroke="var(--cz)"></line><text x="26" y="{{g.ty}}" text-anchor="end" font-size="11" fill="var(--m3)" font-family="Geist Mono">{{g.l}}</text></sc-for>
+            <line x1="34" x2="752" y1="{{sinirY}}" y2="{{sinirY}}" stroke="var(--m3)" stroke-dasharray="4 4"></line><text x="750" y="{{sinirTY}}" text-anchor="end" font-size="11" fill="var(--m2)" font-family="Geist">Google sınırı 12</text>
+            <sc-for list="{{cubuk}}" as="c" hint-placeholder-count="14">
+              <rect x="{{c.x}}" y="{{c.yo}}" width="{{c.w}}" height="{{c.ho}}" rx="4" fill="var(--iyi)" opacity="{{c.op}}"></rect>
+              <rect x="{{c.x}}" y="{{c.yb}}" width="{{c.w}}" height="{{c.hb}}" rx="3" fill="var(--uyr)" opacity="{{c.op}}"></rect>
+              <rect x="{{c.x}}" y="{{c.ye}}" width="{{c.w}}" height="{{c.he}}" rx="3" fill="var(--kot)" opacity="{{c.op}}"></rect>
+              <text x="{{c.cx}}" y="230" text-anchor="middle" font-size="11" font-family="Geist Mono" fill="{{c.lc}}" font-weight="{{c.fw}}">{{c.g}}</text>
+              <rect x="{{c.hx}}" y="10" width="{{c.hw}}" height="200" fill="transparent" onMouseEnter="{{c.ust}}" onMouseLeave="{{c.cik}}"></rect>
+            </sc-for>
+          </svg>
+          <sc-if value="{{ipucu}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:0;left:{{ipucu.sol}};transform:translateX(-50%);pointer-events:none;padding:10px 12px;border-radius:10px;background:var(--y3);box-shadow:var(--gol);font-size:12px;min-width:150px;display:flex;flex-direction:column;gap:4px">
+            <b>{{ipucu.g}}. gün · {{ipucu.t}}</b>
+            <span style="display:flex;justify-content:space-between;gap:12px"><span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:var(--iyi)"></i>Onaylı</span><b class="mono">{{ipucu.o}}</b></span>
+            <span style="display:flex;justify-content:space-between;gap:12px"><span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:var(--uyr)"></i>Bekleyen</span><b class="mono">{{ipucu.b}}</b></span>
+            <span style="display:flex;justify-content:space-between;gap:12px"><span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:var(--kot)"></i>Eksik</span><b class="mono">{{ipucu.e}}</b></span>
+          </div></sc-if>
+        </div>
+        <span style="font-size:12px;color:var(--m3)">12 asıl testçi. Çubuğun üzerine gel: o günün sayıları. 10–14. günler henüz gelmedi.</span>
+      </section>
+    </sc-if>
+
+    <!-- ===== KANITLAR ===== -->
+    <sc-if value="{{b1}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <sc-for list="{{filtre}}" as="f" hint-placeholder-count="4"><button type="button" class="dg" onClick="{{f.git}}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--cz);font:500 13px Geist,sans-serif;{{f.st}}">{{f.l}} <span class="mono" style="opacity:.7">{{f.n}}</span></button></sc-for>
+        <div style="flex:1"></div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--m2)"><input type="checkbox" checked style="width:18px;height:18px;accent-color:#10B981">2 seçili</label>
+        <button type="button" class="dg" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#10B981;color:#04261A;font:600 13px Geist,sans-serif">Seçilenleri onayla</button>
+        <button type="button" class="dg" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--cz);background:transparent;color:var(--m1);font:500 13px Geist,sans-serif">Reddet</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px">
+        <sc-for list="{{kuyruk}}" as="k" hint-placeholder-count="3"><article class="kart gir" style="padding:16px;display:flex;gap:14px">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><input type="checkbox" checked="{{k.sec}}" aria-label="Seç" style="width:18px;height:18px;accent-color:#10B981"><span style="width:84px;aspect-ratio:9/19;border-radius:10px;background:linear-gradient(170deg,#1E3A5F,#0A1220);display:flex;flex-direction:column;justify-content:flex-end;padding:6px;box-sizing:border-box;gap:3px"><i style="height:5px;border-radius:3px;background:rgba(52,211,153,.6)"></i><i style="height:5px;width:70%;border-radius:3px;background:rgba(255,255,255,.25)"></i></span><span class="mono" style="font-size:10px;color:var(--m3)">{{k.saat}}</span></div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">{{k.ad}} · {{k.gun}}. gün</b><span class="mono" style="font-size:12px;color:var(--uyr)">{{k.kalan}}</span></div>
+            <div style="padding:10px;border-radius:10px;background:var(--y2);display:flex;flex-direction:column;gap:6px">
+              <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--uyr)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Gemini: belirsiz</span>
+              <span style="font-size:13px;color:var(--m2);line-height:1.45">{{k.neden}}</span>
+              <span style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{k.etiket}}" as="e" hint-placeholder-count="3"><span class="mono" style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--y1);color:var(--m2)">{{e}}</span></sc-for></span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:auto"><button type="button" class="dg" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#10B981;color:#04261A;font:600 13px Geist,sans-serif">Onayla</button><button type="button" class="dg" style="flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cz);background:transparent;color:var(--m1);font:500 13px Geist,sans-serif">Reddet</button><button type="button" class="dg" aria-label="Büyüt" style="width:44px;min-height:44px;border-radius:10px;border:1px solid var(--cz);background:transparent;color:var(--m1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></div>
+          </div>
+        </article></sc-for>
+      </div>
+      <p style="margin:0;font-size:12px;color:var(--m3)">24 saat içinde bakmazsan kanıt kendiliğinden onaylanır. Reddettiğin kanıta testçi 72 saat içinde itiraz edebilir.</p>
+    </sc-if>
+
+    <!-- ===== TESTÇİLER ===== -->
+    <sc-if value="{{b2}}" hint-placeholder-val="{{ false }}">
+      <section class="kart gir" style="overflow:hidden">
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:680px">
+            <thead><tr style="text-align:left;color:var(--m2);font-size:12px"><th style="padding:12px 18px;font-weight:500">Testçi</th><th style="padding:12px;font-weight:500">Durum</th><th style="padding:12px;font-weight:500">Onaylı gün</th><th style="padding:12px;font-weight:500">Kaçırılan</th><th style="padding:12px;font-weight:500">Son kanıt</th><th style="padding:12px 18px;font-weight:500">Son 9 gün</th></tr></thead>
+            <tbody><sc-for list="{{testciler}}" as="t" hint-placeholder-count="8"><tr style="border-top:1px solid var(--cz)">
+              <td style="padding:10px 18px"><span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em;{{t.av}}">{{t.h}}</span>{{t.ad}}</span></td>
+              <td style="padding:10px 12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--y2);font-size:12px"><span style="width:7px;height:7px;border-radius:50%;background:{{t.c}}"></span>{{t.d}}</span></td>
+              <td class="mono" style="padding:10px 12px">{{t.o}}</td><td class="mono" style="padding:10px 12px;color:{{t.kc}}">{{t.k}}</td><td style="padding:10px 12px;color:var(--m2);font-size:13px">{{t.son}}</td>
+              <td style="padding:8px 18px"><span style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="{{t.hEt}}" style="display:block;flex:none"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--y3)" stroke-width="5"></circle><sc-for list="{{t.hd}}" as="s" hint-placeholder-count="2"><circle cx="20" cy="20" r="15" fill="none" stroke="{{s.c}}" stroke-width="5" stroke-dasharray="{{s.d}}" stroke-dashoffset="{{s.o}}" transform="rotate(-90 20 20)"><title>{{s.t}}</title></circle></sc-for><text x="20" y="24" text-anchor="middle" font-family="Geist Mono" font-size="11" font-weight="600" fill="var(--m1)">{{t.o}}</text></svg><span style="display:flex;flex-direction:column;font-size:11px;color:var(--m2);line-height:1.35"><b class="mono" style="font-size:13px;font-weight:600;color:var(--m1)">{{t.hY}}</b>{{t.hAlt}}</span></span></td>
+            </tr></sc-for></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="kart gir" style="padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <span style="width:40px;height:40px;border-radius:12px;background:var(--vuz);color:var(--vu);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg></span>
+        <div style="flex:1;min-width:220px"><b style="font-size:15px">Yedekler: 2 hazır, 1 devreye girdi</b><p style="margin:2px 0 0;font-size:13px;color:var(--m2)">3 gün üst üste kanıt yüklemeyen testçi çıkar, sıradaki yedek o gün aktif olur. Testçi sayın 12’nin altına düşmez.</p></div>
+      </section>
+    </sc-if>
+
+    <!-- ===== ANALİTİK ===== -->
+    <sc-if value="{{b3}}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px">
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:600">Testçi tutma</h2><span class="mono" style="font-size:12px;color:var(--m2)">9. gün: 13/15 hâlâ aktif</span></div>
+          <svg viewBox="0 0 420 200" role="img" aria-label="Testçi tutma eğrisi: 1. gün 15, 9. gün 13 aktif testçi" style="width:100%;height:auto">
+            <sc-for list="{{tutIzgara}}" as="g" hint-placeholder-count="4"><line x1="30" x2="412" y1="{{g.y}}" y2="{{g.y}}" stroke="var(--cz)"></line><text x="22" y="{{g.ty}}" text-anchor="end" font-size="11" fill="var(--m3)" font-family="Geist Mono">{{g.l}}</text></sc-for>
+            <path d="{{tutAlan}}" fill="var(--iyi)" opacity=".14"></path>
+            <path d="{{tutCizgi}}" fill="none" stroke="var(--iyi)" stroke-width="2" stroke-linejoin="round"></path>
+            <sc-for list="{{tutNokta}}" as="p" hint-placeholder-count="9"><circle cx="{{p.x}}" cy="{{p.y}}" r="4" fill="var(--iyi)" stroke="var(--y1)" stroke-width="2"><title>{{p.t}}</title></circle><text x="{{p.x}}" y="192" text-anchor="middle" font-size="10" fill="var(--m3)" font-family="Geist Mono">{{p.g}}</text></sc-for>
+          </svg>
+        </section>
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:600">Gemini kararları</h2><span class="mono" style="font-size:12px;color:var(--m2)">104 kanıt</span></div>
+          <div style="display:flex;height:14px;border-radius:6px;overflow:hidden;gap:2px"><sc-for list="{{gemini}}" as="g" hint-placeholder-count="3"><span title="{{g.l}}: {{g.n}}" style="width:{{g.w}};background:{{g.c}}"></span></sc-for></div>
+          <sc-for list="{{gemini}}" as="g" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:10px;height:10px;border-radius:3px;background:{{g.c}}"></span><span style="flex:1">{{g.l}}</span><b class="mono" style="font-weight:500">{{g.n}}</b><span class="mono" style="width:44px;text-align:right;color:var(--m2);font-size:12px">{{g.y}}</span></div></sc-for>
+          <div style="margin-top:4px;padding:12px;border-radius:10px;background:var(--y2);display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--m2)">Geri bildirim</span><b class="mono" style="font-size:18px">7 <span style="font-size:12px;color:var(--m2);font-weight:400">/ 12 testçi</span></b></div>
+        </section>
+      </div>
+      <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px;font-weight:600">Testçi × gün</h2>
+          <span style="display:flex;gap:12px;font-size:12px;color:var(--m2);flex-wrap:wrap"><sc-for list="{{lejant}}" as="l" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:{{l.c}}"></i>{{l.l}}</span></sc-for></span></div>
+        <div style="overflow-x:auto"><div style="display:grid;grid-template-columns:78px repeat(14,minmax(26px,1fr));gap:4px;align-items:center;min-width:520px">
+          <span></span><sc-for list="{{gunBaslik}}" as="d" hint-placeholder-count="14"><span class="mono" style="font-size:10px;text-align:center;color:{{d.c}};font-weight:{{d.w}}">{{d.l}}</span></sc-for>
+          <sc-for list="{{isi}}" as="r" hint-placeholder-count="12"><span style="font-size:12px;color:var(--m2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.ad}}</span><sc-for list="{{r.h}}" as="h" hint-placeholder-count="14"><span class="hc" title="{{h.t}}" style="height:22px;border-radius:4px;background:{{h.c}}"></span></sc-for></sc-for>
+        </div></div>
+      </section>
+    </sc-if>
+
+    <!-- ===== GERİ BİLDİRİM ===== -->
+    <sc-if value="{{b4}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{geri}}" as="g" hint-placeholder-count="4"><article class="kart gir" style="padding:16px 18px;display:flex;gap:14px">
+          <span style="width:36px;height:36px;flex:none;border-radius:50%;background:var(--y3);display:grid;place-items:center;font-size:13px;font-weight:600">{{g.h}}</span>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:14px">{{g.ad}}</b><span class="mono" style="font-size:12px;color:var(--m3)">{{g.gun}}. gün · {{g.etiket}}</span></div><p style="margin:0;font-size:14px;line-height:1.55;color:var(--m1)">{{g.m}}</p></div>
+        </article></sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== AYARLAR ===== -->
+    <sc-if value="{{b5}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:rgba(199,138,16,.12);color:var(--m1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--uyr)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg><span style="font-size:14px">Test sürerken logo ve örnek ekranlar <b>kilitli</b>. Gemini kanıtları bunlarla karşılaştırıyor; test bitince değiştirebilirsin.</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px">
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <h2 style="margin:0;font-size:17px;font-weight:600">Uygulama bilgisi</h2>
+          <sc-for list="{{alanlar}}" as="a" hint-placeholder-count="4"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--m2)">{{a.l}}<input value="{{a.v}}" readonly="{{a.ro}}" class="{{a.cls}}" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cz);background:var(--y2);color:var(--m1);font-size:14px"></label></sc-for>
+        </section>
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:17px;font-weight:600">Logo ve örnek ekranlar</h2><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--uyr)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Kilitli</span></div>
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+            <span style="width:72px;height:72px;border-radius:23%;background:linear-gradient(160deg,#1E3A5F,#0A1220);display:grid;place-items:center;color:#34D399;font-weight:700;font-size:22px">HD</span>
+            <sc-for list="{{ornekler}}" as="o" hint-placeholder-count="3"><span style="width:64px;aspect-ratio:9/19;border-radius:10px;background:linear-gradient(170deg,#1E3A5F,#0A1220);position:relative;opacity:.85"><span style="position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:6px;background:rgba(0,0,0,.5);display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg></span></span></sc-for>
+          </div>
+          <button type="button" disabled style="min-height:44px;border-radius:10px;border:1px dashed var(--cz);background:transparent;color:var(--m3);font:500 13px Geist,sans-serif;cursor:not-allowed">Değiştir · test bitince açılır</button>
+        </section>
+        <section class="kart gir" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+          <h2 style="margin:0;font-size:17px;font-weight:600">Telegram bildirimleri</h2>
+          <sc-for list="{{bildirim}}" as="b" hint-placeholder-count="3"><label style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px">{{b.l}}<input type="checkbox" checked="{{b.v}}" style="width:20px;height:20px;accent-color:#10B981"></label></sc-for>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--vuz)">
+            <span style="position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:#229ED9;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 4.2L2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.4zM8.4 14.1l9.9-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z"></path></svg><span style="position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--iyi);box-shadow:0 0 0 2px var(--y1)"></span></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><b class="mono" style="font-size:13px;font-weight:600">@ErkamImeceBot</b><span style="font-size:12px;color:var(--m2)">Son bildirim 2 dk önce</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--y1);color:var(--vu);font-size:12px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Bağlı</span>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+    </sc-if>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"marka":{"editor":"enum","options":["Erkam Console","Erkam Geliştirici","Erkam Stüdyo"],"default":"Erkam Console"},"tema":{"editor":"enum","options":["koyu","açık"],"default":"koyu"},"durum":{"editor":"enum","options":["normal","boş","yükleniyor","hata"],"default":"normal"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { acik: true, b: 0, f: 0, hover: -1, tema: null }; }
+  renderVals() {
+    const S = this.state;
+    const tema = S.tema || (this.props.tema === 'açık' ? 'acik' : 'koyu');
+    const durum = this.props.durum || 'normal';
+    const ON = 'background:var(--vuz);color:var(--vu)', OFF = 'background:transparent;color:var(--m2)';
+    const IK = ['M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z', 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11', 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8', 'M3 3v18h18M7 15l4-4 3 3 6-6', 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z'];
+    const BL = ['Genel bakış', 'Kanıtlar', 'Testçiler', 'Analitik', 'Geri bildirim', 'Ayarlar'];
+    const YOL = ['genel', 'kanitlar', 'testciler', 'analitik', 'geri-bildirim', 'ayarlar'];
+    // örnek veri: 9 gün geçti, 12 asıl testçi
+    const O = [12, 12, 11, 12, 10, 11, 12, 9, 6], B = [0, 0, 0, 0, 1, 0, 0, 1, 3], E = [0, 0, 1, 0, 1, 1, 0, 2, 3];
+    const X0 = 46, BW = 34, AD = 50.5, Y = (v) => 210 - v / 15 * 190;
+    const cubuk = Array.from({ length: 14 }, (_, i) => {
+      const o = O[i] || 0, b = B[i] || 0, e = E[i] || 0, x = X0 + i * AD, bos = i >= 9;
+      const yo = Y(o), yb = Y(o + b), ye = Y(o + b + e);
+      return { x, w: BW, cx: x + BW / 2, g: String(i + 1), hx: x - 8, hw: BW + 16,
+        yo, ho: Math.max(0, 210 - yo), yb: yb, hb: Math.max(0, yo - yb - (b ? 2 : 0)), ye: ye, he: Math.max(0, yb - ye - (e ? 2 : 0)),
+        op: S.hover === -1 || S.hover === i ? 1 : 0.45, lc: i === 8 ? 'var(--vu)' : 'var(--m3)', fw: i === 8 ? '600' : '400',
+        ust: () => { if (!bos) this.setState({ hover: i }); }, cik: () => this.setState({ hover: -1 }) };
+    });
+    const h = S.hover;
+    const ipucu = h >= 0 ? { g: h + 1, t: ['15 Ara', '16 Ara', '17 Ara', '18 Ara', '19 Ara', '20 Ara', '21 Ara', '22 Ara', '23 Ara'][h], o: O[h], b: B[h], e: E[h], sol: ((X0 + h * AD + BW / 2) / 760 * 100).toFixed(1) + '%' } : null;
+    const ad = ['Elif K.', 'Kerem A.', 'Zeynep T.', 'Ahmet Y.', 'Büşra Ö.', 'Mert C.', 'Selin D.', 'Yusuf E.', 'Ayşe N.', 'Emre S.', 'Fatma G.', 'Can B.'];
+    const RK = { o: 'var(--iyi)', b: 'var(--uyr)', e: 'var(--kot)', g: 'var(--bos)' }, RL = { o: 'onaylı', b: 'bekliyor', e: 'eksik', g: 'henüz gelmedi' };
+    const kod = (r, d) => d > 8 ? 'g' : d === 8 ? (r < 6 ? 'o' : r < 9 ? 'b' : 'e') : ((r * 5 + d * 3) % 17 === 0 ? 'e' : ((r + d) % 11 === 0 ? 'b' : 'o'));
+    const tut = [15, 15, 15, 15, 14, 14, 14, 13, 13], TX = (i) => 46 + i * 45, TY = (v) => 170 - v / 15 * 150;
+    const tutCizgi = tut.map((v, i) => (i ? 'L' : 'M') + TX(i) + ' ' + TY(v)).join(' ');
+    const kuyruk = [
+      { ad: 'Kerem A.', gun: 9, kalan: '19 sa kaldı', saat: '23 Ara 14:02', sec: true, neden: 'Ekranda tarih görünmüyor; uygulama açık ama durum çubuğu kırpılmış.', etiket: ['tarih yok', 'uygulama ✓', 'düzenleme yok'] },
+      { ad: 'Selin D.', gun: 9, kalan: '15 sa kaldı', saat: '23 Ara 10:41', sec: true, neden: 'Görüntü bulanık; örnek ekranlarla benzerlik düşük.', etiket: ['bulanık', 'örnekle %41'] },
+      { ad: 'Yusuf E.', gun: 8, kalan: '3 sa kaldı', saat: '22 Ara 22:15', sec: false, neden: 'Farklı bir ekran: uygulamanın ayarlar sayfası, örneklerde yok.', etiket: ['farklı ekran', 'tarih ✓'] }];
+    const sayfa = S.b;
+    return {
+      tema: tema === 'acik' ? 'acik' : '', marka: this.props.marka || 'Erkam Console',
+      temaDegis: () => this.setState({ tema: tema === 'acik' ? 'koyu' : 'acik' }),
+      temaIkon: tema === 'acik' ? 'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z' : 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 100-10 5 5 0 000 10z',
+      acik: S.acik, yanW: S.acik ? '240px' : '68px', yanOk: S.acik ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6', yanDegis: () => this.setState({ acik: !S.acik }),
+      menu: BL.map((l, i) => ({ l, p: IK[i], rozet: i === 1 ? '3' : '', git: () => this.setState({ b: i }), st: i === sayfa ? ON : OFF })),
+      baslik: BL[sayfa], yolAd: YOL[sayfa], kanitaGit: () => this.setState({ b: 1 }),
+      normal: durum === 'normal', bos: durum === 'boş', yukleniyor: durum === 'yükleniyor', hata: durum === 'hata', bes: [1, 2, 3, 4, 5],
+      b0: sayfa === 0, b1: sayfa === 1, b2: sayfa === 2, b3: sayfa === 3, b4: sayfa === 4, b5: sayfa === 5,
+      adimlar: [{ n: '1', l: 'Logo, ad ve 2–4 örnek ekran' }, { n: '2', l: 'Play test bağlantısı ve paket adı' }, { n: '3', l: 'Sahipliğini doğrula' }, { n: '4', l: '15 testçi dolunca test başlar' }],
+      ozet: [
+        { l: 'Aktif testçi', v: '13', d: '/ 12 gerekli', c: 'var(--iyi)', alt: '2 yedek hazırda' },
+        { l: 'Bugünkü kanıt', v: '9', d: '/ 13', c: 'var(--uyr)', alt: 'Gece yarısına 9 sa' },
+        { l: 'Onay bekleyen', v: '3', d: '24 sa', c: 'var(--kot)', alt: 'Bakmazsan kendiliğinden geçer' },
+        { l: 'Test günü', v: '9', d: '/ 14', c: 'var(--iyi)', alt: 'Bitiş 29 Aralık' },
+        { l: 'İmece puanı', v: '−187', d: 'borç', c: 'var(--uyr)', alt: 'Başkasını test et, kapanır' }],
+      halka: (2 * Math.PI * 58 * 0.64).toFixed(1) + ' 400',
+      sartlar: [{ l: '12+ testçi', v: '13 / 12', w: '100%' }, { l: '14 gün kesintisiz', v: '9 / 14', w: '64%' }, { l: 'Geri bildirim', v: '7 / 12', w: '58%' }],
+      kuyrukKisa: kuyruk.map((k) => ({ ad: k.ad + ' · ' + k.gun + '. gün', h: k.ad[0], not: k.neden, kalan: k.kalan })),
+      izgara: [0, 5, 10, 15].map((v) => ({ y: Y(v), ty: Y(v) + 4, l: String(v) })), sinirY: Y(12), sinirTY: Y(12) - 6,
+      cubuk, ipucu,
+      filtre: [['Bekleyen', 3], ['Şüpheli', 1], ['Onaylı', 98], ['Reddedilen', 2]].map((f, i) => ({ l: f[0], n: f[1], git: () => this.setState({ f: i }), st: i === S.f ? 'background:var(--m1);color:var(--bg)' : 'background:transparent;color:var(--m1)' })),
+      kuyruk,
+      testciler: ad.map((a, r) => {
+        const iz = Array.from({ length: 9 }, (_, d) => kod(r, d)); const kac = iz.filter((k) => k === 'e').length;
+        const ds = r === 11 ? ['Yedekten geçti', 'var(--uyr)'] : kac >= 2 ? ['Risk: 2 gün', 'var(--kot)'] : ['Aktif', 'var(--iyi)'];
+        const AV = ['#A7F3D0', '#BAE6FD', '#FDE68A', '#FBCFE8', '#DDD6FE', '#FED7AA'];
+        const C = 2 * Math.PI * 15; let bas = 0; const say = { o: 0, b: 0, e: 0 }; iz.forEach((k) => { if (say[k] !== undefined) say[k]++; });
+        const hd = ['o', 'b', 'e'].filter((k) => say[k]).map((k) => { const L = say[k] / 9 * C; const s = { c: RK[k], d: Math.max(0.5, L - 1.5).toFixed(2) + ' ' + C.toFixed(2), o: (-bas).toFixed(2), t: say[k] + ' gün ' + RL[k] }; bas += L; return s; });
+        const hY = '%' + Math.round(say.o / 9 * 100), hAlt = [say.b ? say.b + ' bekliyor' : '', say.e ? say.e + ' eksik' : ''].filter(Boolean).join(' · ') || 'eksiksiz';
+        return { hd, hY, hAlt, hEt: say.o + ' / 9 gün onaylı, ' + hAlt, ad: a, h: a.split(' ').map((w) => w[0]).join(''), av: 'background:' + AV[r % 6] + ';color:#0A1220', d: ds[0], c: ds[1], o: String(iz.filter((k) => k === 'o').length), k: String(kac), kc: kac ? 'var(--kot)' : 'var(--m2)', son: r % 3 ? 'bugün ' + (9 + r) + ':1' + r % 6 : 'dün 21:4' + r % 9, izler: iz.map((k, d) => ({ c: RK[k], t: (d + 1) + '. gün: ' + RL[k] })), ...(() => { let c = 0; const pt = iz.map((k, d) => { if (k === 'o') c++; return [4 + d * 14, +(26 - c / 9 * 22).toFixed(1)]; }); const sp = pt.map((p, d) => (d ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' '); return { sp, spA: sp + ' L116 26 L4 26 Z', spEt: c + ' / 9 gün onaylı', spN: iz.map((k, d) => ({ k, x: pt[d][0], y: pt[d][1], c: RK[k], t: (d + 1) + '. gün: ' + RL[k] })).filter((n) => n.k !== 'o') }; })() };
+      }),
+      tutIzgara: [0, 5, 10, 15].map((v) => ({ y: TY(v), ty: TY(v) + 4, l: String(v) })),
+      tutCizgi, tutAlan: tutCizgi + ' L' + TX(8) + ' 170 L' + TX(0) + ' 170 Z',
+      tutNokta: tut.map((v, i) => ({ x: TX(i), y: TY(v), g: String(i + 1), t: (i + 1) + '. gün: ' + v + ' aktif testçi' })),
+      gemini: [['Onay', 81, 'var(--iyi)'], ['Belirsiz', 17, 'var(--uyr)'], ['Şüpheli', 6, 'var(--kot)']].map((g) => ({ l: g[0], n: String(g[1]), c: g[2], w: (g[1] / 104 * 100).toFixed(1) + '%', y: '%' + Math.round(g[1] / 104 * 100) })),
+      lejant: ['o', 'b', 'e', 'g'].map((k) => ({ c: RK[k], l: RL[k][0].toUpperCase() + RL[k].slice(1) })),
+      gunBaslik: Array.from({ length: 14 }, (_, d) => ({ l: String(d + 1), c: d === 8 ? 'var(--vu)' : 'var(--m3)', w: d === 8 ? '600' : '400' })),
+      isi: ad.map((a, r) => ({ ad: a, h: Array.from({ length: 14 }, (_, d) => { const k = kod(r, d); return { c: RK[k], t: a + ' · ' + (d + 1) + '. gün · ' + RL[k] }; }) })),
+      geri: [
+        { ad: 'Zeynep T.', h: 'Z', gun: 7, etiket: 'hata', m: 'Hesap ekleyince geri tuşu ana sayfaya değil boş ekrana dönüyor. Android 14, Samsung A35.' },
+        { ad: 'Mert C.', h: 'M', gun: 6, etiket: 'öneri', m: 'Gider kategorilerine simge eklenirse listede aramak çok kolaylaşır.' },
+        { ad: 'Elif K.', h: 'E', gun: 5, etiket: 'beğeni', m: 'Aylık özet grafiği çok net, karanlık tema da göz yormuyor.' },
+        { ad: 'Ahmet Y.', h: 'A', gun: 4, etiket: 'hata', m: 'İlk açılışta bildirim izni iki kez soruluyor.' }],
+      alanlar: [{ l: 'Uygulama adı', v: 'Hesap Defteri', ro: false, cls: '' }, { l: 'Paket adı', v: 'com.ornek.hesapdefteri', ro: true, cls: 'mono' }, { l: 'Play test bağlantısı', v: 'https://play.google.com/apps/testing/com.ornek.hesapdefteri', ro: true, cls: 'mono' }, { l: 'Günlük soru (testçilere)', v: 'Bugün hangi ekranı denedin?', ro: false, cls: '' }],
+      ornekler: [1, 2, 3],
+      bildirim: [{ l: 'Yeni kanıt onay bekliyor', v: true }, { l: 'Testçi 2 gün kaçırdı', v: true }, { l: 'Günlük özet (21:00)', v: false }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+-- 029: gelistirici_paneli() yeni konsol için ek alanlar (opt_in, gizlilik, soru, ornekler, kilitli; üyede kacirilan/sira; kanıtta ai, cevap). Eski alanlar aynı.
+-- (Canlıya apply_migration ile uygulandı; tam tanım için pg_get_functiondef('public.gelistirici_paneli'))
