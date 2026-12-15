@@ -908,6 +908,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     this.setState({ day: 14 });
+    if (location.hash === '#ekle') this.setState({ view: 'ekle' });
     this.load();
     Erkam.onChange((a) => {
       if (a.profile && a.profile.bekleme) { location.replace('sira.html'); return; }

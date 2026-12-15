@@ -1,0 +1,37 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ek{--bg:#070D18;--y1:#0E1726;--y2:#142033;--y3:#1B2A41;--cz:rgba(255,255,255,.08);--m1:#E8EEF5;--m2:#93A1B5;--m3:#64748B;--vu:#34D399;--vuz:rgba(16,185,129,.14);--iyi:#10B981;--uyr:#C78A10;--kot:#F0607A;--bos:#22314A;--gol:0 0 0 1px rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.7);color-scheme:dark}
+.ek.acik{--bg:#F3F6F9;--y1:#FFFFFF;--y2:#F0F3F7;--y3:#E6EBF1;--cz:rgba(10,18,32,.09);--m1:#0A1220;--m2:#4E5B6C;--m3:#6B7787;--vu:#047857;--vuz:rgba(5,150,105,.10);--iyi:#059669;--uyr:#D99A0B;--kot:#DC2626;--bos:#E3E8EE;--gol:0 0 0 1px rgba(10,18,32,.06),0 18px 36px -26px rgba(10,18,32,.35);color-scheme:light}
+.tablo{min-width:680px}
+@media (max-width:820px){.tablo{min-width:0}}
+.ek{background:var(--bg);color:var(--m1);font-family:Geist,system-ui,sans-serif;transition:background .3s,color .3s}
+.kart{background:var(--y1);border-radius:14px;box-shadow:var(--gol)}
+.dg{cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.dg:hover{background:var(--y2)}
+.dg:focus-visible{outline:2px solid var(--iyi);outline-offset:2px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.gir{animation:gir .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.isk{background:linear-gradient(90deg,var(--y2) 0%,var(--y3) 50%,var(--y2) 100%);background-size:200% 100%;animation:isk 1.4s linear infinite;border-radius:8px}
+@keyframes isk{from{background-position:200% 0}to{background-position:-200% 0}}
+.hc{transition:transform .12s}.hc:hover{transform:scale(1.18)}
+@media (prefers-reduced-motion: reduce){.gir,.isk{animation:none}}
+a{color:var(--vu)}
+.mob{display:none!important}
+.alt{display:none}
+@media (max-width:820px){
+ .yan,.ara,.dil-ust{display:none!important}
+ .mob{display:flex!important}
+ .ust{position:sticky;top:0;z-index:20;padding:10px 12px!important;gap:8px!important;flex-wrap:nowrap!important}
+ .ust>div[style*="flex:1"]{display:none}
+ .secici{flex:1}.secici>button{width:100%}
+ .ana{padding:16px 12px 96px!important;gap:14px!important}
+ .ana h1{font-size:22px!important}
+ .tablo th:nth-child(3),.tablo td:nth-child(3),.tablo th:nth-child(4),.tablo td:nth-child(4),.tablo th:nth-child(5),.tablo td:nth-child(5){display:none}
+ .tablo td,.tablo th{padding-left:12px!important;padding-right:8px!important}
+ .alt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--y1);border-top:1px solid var(--cz);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+}
+
+</style>

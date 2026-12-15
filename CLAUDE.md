@@ -29,6 +29,18 @@ Antigravity işleri (023–027, Telegram, logo, vitrin medyası, 1 GB temizlik) 
    İçerik: özet kartları, günlük kanıt grafiği, Google'a hazır halkası, testçi×gün ısı haritası, onay kuyruğu, testçiler listesi, geri bildirimler, ayarlar (uygulama bilgisi/logo/örnek ekranlar).
    ÖNCE Claude Design canvas'ta (artifact 24e689aa-b8f6-46dd-a36a-24caac8f2934) masaüstü + telefon tasarımı → KULLANICI ONAYI → kod. dataviz kurallarına uy.
 
+## >>> YAPILDI (2026-12-15 19:40, Claude) — 6. İŞ: ERKAM CONSOLE KODLANDI (faz1'de, main'e "yayınla" bekliyor) <<<
+- Tasarım ONAYLI ("ok devam"): canvas sayfası "Geliştirici Konsolu" (KonsolMasaustu + KonsolTelefon; kullanıcı masaüstünde iki harfli renkli avatar,
+  testçi başına mini halka grafik, Telegram "Bağlı" kartı ekledi). Kopyaları: design/GelistiriciKonsol.dc.html, design/GelistiriciKonsolTelefon.dc.html.
+- Kod: src/konsol.html (şablon), src/konsol_helmet.html (CSS, ≤820px'te kenar çubuğu gizli + alt sekme çubuğu), src/konsol.js (Page sınıfı + KONSOL_EN sözlüğü).
+  build.py build_dev artık bunları gelistirici.html'e derler (eski GelistiriciPanel kullanılmıyor). Tema (koyu/açık) localStorage 'erkam-konsol-tema'; dil 'erkam-lang'.
+  Bölümler hash ile: #genel #kanitlar #testciler #analitik #geri-bildirim #ayarlar. Geri bildirim = proofs.cevap (günlük soru cevapları; ayrı geri bildirim metni tablosu YOK).
+  Toplu onay/ret = sırayla kanit_karar. Gemini kararı istemcide: oto_onay→onay, supheli→şüpheli, ai_at var→belirsiz, yoksa "bakıyor".
+- 029 UYGULANDI: gelistirici_paneli() ek alanlar (opt_in, gizlilik, soru, ornekler, kilitli; üyede kacirilan/sira; kanıtta ai, cevap). Eski alanlar aynı.
+- mini.js: 'mouseover','mouseout' olayları eklendi (grafik ipucu). imece.html: #ekle adresi "Uygulama ekle" sekmesini açar.
+- Deneme: sahte erkam.js + 15 testçili 9. gün verisiyle Playwright 1440 + 375, TR + EN, 6 bölüm: konsol hatası 0, yatay taşma 0; boş/hata/kayıt/açık tema; toplu onay 7 RPC.
+  Gerçek hesapla denenmedi (canlıda kullanıcının uygulaması kayıt aşamasında).
+
 ## >>> YAPILDI (2026-12-15 18:50, Claude) — YAPILACAKLAR 1–5a CANLI <<<
 - Migration `028_storage_kota_kilit_yetim.sql` UYGULANDI:
   - 'vitrin' yükleme yalnız `<uid>/simge/x` ve `<uid>/ornek/x` (tam 2 klasör derinliği), kişi başı EN FAZLA 10 dosya (`_vitrin_dosya_sayisi()`, security definer, auth.uid()).

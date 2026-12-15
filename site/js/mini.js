@@ -159,7 +159,7 @@
         if (f) f(e);
       });
     }
-    ['click', 'submit', 'change', 'input', 'keydown'].forEach(handle);
+    ['click', 'submit', 'change', 'input', 'keydown', 'mouseover', 'mouseout'].forEach(handle);
     c._paint();
     if (c.componentDidMount) c.componentDidMount();
     return c;
