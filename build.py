@@ -576,12 +576,16 @@ def build_imece():
         e = body.index('</article>', i) + len('</article>')
         body = body[:s] + '<sc-if value="{{%s}}" hint-placeholder-val="{{ false }}">' % cond + body[s:e] + '</sc-if>' + body[e:]
 
+    helmet = helmet.replace('</style>', '.shot-btn{transition:transform .2s,box-shadow .2s}.shot-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,18,32,.24) !important}</style>', 1)
     sub('>M</a>', '>{{meIni}}</a>')
     # Vitrin, detay çekmecesi ve Testlerim: uygulama logosu varsa gerçek <img>, yoksa baş harf yedeği
     sub('<span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span>',
         '<sc-if value="{{a.img}}" hint-placeholder-val="{{ false }}"><img src="{{a.ic}}" alt="" width="60" height="60" style="flex:none;width:60px;height:60px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 18px rgba(10,18,32,.14),0 0 0 1px rgba(10,18,32,.06)"></sc-if><sc-if value="{{a.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span></sc-if>')
     sub('<img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;box-shadow:0 12px 28px rgba(10,18,32,.18)">',
         '<img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(10,18,32,.18)">')
+    sub('{{ap.d}} · {{ap.c}}', '{{ap.meta}}')
+    sub('<div style="margin-top:24px;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">\n      <span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh1}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh2}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh3}}"></span>\n    </div>',
+        '<sc-if value="{{ap.hasShots}}" hint-placeholder-val="{{ false }}"><div style="margin-top:24px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px"><h3 style="margin:0;font-family:\'Bricolage Grotesque\',sans-serif;font-size:17px;font-weight:600;color:#0A1220">{{shotsTitle}}</h3><span style="font-size:13px;color:rgba(10,18,32,.55);font-family:\'Bricolage Grotesque\',sans-serif">{{shotsHint}}</span></div><div class="shot-strip" style="display:flex;gap:12px;overflow-x:auto;max-width:100%;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch"><sc-for list="{{ap.shots}}" as="sh" hint-placeholder-count="3"><button type="button" class="shot-btn" onClick="{{sh.open}}" aria-label="{{sh.aria}}" style="flex:none;padding:5px;border:0;border-radius:20px;background:#0A1220;box-shadow:0 8px 22px rgba(10,18,32,.16),inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center"><span aria-hidden="true" style="width:28px;height:3px;border-radius:2px;background:rgba(242,244,241,.22);margin:1px 0 4px"></span><span style="display:block;width:118px;aspect-ratio:9/19;border-radius:14px;overflow:hidden;background:#111B2E"><img src="{{sh.u}}" alt="{{sh.alt}}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span></button></sc-for></div></div></sc-if>')
     sub('<span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span>',
         '<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}"><img src="{{m.ic}}" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(10,18,32,.12)"></sc-if><sc-if value="{{m.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span></sc-if>')
     # Uygulama ekle formu: zorunlu simge seçici, alanlara kimlik, örnek değerleri kaldır
@@ -613,9 +617,29 @@ def build_imece():
     sub('<input class="fld" type="text" placeholder="{{tx.a10}}"', '<input id="pf-cevap" class="fld" type="text" maxlength="200" placeholder="{{tx.a10}}"')
     sub('>Ekran_20261211_2014.jpg<', '>{{shotName}}<')
     sub('>20.14<', '>{{shotTime}}<')
-    # Hata / bilgi kutusu
+    # Ekran görüntüsü ışık kutusu + hata / bilgi kutusu
     k = body.rindex('</div>')
-    body = body[:k] + '<sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:14px;background:#0A1220;color:#F2F4F1;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:16px;line-height:1.5;{{errSt}}">{{errMsg}}</div></sc-if>' + body[k:]
+    lb_html = (
+        '<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">'
+        '<div id="shot-lb" class="dr-back" role="dialog" aria-modal="true" aria-label="{{lbAria}}" onClick="{{closeLb}}" style="position:fixed;inset:0;z-index:120;background:rgba(4,7,13,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box">'
+        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(440px,100%);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">'
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{lbTitle}}</span>'
+        '<div style="display:flex;align-items:center;gap:8px;flex:none">'
+        '<a href="{{lbUrl}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;background:rgba(242,244,241,.14);color:#F2F4F1;font-size:13px;font-weight:600;text-decoration:none">{{lbNewTab}}</a>'
+        '<button type="button" onClick="{{closeLb}}" aria-label="{{tx.a11}}" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(242,244,241,.18);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+        '</div></div>'
+        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;justify-content:center;max-width:100%;max-height:calc(100vh - 150px)">'
+        '<img src="{{lbUrl}}" alt="{{lbTitle}}" style="max-width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 154px);width:auto;height:auto;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#0A1220;display:block">'
+        '</div>'
+        '<sc-if value="{{lbMulti}}" hint-placeholder-val="{{ false }}">'
+        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;gap:12px;font-family:\'Bricolage Grotesque\',sans-serif;color:#F2F4F1">'
+        '<button type="button" onClick="{{lbPrev}}" aria-label="{{lbPrevL}}" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(242,244,241,.16);color:#F2F4F1;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">←</button>'
+        '<span style="font-size:14px;font-variant-numeric:tabular-nums;color:rgba(242,244,241,.85)">{{lbCount}}</span>'
+        '<button type="button" onClick="{{lbNext}}" aria-label="{{lbNextL}}" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(242,244,241,.16);color:#F2F4F1;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">→</button>'
+        '</div></sc-if>'
+        '</div></sc-if>'
+    )
+    body = body[:k] + lb_html + '<sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:14px;background:#0A1220;color:#F2F4F1;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:16px;line-height:1.5;{{errSt}}">{{errMsg}}</div></sc-if>' + body[k:]
     body += '<input type="file" id="pf-file" accept="image/*" hidden>'
     extra = r"""
 const COLS = ['#2563EB', '#C2410C', '#7C3AED', '#0E7490', '#15803D', '#B45309', '#BE185D'];
@@ -695,6 +719,15 @@ class Page extends Component {
         this.setState({ shot: true, shotName: file.name.slice(0, 40), shotTime: String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0') });
       } catch (e) { this.err('Görüntü okunamadı. Başka bir ekran görüntüsü dene.'); }
     });
+    window.addEventListener('keydown', (e) => {
+      const lb = this.state.lb;
+      if (lb == null || lb < 0) return;
+      const ap = COMM[this.state.dr - 6];
+      const n = (ap && ap.shots && ap.shots.length) || 0;
+      if (e.key === 'Escape') { this.setState({ lb: -1 }); }
+      else if (e.key === 'ArrowRight' && n > 1) { this.setState({ lb: (lb + 1) % n }); }
+      else if (e.key === 'ArrowLeft' && n > 1) { this.setState({ lb: (lb - 1 + n) % n }); }
+    });
   }
   isMember() { return !!this.state.user; }
   err(m, ok) { super.setState({ errMsg: m, errOk: !!ok }); clearTimeout(this._e); this._e = setTimeout(() => super.setState({ errMsg: '' }), 5000); }
@@ -725,8 +758,9 @@ class Page extends Component {
     COMM.length = 0;
     rows.forEach((r, i) => {
       const ic = Erkam.simgeUrl(r.simge);
+      const shots = (Array.isArray(r.ornek_gorseller) ? r.ornek_gorseller : []).map((p) => Erkam.vitrinUrl(p)).filter(Boolean);
       COMM.push({ id: r.test, n: r.ad, d: r.gelistirici || 'Erkam', c: '', col: COLS[i % COLS.length], L: (r.ad[0] || '?').toLocaleUpperCase('tr'),
-        ic, img: !!ic, letter: !ic,
+        ic, img: !!ic, letter: !ic, shots,
         t: r.durum === 'suruyor' ? 15 : r.kisi, day: Math.max(1, Math.min(14, gunu(r.baslangic))), what: r.gunluk_soru || T('Uygulamayı her gün aç, bir ekran görüntüsü yükle.', 'Open the app daily and upload a screenshot.') });
     });
     const mem = S.mem || [];
@@ -736,7 +770,30 @@ class Page extends Component {
     v.cats = []; v.erkam = [];
     v.comm = (v.comm || []).filter((c) => c.n);
     const ap = COMM[S.dr - 6];
-    if (ap && v.ap) v.ap = Object.assign({}, v.ap, { ic: ap.ic, img: ap.img, letter: ap.letter });
+    const apShots = (ap && ap.shots || []).map((u, i) => ({
+      u, alt: (ap ? ap.n : '') + ' — ' + T('Ekran görüntüsü ', 'Screenshot ') + (i + 1),
+      aria: T('Ekran görüntüsünü büyüt: ', 'Enlarge screenshot: ') + (i + 1),
+      open: () => this.setState({ lb: i })
+    }));
+    if (ap && v.ap) v.ap = Object.assign({}, v.ap, { ic: ap.ic, img: ap.img, letter: ap.letter, meta: ap.c ? ap.d + ' · ' + ap.c : ap.d, hasShots: apShots.length > 0, shots: apShots });
+    else if (v.ap) v.ap = Object.assign({}, v.ap, { meta: v.ap.d || '', hasShots: false, shots: [] });
+    v.shotsTitle = T('Uygulamadan ekran görüntüleri', 'App screenshots');
+    v.shotsHint = T('Büyütmek için dokun', 'Tap to enlarge');
+    const lbIdx = typeof S.lb === 'number' && S.lb >= 0 && S.lb < apShots.length ? S.lb : -1;
+    v.lbOpen = lbIdx >= 0;
+    v.lbUrl = lbIdx >= 0 ? apShots[lbIdx].u : '';
+    v.lbTitle = lbIdx >= 0 ? ((ap ? ap.n : '') + ' · ' + (lbIdx + 1) + '/' + apShots.length) : '';
+    v.lbAria = T('Ekran görüntüsü önizleme', 'Screenshot preview');
+    v.lbNewTab = T('Yeni sekmede aç ↗', 'Open in new tab ↗');
+    v.lbMulti = apShots.length > 1;
+    v.lbCount = lbIdx >= 0 ? (lbIdx + 1) + ' / ' + apShots.length : '';
+    v.lbPrevL = T('Önceki görsel', 'Previous screenshot');
+    v.lbNextL = T('Sonraki görsel', 'Next screenshot');
+    v.closeLb = () => this.setState({ lb: -1 });
+    v.lbStop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+    v.lbPrev = () => { if (apShots.length > 1) this.setState({ lb: (lbIdx - 1 + apShots.length) % apShots.length }); };
+    v.lbNext = () => { if (apShots.length > 1) this.setState({ lb: (lbIdx + 1) % apShots.length }); };
+    v.closeDr = () => this.setState({ dr: -1, lb: -1 });
     const u = S.user || {}, p = S.prof || {};
     const ad = p.ad || (u.email || '').split('@')[0] || '';
     v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
@@ -814,7 +871,7 @@ class Page extends Component {
       const yol = [];
       for (const k of RF) {
         const path = S.user.id + '/ornek/' + app + '-' + k.sha.slice(0, 12) + '.webp';
-        const up = await Erkam.sb.storage.from('kanitlar').upload(path, k.blob, { contentType: 'image/webp', upsert: true });
+        const up = await Erkam.sb.storage.from('vitrin').upload(path, k.blob, { contentType: 'image/webp', upsert: true });
         if (!up.error) yol.push(path);
       }
       if (yol.length) await Erkam.rpc('ornek_gorsel_ekle', { p_app: app, p_dosyalar: yol });
@@ -839,8 +896,8 @@ class Page extends Component {
         (async () => {
           try {
             const ext = this._icon.type === 'image/png' ? 'png' : 'webp';
-            const simgePath = S.user.id + '/simge-' + this._icon.sha.slice(0, 16) + '.' + ext;
-            const up = await Erkam.sb.storage.from('simgeler').upload(simgePath, this._icon.blob, { contentType: this._icon.type, upsert: true });
+            const simgePath = S.user.id + '/simge/' + this._icon.sha.slice(0, 16) + '.' + ext;
+            const up = await Erkam.sb.storage.from('vitrin').upload(simgePath, this._icon.blob, { contentType: this._icon.type, upsert: true });
             if (up.error) throw up.error;
             const d = await Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null, p_simge: simgePath });
             const r = d && d[0];

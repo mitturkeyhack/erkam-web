@@ -71,10 +71,15 @@
     get state() { return cur; },
     onChange: function (f) { subs.push(f); if (cur.ready) f(cur); },
     refresh: async function () { await loadProfile(); emit(); },
+    vitrinUrl: function (p) {
+      if (!p) return '';
+      if (/^https:\/\//.test(p)) return p;
+      return URL + '/storage/v1/object/public/vitrin/' + String(p).split('/').map(encodeURIComponent).join('/');
+    },
     simgeUrl: function (p) {
       if (!p) return '';
       if (/^https:\/\//.test(p)) return p;
-      return URL + '/storage/v1/object/public/simgeler/' + String(p).split('/').map(encodeURIComponent).join('/');
+      return URL + '/storage/v1/object/public/vitrin/' + String(p).split('/').map(encodeURIComponent).join('/');
     },
     google: async function () {
       var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } });

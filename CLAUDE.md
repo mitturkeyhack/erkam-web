@@ -12,8 +12,8 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
-## >>> DEVİR NOTU (2026-12-15 15:20) — BURADAN BAŞLA <<<
-Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu uygulama logosu (simge)** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
+## >>> DEVİR NOTU (2026-12-15 17:45) — BURADAN BAŞLA <<<
+Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu uygulama logosu & Vitrin ekran görüntüleri (`vitrin` kovası)** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
 
 ### Antigravity'de bunları yaptım (2026-12-15, Claude'a devir özeti)
 1. **TELEGRAM BOTU (`@ErkamImeceBot`, kullanıcı adı onaylı, profil resmi `erkam-simge.png`):**
@@ -55,11 +55,20 @@ Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı
    - **Geliştirici paneli:** başlıkta uygulama logosu + uygulama hap düğmelerinde 20px logo. **Hesabım:** test kartlarında logo (`app:apps(ad,simge)`).
    - **Erkam:** `site/img/erkam-simge.png` → `simgeler/3fdcd9d1-12d9-4445-97d0-3adc98277690/erkam-simge.png` yüklendi ve canlı Erkam uygulamasına (`com.mitturkeyhack.erkam`) bağlandı (vitrinde görünüyor). Bunun için `ornek_yukle_gecici` geçici olarak yeniden deploy edildi, sonra tekrar 404 boş koda döndürüldü (panelden silinebilir).
    - `vercel.json` CSP `img-src` zaten Supabase'i içeriyor (değişmedi). Playwright masaüstü + 375px: canlı vitrin/çekmece logosu, zorunlu uyarı TR/EN, küçültme, Testlerim/Geliştirici/Hesabım — sıfır hata, sıfır taşma.
+6. **VİTRİN MEDYASI & EKRAN GÖRÜNTÜLERİ (2026-12-15 17:45, CANLI):**
+   - **Migration `026_vitrin_medya.sql` (UYGULANDI):** Herkese açık (`public = true`, 512 KB, `image/*`) tek **`vitrin`** Storage kovası ve kendi klasörüne (`<uid>/...`) yazma/güncelleme/silme RLS politikaları. `simge_ekle` ve `uygulama_ekle` yol doğrulaması `<uid>/simge/...`, `ornek_gorsel_ekle` sıkı `<uid>/ornek/...` doğrulaması (eski `kanitlar` yollarıyla geriye dönük uyumlu). `imece_vitrin()` dönüşüne `ornek_gorseller text[]` eklendi (anon ziyaretçiler de görür).
+   - **Gemini kanıt kontrolü (`supabase/functions/kanit_kontrol/index.ts`, v5, `verify_jwt=false`, DEPLOY EDİLDİ):** Örnek görselleri indirirken önce `vitrin`, yoksa eski `kanitlar` kovasını dener (tam geriye dönük uyumlu).
+   - **Ön yüz (`src/erkam.js`, `src/itiraz_page.js`, `build.py` → `site/imece.html`, `site/itiraz.html`):**
+     - `Erkam.vitrinUrl(p)` eklendi, `Erkam.simgeUrl(p)` `vitrin` kovasına yönlendirildi; itiraz ekranında kıdemliler için `ornekImg` `vitrinUrl` yedeği eklendi.
+     - Uygulama ekleme 2. adımında simge (`<uid>/simge/...`) ve 2–4 örnek ekran (`<uid>/ornek/...`) artık `vitrin` kovasına yükleniyor.
+     - Detay çekmecesi: üstte logo + ad + geliştirici (boş kategori için sarkan `·` temizlendi) + kayıt durumu; hemen altında **"Uygulamadan ekran görüntüleri"** (`App screenshots`) yatay kaydırılabilir telefon çerçeveli şerit; dokununca/tıklayınca büyüyen sade ışık kutusu (`#shot-lb`, ileri/geri okları, Esc + ok tuşları, "Yeni sekmede aç ↗").
+   - **Erkam (`com.mitturkeyhack.erkam`):** Logo (`vitrin/3fdcd9d1-.../simge/erkam-simge.png`) ve 3 gerçek telefon ekran görüntüsü (`vitrin/3fdcd9d1-.../ornek/9f753fe8-...-1..3.webp`) `vitrin` kovasına kopyalanıp `apps` kaydına bağlandı (`simgeler`'deki eski kopya silindi, `ornek_yukle_gecici` tekrar 404 + `verify_jwt=true` yapıldı).
+   - **Playwright (1440px + 375px):** Canlı vitrin + çekmece logosu + 3 gerçek ekran görüntüsü (`720×1560`), ışık kutusu gezinme + Esc, TR/EN zorunlu logo uyarısı, Step 2 `vitrin` yüklemesi, Testlerim, Geliştirici paneli, Hesabım — sıfır hata, sıfır yatay taşma.
 
 SIRADAKİ İŞLER (sırayla):
 1. Erkam uygulaması İmece'de (kayıt aşaması) — testçi toplanmasını izle.
 2. INSTAGRAM (`@erkam.app`): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
-3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını sil; 2 yetim Storage dosyası (+ silinen eski Erkam'ın 3 örnek görseli); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde); kullanılmayan eski logo dosyaları `simgeler`'de birikebilir (logo değişince eskisi silinmiyor).
+3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını ve boş kalan `simgeler` kovasını sil; 2 yetim Storage dosyası (`kanitlar`); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde); kullanılmayan eski medya dosyaları `vitrin`'de birikebilir.
 Not: Gemini zaman zaman 503 (yoğun) — `kanit_kontrol` yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
 
 ## Kararlar

@@ -46,7 +46,8 @@ Deno.serve(async (req) => {
   const parts: unknown[] = [{ text: "KANIT:" }, await resim(dl.data)];
   let nOrnek = 0;
   for (const yol of (b.ornekler ?? []).slice(0, 3)) {
-    const o = await sb.storage.from("kanitlar").download(yol);
+    let o = await sb.storage.from("vitrin").download(yol);
+    if (!o.data) o = await sb.storage.from("kanitlar").download(yol);
     if (o.data) { parts.push({ text: `ÖRNEK ${++nOrnek} (geliştiricinin yüklediği uygulama içi ekran):` }, await resim(o.data)); }
   }
   parts.push({ text: `Bu, bir Android kapalı test topluluğunda testçinin yüklediği günlük KANIT ekran görüntüsü.
