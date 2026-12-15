@@ -5,7 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const YONETICI = "erkamsocialmedya@gmail.com";
-const PANEL = "https://erkam-web.vercel.app/panel-ef5d4e043699";
+const PANEL = "https://erkam-web.vercel.app/yonetim.html";
 
 Deno.serve(async (req) => {
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);

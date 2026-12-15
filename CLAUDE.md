@@ -136,7 +136,6 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   E-POSTALAR (tasarım onaylı): 016 UYGULANDI eposta_kuyrugu + tetikleyiciler (hos_geldin: profil açılınca/sıra gelince; vitrinde: sahiplik_onay; test_basladi_testci/_gelistirici; test_bitti;
   kanit_red; cikarildin) + pg_cron 'imece-eposta' 2 dk → Edge Function eposta_gonder (Gmail SMTP, HTML + düz metin, dil profiles.dil tr/en, hatirlatma=false ise hos_geldin dışı atlanır,
   .invalid adresler atlanır, 3 denemede 'hata'). Deneme e-postası (test_basladi_gelistirici) erkamsocialmedya'ya GÖNDERİLDİ. Butonlar SITE_URL (varsayılan canlı adres) → alan adı gelince secret SITE_URL.
-  YAPILACAK: gunluk_rapor içindeki PANEL bağlantısı eski panel-ef5d… → yonetim.html yapılmalı.
 - YAPILDI (2026-12-15 12:10): Tasarımlar ONAYLANDI: GelistiriciPanel.dc.html (yorum "güzel") + GirisYeni.dc.html (akışkan giriş, "onay verdim").
   017 UYGULANDI gelistirici_paneli() (kendi testleri: üyeler ilk ad + durum, kanıtlar). site/gelistirici.html (build_dev, noindex): özet kartları, günlük kanıt çizgi grafiği (yüklenen kanıt, 12 sınır çizgisi),
   Google'a hazır halkası (testçi/gün/geri bildirim), testçi×gün ısı haritası, ONAY KUYRUĞU (kanit_karar; imzalı görsel), telefonda kenar çubuğu üstte. Bağlantılar: Hesabım + İmece "Benim uygulamalarım".
@@ -155,7 +154,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   itirazlarim, itiraz_kuyrugu (yalnız rol=kidemli; kendi/aynı test/kendi uygulaması hariç), itiraz_oy (2 aynı oy → karar), kidemli_ozet, itiraz_yonetici_listesi + itiraz_karar (yönetici),
   pg_cron 'imece-itiraz-sure' 48 saat → 'yonetici'. Haklı → _kanit_onayla (+1); oy uyumu güven +2/-1. Kıdemli terfi: test 'bitirdi' + güven>=80. Storage politikası _itiraz_gorsel.
   Site: itiraz.html (build_itiraz + src/itiraz_page.js; sol testçi, sağ kıdemli), Hesabım'da "İtirazlar" düğmesi, yönetim panelinde "Karar bekleyen itirazlar" kartı. Sahte veriyle Playwright temiz.
-  YAPILACAK: eposta_gonder yerelde kanit_red düğmesi /itiraz.html yapıldı ama DEPLOY EDİLMEDİ (bir sonraki eposta_gonder deploy'unda gider).
+  YAPILDI (2026-12-15 13:00): eposta_gonder v3 deploy (kanit_red → /itiraz.html, geliştirici e-postaları → /gelistirici.html); gunluk_rapor v4 panel bağlantısı yonetim.html.
+  giris.html + gelistirici.html TR/EN (localStorage erkam-lang; sağ üstte TR/EN düğmesi girişte). itiraz.html hâlâ yalnız TR.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,

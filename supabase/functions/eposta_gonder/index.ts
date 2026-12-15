@@ -37,14 +37,14 @@ const S: Record<string, (v: V) => T> = {
       "15 testers are in. Your first app opened without points; your balance is now -225. Each approved day you test others adds +1."],
     rows: [["·", "Bitiş", "Ends", String(v.bitis ?? ""), String(v.bitis ?? "")],
       ["·", "Kanıtlar", "Proofs", "Temiz olanlar otomatik onaylanır; diğerlerine 24 saat içinde bakabilirsin", "Clean ones are approved automatically; you can review the rest within 24 hours"]],
-    btn: ["Testimi izle", "Follow my test"], url: "/imece.html",
+    btn: ["Testimi izle", "Follow my test"], url: "/gelistirici.html",
     note: ["Testi yarıda bırakırsan güvenin düşer ve yeni test açamazsın; testçilerin puanı yine ödenir.", "If you abandon the test, your trust drops and you can’t open new tests; your testers still get their points."] }),
   kanit_red: (v) => ({
     subj: [`${v.uygulama} · ${v.gun}. gün kanıtın onaylanmadı`, `${v.uygulama} · your day ${v.gun} proof wasn’t approved`],
-    body: [`Yüklediğin görüntü kontrolden geçemedi${v.neden ? ` (${v.neden})` : ""}. Haksız olduğunu düşünüyorsan itiraz edebilirsin; üç kıdemli üye 48 saat içinde karar verir.`,
-      "Your screenshot didn’t pass the check. If you think that’s wrong you can appeal; three senior members decide within 48 hours."],
+    body: [`Yüklediğin görüntü kontrolden geçemedi${v.neden ? ` (${v.neden})` : ""}. Haksız olduğunu düşünüyorsan itiraz edebilirsin; kıdemli üyeler 48 saat içinde karar verir.`,
+      "Your screenshot didn’t pass the check. If you think that’s wrong you can appeal; senior members decide within 48 hours."],
     rows: [["·", "Gün hakkın", "Your day", "Bugün yeni kanıt yükleyerek günü kurtarabilirsin", "Upload a new proof today to save the day"],
-      ["·", "İtiraz", "Appeal", "İmece › Testlerim › İtiraz et", "İmece › My tests › Appeal"]],
+      ["·", "İtiraz", "Appeal", "72 saat içinde, testte en fazla 2 kez", "Within 72 hours, at most twice per test"]],
     btn: ["İtiraz et", "Appeal"], url: "/itiraz.html" }),
   test_bitti: (v) => ({
     subj: [`${v.uygulama} 14 günü tamamladı`, `${v.uygulama} completed 14 days`],
@@ -53,7 +53,7 @@ const S: Record<string, (v: V) => T> = {
     rows: [["·", "Testçi", "Testers", `${v.testci} kişi · 14 gün`, `${v.testci} people · 14 days`],
       ["·", "Onaylı gün", "Approved days", `${v.onayli} kanıt`, `${v.onayli} proofs`],
       ["·", "Geri bildirim", "Feedback", `${v.geri_bildirim} yorum`, `${v.geri_bildirim} comments`]],
-    btn: ["Başvuru özetini gör", "See application summary"], url: "/imece.html",
+    btn: ["Başvuru özetini gör", "See application summary"], url: "/gelistirici.html",
     note: ["Testçilerin e-posta adresleri seninle paylaşılmaz.", "Tester email addresses are not shared with you."] }),
   cikarildin: (v) => ({
     subj: [`${v.uygulama} testinden çıkarıldın`, `You were removed from the ${v.uygulama} test`],
