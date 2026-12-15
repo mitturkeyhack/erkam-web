@@ -4,6 +4,7 @@
 //  gorsel: yüklenen ekran görüntüsünde kod + paket adı okunuyor mu? (Gemini okur). Okunamazsa yönetici kuyruğunda bekler.
 // play: GOOGLE_SA_JSON; gorsel: GEMINI_API_KEY (yoksa kuyruğa düşer).
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { guvenliOku } from "./guvenli_fetch.ts";
 
 const IZINLI = ["https://erkam-web.vercel.app", "https://erkam-web-git-faz1-mitturkeyhack.vercel.app"];
 function cors(origin: string | null) {
@@ -14,18 +15,9 @@ const json = (b: unknown, s: number, h: Record<string, string>) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...h, "Content-Type": "application/json" } });
 
 async function sayfaOku(url: string): Promise<string> {
-  const u = new URL(url);
-  if (u.protocol !== "https:" || /^(localhost|127\.|10\.|192\.168\.|169\.254\.)/.test(u.hostname)) return "";
-  const ac = new AbortController();
-  const t = setTimeout(() => ac.abort(), 8000);
-  try {
-    const r = await fetch(u, { signal: ac.signal, redirect: "follow", headers: { "User-Agent": "ErkamImece/1.0" } });
-    if (!r.ok) return "";
-    return (await r.text()).slice(0, 2_000_000);
-  } catch { return ""; } finally { clearTimeout(t); }
+  return await guvenliOku(url);
 }
 
-// --- Google hizmet hesabı erişim anahtarı (RS256 JWT) ---
 const b64u = (b: ArrayBuffer | Uint8Array | string) => {
   const s = typeof b === "string" ? b : String.fromCharCode(...new Uint8Array(b as ArrayBuffer));
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

@@ -48,6 +48,18 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Yetim dosyalar: hiçbir kayda bağlı olmayan, 2 günden eski (yarım kalan uygulama ekleme / kanıt yükleme)
+  let yetimV = 0, yetimK = 0;
+  for (const [kova, rpc] of [["vitrin", "vitrin_yetim_dosyalar"], ["kanitlar", "kanit_yetim_dosyalar"]] as const) {
+    const { data: yt } = await db.rpc(rpc);
+    const ad = ((yt || []) as { ad: string }[]).map((x) => x.ad).slice(0, 1000);
+    if (ad.length) {
+      const r = await db.storage.from(kova).remove(ad);
+      if (!r.error) { if (kova === "vitrin") yetimV = ad.length; else yetimK = ad.length; }
+    }
+  }
+  silinen += yetimV + yetimK;
+
   // --- Özet ---
   const say = async (t: string, f: (q: any) => any) => { const { count } = await f(db.from(t).select("*", { count: "exact", head: true })); return count ?? 0; };
   const yeniUye = await say("profiles", (q) => q.gt("created_at", gun));
@@ -69,7 +81,7 @@ Deno.serve(async (req) => {
     `Yeni kanıt: ${kanit}  ·  Geliştirici onayı bekleyen: ${bekleyenKanit}`,
     `Şüpheli (bakılmamış): ${supheli}  ·  Sahiplik onayı bekleyen: ${sahiplik}`,
     `Site hatası (24 saat): ${hata}`,
-    `Depolama: ${mb} MB / 1024 MB (vitrin: ${vTxt})  ·  Bu gece silinen görüntü: ${silinen}`,
+    `Depolama: ${mb} MB / 1024 MB (vitrin: ${vTxt})  ·  Bu gece silinen görüntü: ${silinen} (yetim: vitrin ${yetimV}, kanıt ${yetimK})`,
   ];
   const dikkat = supheli + sahiplik + hata > 0;
 
@@ -85,5 +97,5 @@ Deno.serve(async (req) => {
     });
     await c.close();
   }
-  return new Response(JSON.stringify({ ok: true, silinen, depo_mb: mb, vitrin_kb: Math.round(vByte / 1024), eposta: !!pass }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ ok: true, silinen, depo_mb: mb, vitrin_kb: Math.round(vByte / 1024), yetim_vitrin: yetimV, yetim_kanit: yetimK, eposta: !!pass }), { headers: { "Content-Type": "application/json" } });
 });

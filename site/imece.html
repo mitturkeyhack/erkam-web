@@ -1102,7 +1102,8 @@ class Page extends Component {
       for (const k of RF) {
         const path = S.user.id + '/ornek/' + app + '-' + k.sha.slice(0, 12) + '.webp';
         const up = await Erkam.sb.storage.from('vitrin').upload(path, k.blob, { contentType: 'image/webp', upsert: true });
-        if (!up.error) yol.push(path);
+        if (up.error) throw up.error;
+        yol.push(path);
       }
       if (yol.length) await Erkam.rpc('ornek_gorsel_ekle', { p_app: app, p_dosyalar: yol });
     };
@@ -1131,7 +1132,7 @@ class Page extends Component {
             if (up.error) throw up.error;
             const d = await Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null, p_simge: simgePath });
             const r = d && d[0];
-            try { await refYukle(r.app); } catch (e) {}
+            try { await refYukle(r.app); } catch (e) { this.err(Erkam.msg(e)); }
             this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' });
           } catch (e) { this.err(Erkam.msg(e)); } finally { this._subApp = false; }
         })();

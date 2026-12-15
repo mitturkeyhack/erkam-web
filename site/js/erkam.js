@@ -54,6 +54,8 @@
     var m = (e && (e.message || e.error_description)) || String(e);
     var en = false; try { en = localStorage.getItem('erkam-lang') === 'en'; } catch (x) {}
     var T = function (a, b) { return en ? b : a; };
+    if (/vitrin_kilitli/.test(m)) return T('Test sürerken logo ve örnek ekranlar değiştirilemez. Test bitince değiştirebilirsin.', 'The icon and screenshots can\'t be changed while the test is running. You can change them after it ends.');
+    if (/row-level security|row level security|Unauthorized|403/i.test(m)) return T('Görsel yüklenemedi. Hesap başına en fazla 10 görsel (logo + ekran görüntüleri) saklanabilir; yarım kalan eklemelerin görselleri 2 gün sonra kendiliğinden silinir.', 'The image could not be uploaded. Each account can store up to 10 images (icon + screenshots); images from unfinished submissions are removed automatically after 2 days.');
     if (/rate limit|too many/i.test(m)) return T('Çok sık denedin. Biraz bekleyip tekrar dene.', 'Too many tries. Wait a bit and try again.');
     var K = { apps_ad_check: T('Uygulama adını yaz (2–60 harf).', 'Enter the app name (2–60 characters).'),
       apps_package_name_check: T('Paket adı com.ornek.uygulama biçiminde olmalı.', 'Package name must look like com.example.app.'),
