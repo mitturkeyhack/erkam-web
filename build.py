@@ -294,22 +294,154 @@ def build_account():
     # Yönetim paneli düğmesi puan kartının altında (yalnız yönetici)
     i7 = body.index('{{tx.k7}}</a>') + len('{{tx.k7}}</a>')
     body = body[:i7] + '<a href="gelistirici.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Geliştirici paneli</a><a href="itiraz.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">İtirazlar</a><sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
-    # Çıkış düğmesi profil bölümüne
+    # Çıkış düğmesi ve Telegram bölümü (Ayarlar > Bildirimler'in hemen altı)
     sub('<h3 ', '<h3 ', 1)
+    tg_banner = (
+        '<sc-if value="{{tgBanner}}" hint-placeholder-val="{{ false }}">'
+        '<div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 18px;border-radius:14px;background:rgba(42,171,238,.09);border:1px solid rgba(42,171,238,.28)">'
+        '<div style="display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(242,244,241,.85)">'
+        '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg>'
+        '<span>{{tgBanTxt}}</span></div>'
+        '<button type="button" onClick="{{goTelegram}}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:#2AABEE;color:#04121C;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgBanBtn}}</button>'
+        '</div></sc-if>'
+    )
+    i_stat = body.index('<div style="margin-top:44px', body.index('{{tx.k10}}'))
+    body = body[:i_stat] + tg_banner + body[i_stat:]
+
+    tg_section = (
+        '<section id="telegram" style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(242,244,241,.12)">'
+        '<h3 style="margin:0;font-family:\'Bricolage Grotesque\',sans-serif;font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px">'
+        '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg>'
+        'Telegram</h3>'
+        '<sc-if value="{{tgUnlinked}}" hint-placeholder-val="{{ false }}">'
+        '<p style="margin:10px 0 0;font-size:16px;line-height:1.55;color:rgba(242,244,241,.68);max-width:560px">{{tgDesc}}</p>'
+        '<div style="margin-top:18px"><button type="button" disabled="{{tgBusy}}" onClick="{{tgConnect}}" style="display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;border:0;background:#2AABEE;color:#04121C;font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{tgBtn}}</button></div>'
+        '</sc-if>'
+        '<sc-if value="{{tgWaiting}}" hint-placeholder-val="{{ false }}">'
+        '<div style="margin-top:14px;display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:16px;background:rgba(42,171,238,.08);border:1px solid rgba(42,171,238,.3)">'
+        '<span aria-hidden="true" style="margin-top:6px;flex:none;width:12px;height:12px;border-radius:50%;background:#2AABEE;box-shadow:0 0 0 6px rgba(42,171,238,.18)"></span>'
+        '<div style="min-width:0"><div style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:17px;font-weight:600">{{tgWaitTitle}}</div>'
+        '<div style="margin-top:4px;font-size:15px;line-height:1.5;color:rgba(242,244,241,.7)">{{tgWaitSub}}</div>'
+        '<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">'
+        '<a href="{{tgUrl}}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#2AABEE;color:#04121C;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;text-decoration:none">{{tgReopen}}</a>'
+        '<button type="button" onClick="{{tgCancel}}" style="height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:transparent;color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgCancelL}}</button>'
+        '</div></div></div>'
+        '</sc-if>'
+        '<sc-if value="{{tgLinked}}" hint-placeholder-val="{{ false }}">'
+        '<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">'
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px"><span style="color:#34D399">●</span><span>{{tgLinkedLbl}}</span><strong style="font-family:\'Bricolage Grotesque\',sans-serif">{{tgHandle}}</strong><span style="color:rgba(242,244,241,.5)">{{tgSince}}</span></div>'
+        '<button type="button" onClick="{{tgAskUnlink}}" style="height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55);background:transparent;color:#FCA5A5;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgUnlinkBtn}}</button>'
+        '</div>'
+        '<div style="margin-top:8px">'
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(242,244,241,.08)"><div><div style="font-size:18px">{{tgHatT}}</div><div style="margin-top:2px;font-size:15px;color:rgba(242,244,241,.55)">{{tgHatD}}</div></div><button type="button" role="switch" aria-checked="{{tgHatOn}}" aria-label="{{tgHatT}}" onClick="{{tgFlipHat}}" style="{{tgHatTrack}}"><span style="{{tgHatKnob}}"></span></button></div>'
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(242,244,241,.08)"><div><div style="font-size:18px">{{tgOnayT}}</div><div style="margin-top:2px;font-size:15px;color:rgba(242,244,241,.55)">{{tgOnayD}}</div></div><button type="button" role="switch" aria-checked="{{tgOnayOn}}" aria-label="{{tgOnayT}}" onClick="{{tgFlipOnay}}" style="{{tgOnayTrack}}"><span style="{{tgOnayKnob}}"></span></button></div>'
+        '</div>'
+        '<div style="margin-top:12px;font-size:14px;line-height:1.5;color:rgba(242,244,241,.52)">{{tgAlwaysNote}}</div>'
+        '</sc-if>'
+        '</section>'
+    )
+    tg_modal = (
+        '<sc-if value="{{tgConfirm}}" hint-placeholder-val="{{ false }}">'
+        '<div class="cm-back" style="position:fixed;inset:0;z-index:95;background:rgba(4,8,16,.72);display:flex;align-items:center;justify-content:center;padding:20px">'
+        '<div role="dialog" aria-modal="true" class="cm-card" style="width:100%;max-width:440px;padding:26px;border-radius:18px;background:#0F1B30;border:1px solid rgba(242,244,241,.14);color:#F2F4F1">'
+        '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:21px;font-weight:600">{{tgConfTitle}}</div>'
+        '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:rgba(242,244,241,.72)">{{tgConfBody}}</p>'
+        '<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">'
+        '<button type="button" disabled="{{tgBusy}}" onClick="{{tgDoUnlink}}" style="height:42px;padding:0 20px;border-radius:999px;border:0;background:#F87171;color:#2A0A0A;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgConfYes}}</button>'
+        '<button type="button" onClick="{{tgCloseUnlink}}" style="height:42px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:transparent;color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgCancelL}}</button>'
+        '</div></div></div></sc-if>'
+    )
     k = body.index('{{tx.k36}}')
     k = body.rindex('<section', 0, k)
-    body = body[:k] + '<p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
+    body = body[:k] + tg_section + '<p style="margin:24px 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p>' + body[k:]
+    i_toast = body.index('<sc-if value="{{toastOn}}"')
+    body = body[:i_toast] + tg_modal + body[i_toast:]
     extra = r"""
 class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    if (location.hash === '#telegram') this.setState({ tab: 'ayar' });
+    this._onVis = () => { if (!document.hidden && this.state.tgWait) this.checkTg(); };
+    document.addEventListener('visibilitychange', this._onVis);
+    window.addEventListener('focus', this._onVis);
     Erkam.onChange(async (a) => {
       if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       const p = a.profile || {};
-      this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
+      const wasWait = !!this.state.tgWait;
+      const nowLinked = !!p.telegram_id;
+      const patch = { me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } };
+      if (wasWait && nowLinked) {
+        this.stopTgPoll();
+        patch.tgWait = null;
+        this.toast(this.state.lang === 'en' ? 'Telegram connected!' : 'Telegram bağlandı!');
+      }
+      this.setState(patch);
       const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
       this.setState({ my: r.data || [] });
     });
+  }
+  componentWillUnmount() {
+    super.componentWillUnmount();
+    this.stopTgPoll();
+    if (this._onVis) {
+      document.removeEventListener('visibilitychange', this._onVis);
+      window.removeEventListener('focus', this._onVis);
+    }
+  }
+  stopTgPoll() {
+    clearInterval(this._tgTick); clearInterval(this._tgPoll);
+    this._tgTick = null; this._tgPoll = null;
+  }
+  async checkTg() {
+    try { await Erkam.refresh(); } catch (e) {}
+  }
+  async startTg() {
+    if (this.state.tgBusy) return;
+    this.setState({ tgBusy: true });
+    try {
+      const d = await Erkam.rpc('telegram_kod_olustur');
+      const url = 'https://t.me/' + (d.bot || 'ErkamImeceBot') + '?start=' + encodeURIComponent(d.kod);
+      const exp = new Date(d.bitis).getTime();
+      this.setState({ tgBusy: false, tgWait: { url, exp }, tgNow: Date.now() });
+      window.open(url, '_blank', 'noopener,noreferrer');
+      this.stopTgPoll();
+      this._tgTick = setInterval(() => {
+        const w = this.state.tgWait;
+        if (!w) { this.stopTgPoll(); return; }
+        if (Date.now() >= w.exp) { this.stopTgPoll(); this.setState({ tgWait: null }); return; }
+        this.setState({ tgNow: Date.now() });
+      }, 1000);
+      this._tgPoll = setInterval(() => this.checkTg(), 4000);
+    } catch (e) {
+      this.setState({ tgBusy: false });
+      this.toast(Erkam.msg(e));
+    }
+  }
+  async flipTg(key) {
+    const p = this.state.pr; if (!p) return;
+    const hat = key === 'hat' ? !(p.tg_hatirlatma !== false) : (p.tg_hatirlatma !== false);
+    const onay = key === 'onay' ? !(p.tg_onay !== false) : (p.tg_onay !== false);
+    this.setState({ pr: Object.assign({}, p, { tg_hatirlatma: hat, tg_onay: onay }) });
+    try {
+      await Erkam.rpc('telegram_ayar', { p_hatirlatma: hat, p_onay: onay });
+    } catch (e) {
+      this.setState({ pr: p });
+      this.toast(Erkam.msg(e));
+    }
+  }
+  async unlinkTg() {
+    if (this.state.tgBusy) return;
+    this.setState({ tgBusy: true });
+    try {
+      await Erkam.rpc('telegram_kaldir');
+      this.stopTgPoll();
+      const pr = Object.assign({}, this.state.pr || {}, { telegram_id: null, telegram_ad: null, telegram_bagli_at: null });
+      this.setState({ pr, tgBusy: false, tgConfirm: false, tgWait: null });
+      this.toast(this.state.lang === 'en' ? 'Telegram unlinked.' : 'Telegram bağlantısı kaldırıldı.');
+    } catch (e) {
+      this.setState({ tgBusy: false });
+      this.toast(Erkam.msg(e));
+    }
   }
   setState(p) {
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
@@ -347,6 +479,66 @@ class Page extends Component {
         day: d ? T('14 günün ' + d + '. günü', 'Day ' + d + ' of 14') : T('Henüz başlamadı', 'Not started yet'),
         held: T(m.kazanilan + ' puan kazandın', m.kazanilan + ' points earned') };
     });
+    // Telegram durumu ve metinleri
+    const linked = !!p.telegram_id;
+    const wait = !linked && s.tgWait && Date.now() < s.tgWait.exp ? s.tgWait : null;
+    const remSec = wait ? Math.max(0, Math.ceil((wait.exp - Date.now()) / 1000)) : 0;
+    const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+    const ss = String(remSec % 60).padStart(2, '0');
+    const sw = (on) => ({
+      track: 'position:relative;flex:none;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;transition:background .2s;background:' + (on ? '#10B981' : 'rgba(242,244,241,.18)'),
+      knob: 'position:absolute;top:3px;left:' + (on ? 25 : 3) + 'px;width:24px;height:24px;border-radius:50%;background:#F2F4F1;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.3)'
+    });
+    const hatOn = p.tg_hatirlatma !== false;
+    const onayOn = p.tg_onay !== false;
+    const hatSw = sw(hatOn), onaySw = sw(onayOn);
+    let sinceTxt = '';
+    if (p.telegram_bagli_at) {
+      try {
+        const dt = new Intl.DateTimeFormat(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.telegram_bagli_at));
+        sinceTxt = en ? '· since ' + dt : '· ' + dt + '’dan beri';
+      } catch (e) {}
+    }
+    v.tgBanner = !!(s.pr && !linked);
+    v.tgBanTxt = T('Hatırlatmaları kaçırma — kanıt ve puan bildirimlerini Telegram’dan al.', 'Don’t miss reminders — get proof & point alerts on Telegram.');
+    v.tgBanBtn = T('Telegram’a bağla →', 'Connect Telegram →');
+    v.goTelegram = () => { this.setState({ tab: 'ayar' }); setTimeout(() => { const el = document.getElementById('telegram'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); };
+    v.tgLinked = linked;
+    v.tgWaiting = !!wait;
+    v.tgUnlinked = !linked && !wait;
+    v.tgBusy = !!s.tgBusy;
+    v.tgDesc = T('Akşam hatırlatması, kanıt sonuçları, puan durumu, test başlıyor ve sıra geldi bildirimleri Telegram’dan gelsin. Telefon numaran bize gelmez; bağlantıyı istediğin an kaldırabilirsin.', 'Get the evening reminder, proof results, points updates, test-starting and your-turn alerts on Telegram. We never see your phone number; you can unlink any time.');
+    v.tgBtn = s.tgBusy ? T('Bağlantı hazırlanıyor…', 'Preparing link…') : T('Telegram’a bağla', 'Connect Telegram');
+    v.tgConnect = () => this.startTg();
+    v.tgUrl = wait ? wait.url : '#';
+    v.tgWaitTitle = T('Telegram’da “Başlat”a bas', 'Tap “Start” in Telegram');
+    v.tgWaitSub = T('Bağlantı tek kullanımlık ve 15 dakika geçerli · kalan ' + mm + ':' + ss + '. Bağlanınca bu sayfa kendiliğinden güncellenir.', 'The link is single-use and valid for 15 minutes · ' + mm + ':' + ss + ' left. This page updates automatically once linked.');
+    v.tgReopen = T('Telegram’ı yeniden aç', 'Open Telegram again');
+    v.tgCancelL = T('Vazgeç', 'Cancel');
+    v.tgCancel = () => { this.stopTgPoll(); this.setState({ tgWait: null }); };
+    v.tgLinkedLbl = T('Bağlı:', 'Linked:');
+    v.tgHandle = p.telegram_ad || ('#' + String(p.telegram_id || ''));
+    v.tgSince = sinceTxt;
+    v.tgUnlinkBtn = T('Bağlantıyı kaldır', 'Unlink');
+    v.tgAskUnlink = () => this.setState({ tgConfirm: true });
+    v.tgCloseUnlink = () => this.setState({ tgConfirm: false });
+    v.tgDoUnlink = () => this.unlinkTg();
+    v.tgConfirm = !!s.tgConfirm;
+    v.tgConfTitle = T('Telegram bağlantısı kaldırılsın mı?', 'Unlink Telegram?');
+    v.tgConfBody = T('Bot artık sana mesaj göndermez. E-postalar gelmeye devam eder. İstediğin zaman yeniden bağlayabilirsin.', 'The bot will stop messaging you. Emails keep coming. You can reconnect any time.');
+    v.tgConfYes = T('Kaldır', 'Unlink');
+    v.tgHatT = T('Akşam hatırlatması (20:00)', 'Evening reminder (20:00)');
+    v.tgHatD = T('O gün kanıt yüklemediysen', 'If you haven’t uploaded that day’s proof');
+    v.tgHatOn = hatOn ? 'true' : 'false';
+    v.tgHatTrack = hatSw.track; v.tgHatKnob = hatSw.knob;
+    v.tgFlipHat = () => this.flipTg('hat');
+    v.tgOnayT = T('Kanıt onaylandı, +1 puan', 'Proof approved, +1 point');
+    v.tgOnayD = T('Her onaylı günde kısa mesaj', 'A short message for each approved day');
+    v.tgOnayOn = onayOn ? 'true' : 'false';
+    v.tgOnayTrack = onaySw.track; v.tgOnayKnob = onaySw.knob;
+    v.tgFlipOnay = () => this.flipTg('onay');
+    v.tgAlwaysNote = T('Kanıt reddi, testten çıkarılma, test başlıyor/bitti ve sıra bildirimleri her zaman gelir.', 'Rejections, removals, test start/end and queue alerts always come through.');
+
     v.outL = T('Çıkış yap', 'Sign out');
     v.yon = !!(this.state.pr && this.state.pr.rol === 'yonetici');
     v.signOut = () => Erkam.signOut();
@@ -900,29 +1092,53 @@ def build_dev():
     for n, (tr, en) in enumerate(DT):
         for k in ('>' + tr + '<', '> ' + tr + '<'):
             if k in body: body = body.replace(k, k.replace(tr, '{{dt.d%d}}' % n)); break
-    # Telefon: kenar çubuğu üstte yatay şerit, içerik tek sütun
-    body = body.replace('<div style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', '<div class="duzen" style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', 1)
+    # TR/EN dil düğmesi (masaüstünde sağ üstte, mobilde sol menünün altında orantılı)
+    dil_hap = (
+        '<div role="group" aria-label="{{dilAria}}" style="display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,18,32,.06);box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)">'
+        '<button type="button" aria-pressed="{{trOn}}" onClick="{{setTr}}" style="height:28px;min-width:38px;padding:0 9px;border:0;border-radius:999px;font:700 12px \'Bricolage Grotesque\',sans-serif;cursor:pointer;{{trSt}}">TR</button>'
+        '<button type="button" aria-pressed="{{enOn}}" onClick="{{setEn}}" style="height:28px;min-width:38px;padding:0 9px;border:0;border-radius:999px;font:700 12px \'Bricolage Grotesque\',sans-serif;cursor:pointer;{{enSt}}">EN</button>'
+        '</div>'
+    )
+    dil_bar = '<div class="dil-desk" style="max-width:1380px;margin:0 auto 12px;display:flex;justify-content:flex-end">' + dil_hap + '</div>'
+    dil_mob = '<div class="dil-mob" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(10,18,32,.07);justify-content:center">' + dil_hap + '</div>'
+    # Telefon (B tasarımı): tek cam kart içinde solda orantılı dikey menü, sağda içerik yan yana
+    body = body.replace('<div style="box-sizing:border-box;min-height:1180px;padding:28px;', '<div class="dev-wrap" style="box-sizing:border-box;min-height:100vh;padding:20px 28px 28px;', 1)
+    body = body.replace('<div style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', dil_bar + '<div class="duzen" style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', 1)
     body = body.replace('<aside class="kart" style=', '<aside class="kart yan" style=', 1)
-    helmet = helmet.replace('</style>', '@media (max-width:820px){.duzen{grid-template-columns:minmax(0,1fr)!important}.yan{position:static!important;width:auto!important;flex-direction:row!important;flex-wrap:wrap;align-items:center}.yan>div:first-child{padding:0 6px!important}.yan>div:first-child button{display:none}.yan>div:last-child{display:none}}\n@media (max-width:560px){.duzen ~ *{}}\n</style>', 1)
+    body = body.replace('<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 14px">', '<div class="yan-bas" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 14px">', 1)
+    body = body.replace('<sc-for list="{{menu}}"', '<div class="yan-menu"><sc-for list="{{menu}}"', 1)
+    body = body.replace('</sc-for>\n  <sc-if value="{{acik}}"', '</sc-for></div>' + dil_mob + '\n  <sc-if value="{{acik}}"', 1)
+    helmet = helmet.replace('</style>', '.yan-menu{display:flex;flex-direction:column;gap:6px}\n@media (max-width:820px){.dev-wrap{padding:12px!important;min-height:100vh}.dil-desk{display:none!important}.dil-mob{display:flex!important;margin-top:auto!important;padding-top:12px!important}.duzen{grid-template-columns:132px minmax(0,1fr)!important;gap:0!important;min-height:calc(100vh - 24px);background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 1px 0 rgba(10,18,32,.05),0 18px 40px -24px rgba(10,18,32,.25);overflow:hidden;align-items:stretch}.yan{position:static!important;width:auto!important;align-self:stretch!important;flex-direction:column!important;padding:14px 8px!important;gap:6px!important;background:rgba(10,18,32,.028)!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;border-right:1px solid rgba(10,18,32,.07)}.yan-bas{padding:2px 4px 10px!important;border-bottom:1px solid rgba(10,18,32,.07);margin-bottom:4px}.yan-bas>span{font-size:16px!important;gap:7px!important}.yan-bas img{width:26px!important;height:26px!important;border-radius:8px!important}.yan-bas>button{display:none!important}.yan>div:last-child{display:none}.yan-menu{gap:3px!important}.yan-menu>button{width:100%!important;min-height:38px!important;padding:0 8px!important;gap:7px!important;font-size:13px!important;border-radius:10px!important;white-space:nowrap}.yan-menu>button>span:first-child{width:16px!important;font-size:14px!important}.bos-kart{background:transparent!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;padding:22px 16px 24px!important;min-width:0;justify-content:flex-start}.bos-kart h1{font-size:21px!important;line-height:1.2!important}.bos-kart p{font-size:14.5px!important;line-height:1.55!important}.bos-kart a{min-height:42px!important;padding:0 16px!important;font-size:14px!important}.dolu-main{padding:14px 12px!important;gap:14px!important;min-width:0}}\n</style>', 1)
     # Bölümlere kimlik (menüden kaydırma)
     body = body.replace('<section class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">\n      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px \'Bricolage Grotesque\',sans-serif">Onayını',
                         '<section id="kanitlar" class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">\n      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px \'Bricolage Grotesque\',sans-serif">Onayını', 1)
     body = body.replace('<sc-for list="{{kuyruk}}"', '<sc-if value="{{kuyrukYok}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:rgba(10,18,32,.6)">Bekleyen kanıt yok. Temiz kanıtları yapay zekâ kendisi onaylıyor.</p></sc-if><sc-for list="{{kuyruk}}"', 1)
     body = body.replace('</div></sc-for>\n    </section>\n  </div>\n</main>', '</div></sc-for><sc-if value="{{kuyrukFazla}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:rgba(10,18,32,.6)">{{kuyrukFazla}}</p></sc-if>\n    </section>\n  </div>\n</main>', 1)
-    # Boş durum
-    m = body.index('<main style=')
-    body = body[:m] + '<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}"><main class="kart" style="padding:40px;display:flex;flex-direction:column;gap:14px;align-items:flex-start"><h1 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif">{{bosBaslik}}</h1><p style="margin:0;font-size:17px;line-height:1.6;color:rgba(10,18,32,.7)">{{bosMetin}}</p><a href="{{bosLink}}" class="btn" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0A1220;color:#F2F4F1;font:600 15px \'Bricolage Grotesque\',sans-serif;text-decoration:none">{{bosDugme}}</a></main></sc-if><sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">' + body[m:]
+    # Boş durum + dolu main sınıfı
+    body = body.replace('<main style=', '<main class="dolu-main" style=', 1)
+    m = body.index('<main class="dolu-main" style=')
+    body = body[:m] + '<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}"><main class="kart bos-kart" style="padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px;align-items:flex-start"><h1 style="margin:0;font:700 clamp(26px,4vw,30px) \'Bricolage Grotesque\',sans-serif">{{bosBaslik}}</h1><p style="margin:0;font-size:17px;line-height:1.6;color:rgba(10,18,32,.7)">{{bosMetin}}</p><a href="{{bosLink}}" class="btn" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0A1220;color:#F2F4F1;font:600 15px \'Bricolage Grotesque\',sans-serif;text-decoration:none">{{bosDugme}}</a></main></sc-if><sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">' + body[m:]
     e = body.index('</main>', body.index('<sc-if value="{{dolu}}"')) + len('</main>')
     body = body[:e] + '</sc-if>' + body[e:]
     extra = r"""
 class Page extends Component {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
-    try { const l = localStorage.getItem('erkam-lang'); this.setState({ lang: l === 'en' || l === 'tr' ? l : (/^tr\\b/i.test(navigator.language || '') ? 'tr' : 'en') }); } catch (e) {}
+    let lang = 'tr';
+    try { const l = localStorage.getItem('erkam-lang'); lang = l === 'en' || l === 'tr' ? l : (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en'); } catch (e) {}
+    document.documentElement.lang = lang;
+    this.setState({ lang });
     Erkam.onChange((a) => {
       if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
     });
+  }
+  setState(p) {
+    if (p && (p.lang === 'tr' || p.lang === 'en')) {
+      try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {}
+      document.documentElement.lang = p.lang;
+    }
+    return super.setState(p);
   }
   async yukle() {
     try {
@@ -938,6 +1154,11 @@ class Page extends Component {
     const v = super.renderVals();
     const S = this.state, D = S.veri || [], pr = S.pr || {};
     const EN = S.lang === 'en', T = (a, b) => (EN ? b : a);
+    v.dilAria = T('Dil', 'Language');
+    v.trOn = EN ? 'false' : 'true'; v.enOn = EN ? 'true' : 'false';
+    v.setTr = () => this.setState({ lang: 'tr' }); v.setEn = () => this.setState({ lang: 'en' });
+    v.trSt = EN ? 'background:transparent;color:rgba(10,18,32,.68)' : 'background:#0A1220;color:#F2F4F1';
+    v.enSt = EN ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:rgba(10,18,32,.68)';
     v.dt = {}; ["Daily proofs", "12 main testers · Google’s minimum as dashed line", "Ready to apply to Google?", "Tester × day", "Proofs awaiting your review", "Auto-approved if you don’t review within 24 hours", "Approve", "Reject", "Your İmece points", "ready", "approved", "pending", "missing", "No pending proofs. AI approves clean proofs on its own.", "· Developer panel"].forEach((e, i) => { v.dt['d' + i] = EN ? e : ["Günlük kanıt", "12 asıl testçi · Google sınırı kesikli çizgi", "Google’a başvuruya hazır mısın?", "Testçi × gün", "Onayını bekleyen kanıtlar", "24 saat içinde bakmazsan kendiliğinden onaylanır", "Onayla", "Reddet", "İmece puanın", "hazır", "onaylı", "bekliyor", "eksik", "Bekleyen kanıt yok. Temiz kanıtları yapay zekâ kendisi onaylıyor.", "· Geliştirici paneli"][i]; });
     const puan = pr.puan || 0;
     v.puan = (puan > 0 ? '+' : '') + puan; v.puanAlt = puan < 0 ? T('Borcun her onaylı günle kapanıyor', 'Your debt shrinks with every approved day') : T('Başkalarını test ettikçe artar', 'Grows as you test others');
@@ -946,13 +1167,18 @@ class Page extends Component {
     v.bosMetin = S.hata || T('Uygulamanı İmece’ye ekle; 15 testçi dolunca 14 günlük test başlar ve bu panel dolmaya başlar.', 'Add your app to İmece; when 15 testers join, the 14-day test starts and this panel fills up.');
     v.bosLink = 'imece.html'; v.bosDugme = T('Uygulamanı ekle', 'Add your app');
     const TS = D[Math.min(S.s || 0, Math.max(0, D.length - 1))];
+    const bekleyen0 = TS ? TS.kanitlar.filter((k) => k.durum === 'bekliyor') : [];
+    // Menü boş durumda da seçilen dilde ve gerçek öğelerle görünür
+    v.menu = [['▦', T('Genel bakış', 'Overview'), '', 'top'], ['✓', T('Kanıtlar', 'Proofs'), bekleyen0.length ? String(bekleyen0.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', T('Hesabım', 'My account'), '', 'hesap.html']]
+      .map((m, i) => ({ i: m[0], l: m[1], rozet: m[2], st: i === (S.m || 0) ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:#0A1220',
+        git: () => { if (m[3].endsWith('.html')) location.href = m[3]; else { this.setState({ m: i }); const el = document.getElementById(m[3]); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
     v.sekmeler = D.map((t, i) => ({ l: t.ad, git: () => this.setState({ s: i }),
       st: t === TS ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' }));
     if (!TS) { v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = T('Geliştirici paneli', 'Developer panel'); return v; }
     const gun = TS.gun || 0, U = TS.uyeler, K = TS.kanitlar;
     const aktif = U.filter((u) => u.durum === 'aktif' || u.durum === 'bitirdi').length, yedek = U.filter((u) => u.durum === 'yedek').length;
     const onayli = K.filter((k) => k.durum === 'onay' || k.durum === 'oto_onay');
-    const bekleyen = K.filter((k) => k.durum === 'bekliyor');
+    const bekleyen = bekleyen0;
     const bugun = K.filter((k) => k.gun === gun).length;
     const gb = U.filter((u) => u.geri_bildirim).length;
     const DUR = { kayit: T('kayıt açık', 'sign-ups open'), suruyor: T(gun + '. gün', 'day ' + gun), durdu: T('durdu', 'paused'), bitti: T('tamamlandı', 'completed'), kapandi: T('kapandı', 'closed') };
@@ -976,7 +1202,7 @@ class Page extends Component {
     v.gunler = Array.from({ length: 14 }, (_, i) => ({ x: X(i), l: String(i + 1), c: i + 1 === gun ? '#047857' : 'rgba(10,18,32,.45)', w: i + 1 === gun ? '700' : '400' }));
     // Hazırlık halkası: testçi, gün, geri bildirim eşit ağırlıkta
     const oran = (Math.min(aktif, 12) / 12 + Math.min(TS.durum === 'bitti' ? 14 : Math.max(0, gun - 1), 14) / 14 + Math.min(gb, 12) / 12) / 3;
-    v.yuzde = '%' + Math.round(oran * 100); v.halka = (2 * Math.PI * 58 * oran).toFixed(1) + ' 400';
+    v.yuzde = EN ? Math.round(oran * 100) + '%' : '%' + Math.round(oran * 100); v.halka = (2 * Math.PI * 58 * oran).toFixed(1) + ' 400';
     v.sartlar = [{ l: T('12+ testçi', '12+ testers'), v: aktif + (aktif >= 12 ? ' ✓' : ''), c: aktif >= 12 ? 'color:#047857' : 'color:#B45309' },
       { l: T('14 gün kesintisiz', '14 days in a row'), v: (TS.durum === 'bitti' ? 14 : gun) + ' / 14', c: TS.durum === 'bitti' ? 'color:#047857' : 'color:#B45309' },
       { l: T('Geri bildirim', 'Feedback'), v: gb + ' / 12', c: gb >= 12 ? 'color:#047857' : 'color:rgba(10,18,32,.5)' }];
@@ -994,9 +1220,6 @@ class Page extends Component {
         kalan: kal > 0 ? kal + T(' saat kaldı', 'h left') : T('birazdan kendiliğinden onaylanır', 'will be auto-approved soon'), img: (S.url || {})[k.dosya] || '',
         onay: () => this.karar(k.id, true), red: () => this.karar(k.id, false) }; });
     v.kuyrukYok = !bekleyen.length;
-    v.menu = [['▦', T('Genel bakış', 'Overview'), '', 'top'], ['✓', T('Kanıtlar', 'Proofs'), bekleyen.length ? String(bekleyen.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', T('Hesabım', 'My account'), '', 'hesap.html']]
-      .map((m, i) => ({ i: m[0], l: m[1], rozet: m[2], st: i === (S.m || 0) ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:#0A1220',
-        git: () => { if (m[3].endsWith('.html')) location.href = m[3]; else { this.setState({ m: i }); const el = document.getElementById(m[3]); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
     return v;
   }
 }
