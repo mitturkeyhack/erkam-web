@@ -155,7 +155,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   pg_cron 'imece-itiraz-sure' 48 saat → 'yonetici'. Haklı → _kanit_onayla (+1); oy uyumu güven +2/-1. Kıdemli terfi: test 'bitirdi' + güven>=80. Storage politikası _itiraz_gorsel.
   Site: itiraz.html (build_itiraz + src/itiraz_page.js; sol testçi, sağ kıdemli), Hesabım'da "İtirazlar" düğmesi, yönetim panelinde "Karar bekleyen itirazlar" kartı. Sahte veriyle Playwright temiz.
   YAPILDI (2026-12-15 13:00): eposta_gonder v3 deploy (kanit_red → /itiraz.html, geliştirici e-postaları → /gelistirici.html); gunluk_rapor v4 panel bağlantısı yonetim.html.
-  giris.html + gelistirici.html TR/EN (localStorage erkam-lang; sağ üstte TR/EN düğmesi girişte). itiraz.html hâlâ yalnız TR.
+  giris.html + gelistirici.html + itiraz.html TR/EN (localStorage erkam-lang). itiraz: çizimden sonra metin çevirisi (IT_EN sözlüğü; mini.js artık her çizimden sonra componentDidUpdate çağırır).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,

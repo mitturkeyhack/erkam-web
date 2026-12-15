@@ -148,6 +148,7 @@
       var tmp = root.cloneNode(false);
       tmp.innerHTML = html;
       morph(root, tmp);
+      if (c.componentDidUpdate) c.componentDidUpdate();
     };
     function handle(type) {
       root.addEventListener(type, function (e) {

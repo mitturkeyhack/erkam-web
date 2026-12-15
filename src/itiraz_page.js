@@ -1,3 +1,37 @@
+const IT_EN = {
+  'İmece': 'İmece', '· İtirazlarım': '· My appeals',
+  'İtiraz edilecek kanıtın yok. Onaylanmayan bir kanıt olursa burada görünür; 3 gün içinde itiraz edebilirsin.': 'No proofs to appeal. If a proof is rejected it shows up here; you can appeal within 3 days.',
+  'Onaylanmadı': 'Not approved', 'Gerekçe:': 'Reason:', 'Neden haksız?': 'Why is it wrong?', '(kısa yaz)': '(keep it short)',
+  'İtiraz et': 'Appeal', 'Görüntü ekle': 'Add image', 'Testte en fazla 2 itiraz hakkın var.': 'You can appeal at most twice per test.',
+  'Karar: 2 aynı oyla': 'Decision: 2 matching votes',
+  'Kimin ne oy verdiğini görmezsin. 48 saatte 3 oy toplanmazsa yönetici karar verir. Haklı çıkarsan gün onaylanır ve +1 puan alırsın.': 'You won’t see who voted what. If 3 votes aren’t in within 48 hours, an admin decides. If you’re right, the day is approved and you get +1 point.',
+  'Kıdemli üye · İtirazlar': 'Senior member · Appeals',
+  'Oylama kıdemli üyelere açık. Bir testi baştan sona bitirip güvenin 80 ve üstündeyse kendiliğinden kıdemli olursun.': 'Voting is open to senior members. Finish a test from start to end with trust 80+ and you become senior automatically.',
+  'oyunu bekliyor': 'awaiting your vote', 'çoğunlukla aynı oy': 'mostly matching votes', 'güven puanın': 'your trust points',
+  'güven puanın (oylardan)': 'your trust points (from votes)', 'Kanıt': 'Proof', 'Örnek ekran': 'Example screen',
+  '✓ Testçi haklı': '✓ Tester is right', '✕ Ret doğru': '✕ Rejection is right',
+  'Testçinin ve geliştiricinin adı gizli. Kendi uygulamanın ya da kendi testinin itirazları sana gelmez. Çoğunlukla aynı oyu veren kıdemlilerin güveni artar.': 'Tester and developer names are hidden. Appeals for your own app or test never reach you. Seniors who mostly vote with the majority gain trust.',
+  'Şu an oyunu bekleyen itiraz yok.': 'No appeals waiting for your vote right now.',
+  'Görüntü okunamadı.': 'Couldn’t read the image.', 'Neden haksız olduğunu kısaca yaz (en az 5 harf).': 'Briefly write why it’s wrong (at least 5 letters).',
+  'İtirazın alındı. Kıdemli üyeler 48 saat içinde karar verecek.': 'Appeal received. Senior members will decide within 48 hours.',
+  'Oyun kaydedildi. Teşekkürler!': 'Vote saved. Thanks!', 'Geliştirici ya da yönetici onaylamadı.': 'The developer or an admin didn’t approve it.',
+  'Yeni görüntü eklendi ✓': 'New image added ✓', 'İstersen yeni bir ekran görüntüsü de ekleyebilirsin.': 'You can also add a new screenshot.',
+  'Oylanıyor': 'Voting', 'Yöneticide': 'With admin', 'Haklı bulundun ✓': 'You were right ✓', 'İtirazın oylanıyor': 'Your appeal is being voted on',
+  'Testçi · Testlerim': 'Tester · My tests', 'Hesabım': 'My account'
+};
+function itCevir() {
+  let l = null; try { l = localStorage.getItem('erkam-lang'); } catch (e) {}
+  if (l !== 'en' && !(l == null && !/^tr\b/i.test(navigator.language || ''))) return;
+  document.documentElement.lang = 'en';
+  const w = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    const t = n.nodeValue.trim(); if (!t) continue;
+    if (IT_EN[t]) n.nodeValue = n.nodeValue.replace(t, IT_EN[t]);
+    else { const m = t.match(/^(.*) · (\d+)\. gün$/); if (m) n.nodeValue = m[1] + ' · day ' + m[2];
+      const k = t.match(/^(\d+) \/ 3 kıdemli oy verdi$/); if (k) n.nodeValue = k[1] + ' / 3 seniors voted'; }
+  }
+  document.querySelectorAll('textarea[placeholder]').forEach((e) => { if (/^Örn:/.test(e.placeholder)) e.placeholder = 'E.g. it was the app’s settings screen, the menu looks different.'; });
+}
 async function kucult(file) {
   const bmp = await createImageBitmap(file);
   const r = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
@@ -8,9 +42,10 @@ async function kucult(file) {
   return blob;
 }
 class Page extends Component {
+  componentDidUpdate() { itCevir(); }
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
-    this._ek = {};
+    this._ek = {}; setTimeout(itCevir, 0);
     Erkam.onChange((a) => {
       if (!a.user) { location.replace('giris.html?sonra=itiraz.html'); return; }
       this.setState({ me: a.user }); this.yukle();
