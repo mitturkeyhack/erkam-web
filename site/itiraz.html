@@ -243,7 +243,7 @@ class Page extends Component {
     v.kuyrukYok = v.kidemli && !K.length;
     v.sekme = [];
     v.itirazlar = K.map((x) => ({ uyg: x.uygulama, gun: x.gun, ret: x.ret || 'belirtilmedi', not: x.aciklama, kalan: x.kalan_saat + ' saat kaldı',
-      img: U[x.dosya] || '', ornekImg: U[x.ornek] || '',
+      img: U[x.dosya] || '', ornekImg: U[x.ornek] || Erkam.vitrinUrl(x.ornek) || '',
       hakli: () => this.oy(x.id, true), haksiz: () => this.oy(x.id, false),
       hSt: 'background:#D1FAE5;color:#065F46', rSt: 'background:#fff;color:#991B1B;border:1px solid #F87171' }));
     return v;
