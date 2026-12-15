@@ -12,6 +12,23 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
+## >>> YAPILACAKLAR (2026-12-15 18:25, Claude incelemesi — kullanıcı onayladı, SIRAYLA) <<<
+Antigravity işleri (023–027, Telegram, logo, vitrin medyası, 1 GB temizlik) incelendi: kritik sorun YOK. Sırayla yapılacak:
+1. DEPOLAMA KOTASI KORUMASI: 'vitrin' kovasında yükleme yalnız <uid>/simge/ ve <uid>/ornek/ altına; kişi başına en fazla 10 dosya
+   (storage.objects insert politikasında kendi klasöründeki dosya sayısı < 10). Kötüye kullanımla 1 GB dolmasın.
+2. YETİM DOSYA TEMİZLİĞİ: gunluk_rapor 07:00'de hiçbir apps.simge / apps.ornek_gorseller satırına bağlı olmayan, 2 günden eski 'vitrin' dosyalarını silsin
+   (yalnız service_role RPC: vitrin_yetim_dosyalar()). Ayrıca 'kanitlar' kovasında proofs/apps'a bağlı olmayan eski dosyalar (2 yetim kanıt dosyası var).
+3. 'vitrin oku: herkese açık' SELECT politikasını kaldır (kova public; görseller /object/public/ ile zaten açılır; politika listelemeye ve uid görünmesine izin veriyor).
+   Kaldırdıktan sonra vitrin/Testlerim/Geliştirici/Hesabım/itiraz'da logo ve ekranların hâlâ göründüğünü kontrol et (Erkam.vitrinUrl public URL kullanmalı).
+4. Süren testte (kayit/suruyor/durdu) geliştirici kendi örnek ekranlarını ve simgesini SİLEMESİN / ÜZERİNE YAZAMASIN (vitrin sil/güncelle politikasına test durumu şartı).
+5. Kalanlar: sahiplik_kontrol SSRF filtresi (127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 0.0.0.0, ::1, fc00::/7, fe80::/10; redirect:'manual' + her yönlendirmeyi tekrar kontrol);
+   Supabase panelinden sa_test ve ornek_yukle_gecici fonksiyonlarını sil (kullanıcı yapar ya da API); gerçek Turnstile ile e-posta girişi telefondan denensin.
+6. GELİŞTİRİCİ PANELİ YENİDEN TASARIM (kullanıcı isteği): şu anki hâli yeterince profesyonel değil. "Sanki ayrı bir uygulamadaymış gibi" olmalı:
+   kendi kabuğu (Erkam Geliştirici / Erkam Console gibi ayrı kimlik), masaüstünde sabit sol kenar çubuğu + üst çubuk (uygulama seçici, dil, profil), telefonda alt sekme çubuğu
+   (Genel · Kanıtlar · Testçiler · Analitik · Ayarlar), ana siteden farklı ama Erkam renkleriyle (#0A1220 lacivert, #10B981 yeşil) koyu/açık tema, cam kartlar, akıcı geçişler.
+   İçerik: özet kartları, günlük kanıt grafiği, Google'a hazır halkası, testçi×gün ısı haritası, onay kuyruğu, testçiler listesi, geri bildirimler, ayarlar (uygulama bilgisi/logo/örnek ekranlar).
+   ÖNCE Claude Design canvas'ta (artifact 24e689aa-b8f6-46dd-a36a-24caac8f2934) masaüstü + telefon tasarımı → KULLANICI ONAYI → kod. dataviz kurallarına uy.
+
 ## >>> DEVİR NOTU (2026-12-15 17:50) — BURADAN BAŞLA <<<
 Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu logo, Vitrin ekran görüntüleri ve 1 GB kota/otomatik temizlik** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
 
