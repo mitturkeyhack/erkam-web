@@ -153,6 +153,7 @@ class Page extends Component {
   vitrinTik() { clearTimeout(this._vt); this._vt = setTimeout(() => { this.setState({ vi: ((this.state.vi || 0) + 1) % 4 }); this.vitrinTik(); }, 6000); }
   vitrinGit(k) { this.setState({ vi: (k + 4) % 4 }); this.vitrinTik(); }
   setState(p) {
+    if (p && p.loginOpen === true) { location.href = 'giris.html'; return; }
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
     if (p && p.ck === 'no') { try { localStorage.setItem('erkam-cerez', JSON.stringify(p.ckPref || this.state.ckPref)); } catch (e) {} }
     return super.setState(p);
@@ -282,7 +283,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.user) { location.replace('giris.html'); return; }
       const p = a.profile || {};
       this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
       const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
@@ -491,13 +492,13 @@ class Page extends Component {
     v.joinGroup = () => { window.open('https://groups.google.com/g/erkam-imece', '_blank', 'noopener'); this.setState({ g: 'ok' }); };
     v.kNext = () => {
       const ks = S.kstep;
-      if (ks === 3) { location.href = 'index.html?giris=1'; return; }
+      if (ks === 3) { location.href = 'giris.html'; return; }
       return super.renderVals().kNext();
     };
     // Teste katıl
     const ap = COMM[S.dr - 6];
     v.join = () => {
-      if (!S.user) { location.href = 'index.html?giris=1'; return; }
+      if (!S.user) { location.href = 'giris.html'; return; }
       if (!S.consent) { this.setState({ consentWarn: true }); return; }
       if (!ap) return;
       Erkam.rpc('teste_katil', { p_test: ap.id })
@@ -707,7 +708,7 @@ def build_admin():
       '<input id="y-sifre2" class="fld" type="password" autocomplete="new-password" minlength="10" required style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(10,18,32,.2); font-size: 16px"></label></sc-if>'
       '<button type="button" class="btn" onClick="{{gonder}}" disabled="{{kMesgul}}" style="min-height: 48px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 16px \'Bricolage Grotesque\', sans-serif; cursor: pointer">{{kDugme}}</button></sc-if>'
       '<sc-if value="{{kHata}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 15px">{{kHata}}</p></sc-if>'
-      '<sc-if value="{{kHesap}}" hint-placeholder-val="{{ false }}"><a href="index.html?giris=1" style="font-size: 15px; color: #047857">Erkam Sosyal hesabıyla giriş yap</a></sc-if>'
+      '<sc-if value="{{kHesap}}" hint-placeholder-val="{{ false }}"><a href="giris.html" style="font-size: 15px; color: #047857">Erkam Sosyal hesabıyla giriş yap</a></sc-if>'
       '</div></div></sc-if>')
     cih = ('<section aria-labelledby="c-title" style="display: flex; flex-direction: column; gap: 20px">'
       '<p style="margin: 0; font-family: \'Bricolage Grotesque\', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Güvenlik</p>'
@@ -871,7 +872,7 @@ class Page extends Component {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
     Erkam.onChange((a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.user) { location.replace('giris.html'); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
     });
   }
@@ -955,6 +956,38 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
     page('gelistirici.html', 'Geliştirici paneli — Erkam İmece', 'İmece testinin günlük kanıtları ve analitiği.', helmet, body, script, extra, pre=AUTH)
 
 
+def build_login():
+    helmet, body, script = split(SRC / 'GirisYeni.dc.html')
+    body = body.replace('<div style="position:relative;width:min(100%,1000px);height:600px;', '<div class="kartg" style="position:relative;width:min(100%,1000px);height:600px;', 1)
+    body = body.replace('min-height:760px;display:flex;align-items:center;justify-content:center;padding:40px;', 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,40px);', 1)
+    g1 = body.index('Google ile devam et</button>')
+    b1 = body.rindex('<button type="button" class="btn"', 0, g1)
+    body = body[:b1] + '<button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}"' + body[b1 + len('<button type="button" class="btn"'):]
+    body = body.replace('<input class="alan" placeholder="e-posta adresin">', '<input id="gm1" class="alan" type="email" autocomplete="email" placeholder="e-posta adresin">', 1)
+    body = body.replace('<input class="alan" placeholder="e-posta adresin">', '<input id="gm2" class="alan" type="email" autocomplete="email" placeholder="e-posta adresin">', 1)
+    B = '<button type="button" class="btn" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);'
+    body = body.replace(B, B.replace('class="btn"', 'class="btn" onClick="{{bag1}}" disabled="{{mesgul}}"'), 1)
+    body = body.replace(B, B.replace('class="btn"', 'class="btn" onClick="{{bag2}}" disabled="{{mesgul}}"'), 1)
+    G = '<button type="button" class="btn" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;'
+    body = body.replace(G, G.replace('class="btn"', 'class="btn" onClick="{{google}}" disabled="{{mesgul}}"'), 1)
+    body = body.replace('Kullanım koşullarını ve KVKK metnini', '<a href="yasal.html#kosul" style="color:inherit">Kullanım koşullarını</a> ve <a href="yasal.html#kvkk" style="color:inherit">KVKK metnini</a>', 1)
+    kutu = '<sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>'
+    for etiket in ['Giriş bağlantısı gönder</button>', 'Hesabımı aç</button>']:
+        k = body.index(etiket) + len(etiket); body = body[:k] + kutu + body[k:]
+    helmet = helmet.replace('</style>', CSS_GIRIS + '</style>', 1)
+    extra = (ROOT / 'src' / 'giris_page.js').read_text(encoding='utf-8')
+    page('giris.html', 'Giriş — Erkam', 'Erkam İmece’ye Google ya da e-posta ile gir.', helmet, body, script, extra, pre=AUTH)
+
+CSS_GIRIS = """
+@media (max-width:760px){
+ .kartg{height:auto!important;display:flex;flex-direction:column}
+ .akis,.top{display:none!important}
+ .pano{order:-1;position:static!important;width:auto!important;padding:28px 24px!important;background:linear-gradient(135deg,#10B981,#047857 55%,#064E3B);transform:none!important;transition:none!important}
+ .pano.kapali,.form.kapali{display:none!important}
+ .form{position:static!important;width:auto!important;transform:none!important;padding:24px!important;transition:none!important}
+}
+"""
+
 def build_waitlist():
     helmet, body, script = split(SRC / 'ImeceSira.dc.html')
     i = body.index('<section aria-labelledby="l-title"'); j = body.index('</section>', i) + len('</section>')
@@ -986,7 +1019,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.user) { location.replace('giris.html'); return; }
       try { const d = (await Erkam.rpc('kayit_durumu'))[0] || {}; if (!d.bekleme) { location.replace('imece.html'); return; } this.setState({ d }); } catch (e) {}
     });
   }
@@ -1030,6 +1063,7 @@ def main():
     build_admin()
     build_waitlist()
     build_dev()
+    build_login()
     print('Site hazır:', OUT)
 
 

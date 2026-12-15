@@ -167,7 +167,7 @@ class Page extends Component {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
     Erkam.onChange((a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.user) { location.replace('giris.html'); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
     });
   }

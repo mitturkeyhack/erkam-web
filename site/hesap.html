@@ -239,7 +239,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      if (!a.user) { location.replace('giris.html'); return; }
       const p = a.profile || {};
       this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
       const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);

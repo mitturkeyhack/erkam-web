@@ -140,7 +140,9 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
 - YAPILDI (2026-12-15 12:10): Tasarımlar ONAYLANDI: GelistiriciPanel.dc.html (yorum "güzel") + GirisYeni.dc.html (akışkan giriş, "onay verdim").
   017 UYGULANDI gelistirici_paneli() (kendi testleri: üyeler ilk ad + durum, kanıtlar). site/gelistirici.html (build_dev, noindex): özet kartları, günlük kanıt çizgi grafiği (yüklenen kanıt, 12 sınır çizgisi),
   Google'a hazır halkası (testçi/gün/geri bildirim), testçi×gün ısı haritası, ONAY KUYRUĞU (kanit_karar; imzalı görsel), telefonda kenar çubuğu üstte. Bağlantılar: Hesabım + İmece "Benim uygulamalarım".
-  Sahte veriyle Playwright: hata yok. GirisYeni henüz siteye UYGULANMADI (sıradaki: ana sayfadaki giriş penceresi yerine).
+  Sahte veriyle Playwright: hata yok.
+  GİRİŞ: site/giris.html (build_login + src/giris_page.js) GirisYeni'den; Google + e-posta bağlantısı, giriş yapmışsa hesap.html'e (ya da ?sonra=x.html). Tüm 'index.html?giris=1' → giris.html;
+  ana sayfadaki eski giriş penceresi açılmak yerine giris.html'e gider. Telefonda yeşil başlık üstte, kayma kapalı. Masaüstü+telefon Playwright temiz.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
