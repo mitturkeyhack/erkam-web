@@ -21,9 +21,19 @@
     cur.user = u;
     if (changed || !cur.ready) {
       // Supabase önerisi: bu geri çağrıda doğrudan await yapma
-      setTimeout(async function () { await loadProfile(); cur.ready = true; emit(); if (u) cihaz(); }, 0);
+      setTimeout(async function () { await loadProfile(); cur.ready = true; emit(); if (u) { cihaz(); dil(); } }, 0);
     }
   });
+
+  // E-posta dili: sitede seçilen TR/EN, yoksa ilk girişte tarayıcı dili (Türkçe değilse İngilizce)
+  function dil() {
+    var p = cur.profile; if (!p) return;
+    var secim = null; try { secim = localStorage.getItem('erkam-lang'); } catch (e) {}
+    var istenen = secim === 'tr' || secim === 'en' ? secim : (!p.dil_secildi ? (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en') : null);
+    if (istenen && (istenen !== p.dil || !p.dil_secildi)) sb.rpc('profil_dil', { p_dil: istenen }).then(function () { p.dil = istenen; p.dil_secildi = true; }, function () {});
+  }
+  // Sitede dil değişince (TR/EN düğmesi) profile de yaz
+  try { var _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { _set.apply(this, arguments); if (k === 'erkam-lang' && cur.user) setTimeout(dil, 0); }; } catch (e) {}
 
   // Hile kontrolü için tarayıcıya rastgele bir kimlik (kişisel bilgi içermez). Sunucu yalnız özetini saklar; kimseyi engellemez.
   function cihaz() {

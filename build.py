@@ -958,8 +958,10 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
 
 def build_login():
     helmet, body, script = split(SRC / 'GirisYeni.dc.html')
-    body = body.replace('<div style="position:relative;width:min(100%,1000px);height:600px;', '<div class="kartg" style="position:relative;width:min(100%,1000px);height:600px;', 1)
-    body = body.replace('min-height:760px;display:flex;align-items:center;justify-content:center;padding:40px;', 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,40px);', 1)
+    a0 = '<div style="position:relative;width:100%;min-height:100%;height:auto;flex:1;'
+    assert a0 in body
+    body = body.replace(a0, '<div class="kartg" style="position:relative;width:100%;height:100vh;min-height:560px;flex:1;', 1)
+    body = body.replace('min-height:760px;display:flex;padding:0;', 'min-height:100vh;display:flex;padding:0;', 1)
     g1 = body.index('Google ile devam et</button>')
     b1 = body.rindex('<button type="button" class="btn"', 0, g1)
     body = body[:b1] + '<button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}"' + body[b1 + len('<button type="button" class="btn"'):]

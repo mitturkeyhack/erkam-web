@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
   const pass = Deno.env.get("SMTP_PASS");
   if (!pass) return Response.json({ hata: "SMTP_PASS yok" });
 
-  const { data: is } = await sb.from("eposta_kuyrugu").select("id,uye,tur,veri,deneme").eq("durum", "bekliyor").order("id").limit(25);
+  const { data: is } = await sb.from("eposta_kuyrugu").select("id,uye,tur,veri,deneme").eq("durum", "bekliyor").lt("created_at", new Date(Date.now() - 60_000).toISOString()).order("id").limit(25); // 1 dk bekle: ilk girişte dil profile yazılsın
   if (!is?.length) return Response.json({ gonderilen: 0 });
   const c = new SMTPClient({ connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: GONDEREN, password: pass } } });
   let n = 0;
@@ -105,7 +105,7 @@ Deno.serve(async (req) => {
     if (!sab || !to || to.endsWith(".invalid") || (p?.hatirlatma === false && e.tur !== "hos_geldin")) {
       await sb.from("eposta_kuyrugu").update({ durum: "atlandi" }).eq("id", e.id); continue;
     }
-    const l: 0 | 1 = (p?.dil ?? "tr") === "tr" ? 0 : 1;
+    const l: 0 | 1 = (p?.dil ?? "en") === "tr" ? 0 : 1;
     const t = sab(e.veri ?? {});
     try {
       await c.send({ from: `Erkam İmece <${GONDEREN}>`, to, subject: t.subj[l], content: duz(t, l), html: html(t, l) });

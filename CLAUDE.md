@@ -147,6 +147,10 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Site key 0x4AAAAAAGwkqILIKXhvULoL (giris_page.js). Secret Supabase Auth > Attack Protection > CAPTCHA (Turnstile) — KULLANICI YAPIŞTIRDI, KAYDEDİLDİ (12:10). E-postayla giriş denemesi henüz yapılmadı.
   'Prevent use of leaked passwords' KAPALI kalır (Pro özelliği; sitede şifre yok, gerek yok). Ana sayfadaki eski e-posta giriş kutusu captcha göndermez (giriş butonları zaten giris.html'e gider). erkam.js magic(email, captcha) captchaToken gönderir.
   CSP: script/frame/connect-src challenges.cloudflare.com. Google OAuth captcha'dan etkilenmez.
+- YAPILDI (12:25): Giriş sayfası TAM EKRAN (kart yok, 100vh; toplar kart yüzdesine göre konumlanır; formlar geniş ekranda ortalı). Canvas GirisYeni de güncellendi.
+  E-POSTA DİLİ: 018 UYGULANDI profiles.dil varsayılan 'en' + dil_secildi; profil_dil(p_dil) RPC. erkam.js: girişte sitede seçili TR/EN (localStorage erkam-lang) ya da ilk girişte
+  tarayıcı dili (tr → tr, diğerleri en) profile yazılır; site dil düğmesi değişince profil de güncellenir. eposta_gonder v2: kuyruğu 1 dk bekletir (ilk girişte dil yazılsın), dil yoksa İngilizce.
+  Mevcut 2 hesap Türkçe kaldı (dil_secildi=true).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
