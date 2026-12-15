@@ -233,7 +233,7 @@ class Page extends Component {
       ekDurum: this._ek && this._ek[p.id] ? 'Yeni görüntü eklendi ✓' : 'İstersen yeni bir ekran görüntüsü de ekleyebilirsin.',
       gonder: () => this.gonder(p), ekle: () => { this._ekFor = p.id; document.getElementById('ek-dosya').click(); } }));
     const DUR = { oylaniyor: ['Oylanıyor', 'background:#FEF3C7;color:#92400E'], yonetici: ['Yöneticide', 'background:#E0E7FF;color:#3730A3'], hakli: ['Haklı bulundun ✓', 'background:#D1FAE5;color:#065F46'], haksiz: ['Ret onaylandı', 'background:#FEE2E2;color:#991B1B'] };
-    v.benim = (S.benim || []).map((b) => { const d = DUR[b.durum] || [b.durum, ''];
+    v.benim = (Array.isArray(S.benim) ? S.benim : []).map((b) => { const d = DUR[b.durum] || [b.durum, ''];
       return { baslik: b.uygulama + ' · ' + b.gun + '. gün', etiket: b.durum === 'oylaniyor' ? b.kalan_saat + ' saat kaldı' : d[0], etiketSt: d[1], oy: b.oy,
         nokta: [0, 1, 2].map((k) => k < b.oy ? 'background:#10B981' : 'background:#E6EBE6') }; });
     const oz = S.oz || {};

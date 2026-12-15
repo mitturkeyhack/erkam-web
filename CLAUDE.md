@@ -12,6 +12,22 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
+## >>> DEVİR NOTU (2026-12-15 13:15) — BURADAN BAŞLA <<<
+Durum: Faz 1 BİTTİ ve CANLI (main = faz1, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince faz1 → main birleştir (kullanıcı yayın izni verdi).
+Mobil kontrol (375px, tüm sayfalar) yapıldı: yatay taşma yok (Hesabım puan kartı düğmeleri alt satıra kayacak şekilde düzeltildi).
+Canlıda gerçek veri: 3 hesap (erkamsocialmedya=yonetici, Sadullah Google, 1 eski deneme e-posta hesabı), Erkam uygulaması + testi 'kayit' (1 üye Sadullah), puanlar 0.
+Gizli değerler: system_settings (cron_anahtar, tuz) artık YALNIZ sunucu okur — istemciden okunmaz; Edge Function secrets: SMTP_PASS, GEMINI_API_KEY, GOOGLE_SA_JSON.
+Cron işleri: imece-gunluk (00:30), imece-oto-onay (saatlik), imece-gunluk-rapor (07:00), imece-eposta (2 dk), imece-kanit-tekrar (5 dk), imece-itiraz-sure, imece-cihaz-temizle, yonetici-oturum-temizle.
+
+SIRADAKİ İŞLER (sırayla):
+1. TELEGRAM BOTU (Faz 3/2): BotFather'dan bot (kullanıcı token'ı Supabase secret TELEGRAM_TOKEN olarak koyar). Öneri: Edge Function `telegram` (webhook, verify_jwt false,
+   gizli yol/secret_token başlığı), profiles.telegram_id + bağlama kodu (Hesabım'da "Telegram'a bağla" → t.me/<bot>?start=<kod>), bildirimler: notifications tablosundan
+   (test başladı, günlük kanıt hatırlatması 20:00, kanıt reddedildi, sıra geldi). eposta_kuyrugu gibi `telegram_kuyrugu` + pg_cron. Komutlar: /durum /puan /bugun. Önce tasarım/metin onayı.
+2. INSTAGRAM (@erkam.app): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
+3. Kalan küçükler: sahiplik_kontrol SSRF filtresi; _kayit_sirasi kilit; Supabase panelinden sa_test + ornek_yukle_gecici fonksiyonlarını sil; 2 yetim Storage dosyası;
+   indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde).
+Not: Gemini zaman zaman 503 (yoğun) — kanit_kontrol yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
+
 ## Kararlar
 - Film stüdyosu ve Taslak kaldırıldı; site = "Uygulama atölyesi". Kredi sistemi kaldırıldı. Sadece İmece puanı var (satılmaz, paraya çevrilmez).
 - Sitede ödeme yok. Ücretli iş olursa yazılı sözleşme + havale (%50 başta, kalan teslimde), 2 düzeltme turu.
