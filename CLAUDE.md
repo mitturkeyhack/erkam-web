@@ -29,7 +29,17 @@ Antigravity işleri (023–027, Telegram, logo, vitrin medyası, 1 GB temizlik) 
    İçerik: özet kartları, günlük kanıt grafiği, Google'a hazır halkası, testçi×gün ısı haritası, onay kuyruğu, testçiler listesi, geri bildirimler, ayarlar (uygulama bilgisi/logo/örnek ekranlar).
    ÖNCE Claude Design canvas'ta (artifact 24e689aa-b8f6-46dd-a36a-24caac8f2934) masaüstü + telefon tasarımı → KULLANICI ONAYI → kod. dataviz kurallarına uy.
 
-## >>> YAYIN (2026-12-15 19:45): main = faz1, HER ŞEY CANLI (Erkam Console dahil) <<<
+## >>> TELEGRAM BOTU 3 YENİ ÖZELLİK (2026-12-15 20:10, CANLI) <<<
+- 030 UYGULANDI: profiles.tg_gelistirici; telegram_bekleyen_kanit (çok testli testçinin fotoğrafı seçim için 30 dk bekler);
+  tg_kanit_gonder / tg_bugun_testler / tg_kanit_karar / _tg_ogle_uyari (yalnız service_role); tetikleyici tg_gelistirici_kanit (ai_at ilk dolunca + bekliyor → sahibe 'gelistirici_kanit');
+  pg_cron 'imece-telegram-ogle' 09:00 UTC = 12:00 TR.
+- telegram v3 (+ kanit.ts, imagescript ile JPEG ≤290 KB + 8x8 aHash + sha256): testçi bota FOTOĞRAF atar → kanıt (açıklama = günlük soru cevabı); birden çok test varsa düğmeyle seçer.
+  Callback'ler: kt:<test>, kk:o|r:<proof> (geliştirici onay/ret, mesaj başlığına sonuç yazılır), mute/unmute:gelistirici. /yardim ve /bugun'a fotoğraf ipucu.
+- telegram_gonder v2: 'gelistirici_kanit' (sendPhoto + imzalı URL, gönderim anında kanıt hâlâ bekliyor mu kontrol — Gemini onaylamışsa atlar), 'kacirma_uyari' (2 gün kaçıran + bugün yok).
+- Deneme (geri alındı): bugün testleri, öğlen uyarısı kuyruğa 1, kanıt eklendi, aynı gün 2. kanıt 'zaten_var', testçi kendi kanıtına karar 'yetkisiz'. Canlı kod = repo (bayt bayt karşılaştırıldı).
+  Gerçek fotoğrafla uçtan uca deneme, ilk test başlayınca yapılmalı.
+
+## >>> YAYIN (2026-12-15 19:45)## >>> YAYIN (2026-12-15 19:45): main = faz1, HER ŞEY CANLI (Erkam Console dahil) <<<
 - İmece ekran görüntüleri: ışık kutusu parmakla kaydırılır (scroll-snap .lb-iz, noktalar, oklar, ←/→/Esc), şerit 148px + mıknatıslı kaydırma. Canlıda Erkam'ın 3 ekranıyla 375/1440 denendi.
 - Telegram botu kontrol: kurulum ucu 9/9 ok, webhook bağlı, bekleyen güncelleme 0, imece-telegram cron başarılı.
 - Kayıt sınırı 20 (şu an 3 aktif hesap) → Telegram duyurusunda ilk 17 kişi girer, gerisi sira.html'de bekler; yonetim.html'den artırılır.
