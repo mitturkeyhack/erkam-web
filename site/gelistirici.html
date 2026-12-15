@@ -168,7 +168,7 @@ class Page extends Component {
     if (super.componentDidMount) super.componentDidMount();
     try { const l = localStorage.getItem('erkam-lang'); this.setState({ lang: l === 'en' || l === 'tr' ? l : (/^tr\\b/i.test(navigator.language || '') ? 'tr' : 'en') }); } catch (e) {}
     Erkam.onChange((a) => {
-      if (!a.user) { location.replace('giris.html'); return; }
+      if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
     });
   }

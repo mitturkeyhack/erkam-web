@@ -82,7 +82,7 @@ class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     Erkam.onChange(async (a) => {
-      if (!a.user) { location.replace('giris.html'); return; }
+      if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       try { const d = (await Erkam.rpc('kayit_durumu'))[0] || {}; if (!d.bekleme) { location.replace('imece.html'); return; } this.setState({ d }); } catch (e) {}
     });
   }

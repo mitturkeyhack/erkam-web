@@ -965,13 +965,13 @@ class Page extends Component {
     v.joinGroup = () => { window.open('https://groups.google.com/g/erkam-imece', '_blank', 'noopener'); this.setState({ g: 'ok' }); };
     v.kNext = () => {
       const ks = S.kstep;
-      if (ks === 3) { location.href = 'giris.html'; return; }
+      if (ks === 3) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
       return super.renderVals().kNext();
     };
     // Teste katıl
     const ap = COMM[S.dr - 6];
     v.join = () => {
-      if (!S.user) { location.href = 'giris.html'; return; }
+      if (!S.user) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
       if (!S.consent) { this.setState({ consentWarn: true }); return; }
       if (!ap) return;
       Erkam.rpc('teste_katil', { p_test: ap.id })

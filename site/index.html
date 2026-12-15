@@ -743,7 +743,7 @@ class Page extends Component {
   vitrinTik() { clearTimeout(this._vt); this._vt = setTimeout(() => { this.setState({ vi: ((this.state.vi || 0) + 1) % 4 }); this.vitrinTik(); }, 6000); }
   vitrinGit(k) { this.setState({ vi: (k + 4) % 4 }); this.vitrinTik(); }
   setState(p) {
-    if (p && p.loginOpen === true) { location.href = 'giris.html'; return; }
+    if (p && p.loginOpen === true) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
     if (p && p.ck === 'no') { try { localStorage.setItem('erkam-cerez', JSON.stringify(p.ckPref || this.state.ckPref)); } catch (e) {} }
     return super.setState(p);
