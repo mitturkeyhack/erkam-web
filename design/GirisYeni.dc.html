@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Giriş — akışkan geçiş</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.btn{cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.dalga{transition:left .9s cubic-bezier(.7,0,.2,1)}
+.yuz{transition:opacity .4s .35s, transform .6s .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes sal{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion: reduce){.dalga,.yuz{transition:none}}
+</style>
+</helmet>
+<div style="box-sizing:border-box;min-height:760px;display:flex;align-items:center;justify-content:center;padding:40px;background:radial-gradient(70% 70% at 20% 10%,#0F3B33,#070D18 70%);font-family:'Source Serif 4',Georgia,serif;color:#0A1220">
+<div style="position:relative;width:min(100%,980px);height:600px;border-radius:30px;overflow:hidden;background:#FFFFFF;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)">
+
+  <!-- Formlar (arkada, beyaz zemin) -->
+  <div class="yuz" style="position:absolute;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 56px;opacity:{{gOp}};transform:translateX({{gX}})">
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Giriş yap</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Google ile tek dokunuş ya da e-postana bağlantı.</p>
+    <button type="button" class="btn" style="min-height:50px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><b style="color:#4285F4">G</b> Google ile devam et</button>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,18,32,.5)"><span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span>ya da<span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span></div>
+    <input placeholder="e-posta adresin" style="min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(10,18,32,.18);font-size:16px">
+    <button type="button" class="btn" style="min-height:50px;border-radius:14px;border:0;background:#059669;color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif">Giriş bağlantısı gönder</button>
+  </div>
+  <div class="yuz" style="position:absolute;top:0;bottom:0;left:0;width:50%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 56px;opacity:{{kOp}};transform:translateX({{kX}})">
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Hesap oluştur</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Ücretsiz. Şifre yok; Google ya da e-posta yeter.</p>
+    <input placeholder="Adın" style="min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(10,18,32,.18);font-size:16px">
+    <input placeholder="e-posta adresin" style="min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(10,18,32,.18);font-size:16px">
+    <button type="button" class="btn" style="min-height:50px;border-radius:14px;border:0;background:#059669;color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif">Hesabımı aç</button>
+    <span style="font-size:13px;color:rgba(10,18,32,.55)">Devam ederek Kullanım koşullarını ve KVKK metnini kabul edersin.</span>
+  </div>
+
+  <!-- Akışkan yeşil katman -->
+  <div class="dalga" style="position:absolute;top:0;bottom:0;left:{{dL}};width:58%;pointer-events:none">
+    <svg viewBox="0 0 580 600" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+      <defs><linearGradient id="yesil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset=".55" stop-color="#047857"/><stop offset="1" stop-color="#0A3D33"/></linearGradient></defs>
+      <path d="{{yol}}" fill="url(#yesil)" style="transition:d .9s cubic-bezier(.7,0,.2,1)"/>
+    </svg>
+    <span style="position:absolute;width:170px;height:170px;border-radius:50%;left:{{kure}};bottom:70px;background:radial-gradient(circle at 30% 30%,#A7F3D0,#10B981 45%,#065F46);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:sal 6s ease-in-out infinite;transition:left .9s cubic-bezier(.7,0,.2,1)"></span>
+    <span style="position:absolute;width:70px;height:70px;border-radius:50%;left:{{kure2}};top:60px;background:radial-gradient(circle at 30% 30%,#FDE68A,#F0C060 50%,#B45309);animation:sal 7s ease-in-out infinite reverse;transition:left .9s cubic-bezier(.7,0,.2,1)"></span>
+    <div style="position:absolute;top:0;bottom:0;{{yaziYer}};width:72%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 48px;color:#fff;pointer-events:auto">
+      <span style="display:flex;align-items:center;gap:10px;font:700 20px 'Bricolage Grotesque',sans-serif"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.2)"></span>erkam</span>
+      <h1 style="margin:0;font:800 40px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">{{baslik}}</h1>
+      <p style="margin:0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.85)">{{alt}}</p>
+      <button type="button" class="btn" onClick="{{degis}}" style="align-self:flex-start;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:transparent;color:#fff;font:600 15px 'Bricolage Grotesque',sans-serif">{{dugme}}</button>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kayit: false }; }
+  renderVals() {
+    const k = this.state.kayit;
+    // Yeşil katman girişte solda (sağ kenarı dalgalı), kayıtta sağda (sol kenarı dalgalı)
+    const sol = 'M0 0 H440 C560 120 380 260 500 360 C600 450 470 540 520 600 H0 Z';
+    const sag = 'M580 0 H140 C20 120 200 260 80 360 C-20 450 110 540 60 600 H580 Z';
+    return {
+      dL: k ? '42%' : '0%', yol: k ? sag : sol,
+      kure: k ? '62%' : '8%', kure2: k ? '20%' : '70%', yaziYer: k ? 'right:0' : 'left:0',
+      baslik: k ? 'Tekrar hoş geldin' : 'İmece’ye katıl',
+      alt: k ? 'Zaten hesabın var mı? Testlerin ve puanın seni bekliyor.' : 'Uygulamanı 12 gerçek testçiyle 14 günde Google Play’e hazırla. Ücretsiz.',
+      dugme: k ? 'Giriş yap' : 'Hesap oluştur',
+      degis: () => this.setState({ kayit: !k }),
+      gOp: k ? '0' : '1', gX: k ? '40px' : '0', kOp: k ? '1' : '0', kX: k ? '0' : '-40px'
+    };
+  }
+}
+</script>
+</body>
+</html>
