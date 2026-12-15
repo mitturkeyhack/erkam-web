@@ -271,7 +271,7 @@ def build_account():
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)', '<button type="button" onClick="{{askDelete}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)')
     # Yönetim paneli düğmesi puan kartının altında (yalnız yönetici)
     i7 = body.index('{{tx.k7}}</a>') + len('{{tx.k7}}</a>')
-    body = body[:i7] + '<sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
+    body = body[:i7] + '<a href="gelistirici.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);color:#F2F4F1;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Geliştirici paneli</a><sc-if value="{{yon}}" hint-placeholder-val="{{ false }}"><a href="yonetim.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:15px;text-decoration:none">Yönetim paneli</a></sc-if>' + body[i7:]
     # Çıkış düğmesi profil bölümüne
     sub('<h3 ', '<h3 ', 1)
     k = body.index('{{tx.k36}}')
@@ -642,6 +642,8 @@ class Page extends Component {
 }
 ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
 """
+    assert '{{tx.k100}}</h2>' in body
+    body = body.replace('{{tx.k100}}</h2>', '{{tx.k100}}</h2><a href="gelistirici.html" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#10B981;color:#04261A;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:600;font-size:14px;text-decoration:none">Geliştirici paneli →</a>', 1)
     page('imece.html', 'Erkam İmece — Android kapalı test topluluğu',
          'Google Play kapalı testi için 15 testçiyi imeceyle bul. Başkasının uygulamasını test et, puan kazan; kendi uygulamanı 14 günlük teste çıkar.',
          helmet, body, script, extra, pre=AUTH)
@@ -832,6 +834,127 @@ ErkamMount(document.getElementById('app'), document.getElementById('tpl').textCo
     page(ADMIN, 'Yönetim — Erkam', 'Erkam İmece yönetim.', helmet, body, script, extra, pre=AUTH)
 
 
+def build_dev():
+    helmet, body, script = split(SRC / 'GelistiriciPanel.dc.html')
+    rep = [
+        ('Hesap Defteri · 9. gün', '{{baslik}}'),
+        ('<div style="font:700 30px \'Bricolage Grotesque\',sans-serif;color:#F0D080">-187</div>', '<div style="font:700 30px \'Bricolage Grotesque\',sans-serif;color:#F0D080">{{puan}}</div>'),
+        ('Borcun her onaylı günle kapanıyor', '{{puanAlt}}'),
+        ('font-weight="700" fill="#0A1220">%64</text>', 'font-weight="700" fill="#0A1220">{{yuzde}}</text>'),
+        ('aria-label="Google başvurusuna hazırlık yüzde 64"', 'aria-label="Google başvurusuna hazırlık {{yuzde}}"'),
+        ('<span style="width:54px;aspect-ratio:9/16;flex:none;border-radius:8px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span>',
+         '<a href="{{k.img}}" target="_blank" rel="noopener" style="width:54px;aspect-ratio:9/16;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(170deg,#1E3A5F,#0A1220);display:block"><sc-if value="{{k.img}}" hint-placeholder-val="{{ false }}"><img src="{{k.img}}" alt="Kanıt ekran görüntüsü" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></a>'),
+        ('<button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#10B981;', '<button type="button" class="btn" onClick="{{k.onay}}" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#10B981;'),
+        ('<button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #F87171;', '<button type="button" class="btn" onClick="{{k.red}}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #F87171;'),
+        ('<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857">Geliştirici paneli</p>',
+         '<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857"><a href="index.html" style="color:inherit">Erkam</a> · <a href="imece.html" style="color:inherit">İmece</a> · Geliştirici paneli</p>'),
+    ]
+    for a, b in rep:
+        assert a in body, a[:60]
+        body = body.replace(a, b, 1)
+    # Telefon: kenar çubuğu üstte yatay şerit, içerik tek sütun
+    body = body.replace('<div style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', '<div class="duzen" style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', 1)
+    body = body.replace('<aside class="kart" style=', '<aside class="kart yan" style=', 1)
+    helmet = helmet.replace('</style>', '@media (max-width:820px){.duzen{grid-template-columns:minmax(0,1fr)!important}.yan{position:static!important;width:auto!important;flex-direction:row!important;flex-wrap:wrap;align-items:center}.yan>div:first-child{padding:0 6px!important}.yan>div:first-child button{display:none}.yan>div:last-child{display:none}}\n@media (max-width:560px){.duzen ~ *{}}\n</style>', 1)
+    # Bölümlere kimlik (menüden kaydırma)
+    body = body.replace('<section class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">\n      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px \'Bricolage Grotesque\',sans-serif">Onayını',
+                        '<section id="kanitlar" class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">\n      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px \'Bricolage Grotesque\',sans-serif">Onayını', 1)
+    body = body.replace('<sc-for list="{{kuyruk}}"', '<sc-if value="{{kuyrukYok}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:rgba(10,18,32,.6)">Bekleyen kanıt yok. Temiz kanıtları yapay zekâ kendisi onaylıyor.</p></sc-if><sc-for list="{{kuyruk}}"', 1)
+    body = body.replace('</div></sc-for>\n    </section>\n  </div>\n</main>', '</div></sc-for><sc-if value="{{kuyrukFazla}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:rgba(10,18,32,.6)">{{kuyrukFazla}}</p></sc-if>\n    </section>\n  </div>\n</main>', 1)
+    # Boş durum
+    m = body.index('<main style=')
+    body = body[:m] + '<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}"><main class="kart" style="padding:40px;display:flex;flex-direction:column;gap:14px;align-items:flex-start"><h1 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif">{{bosBaslik}}</h1><p style="margin:0;font-size:17px;line-height:1.6;color:rgba(10,18,32,.7)">{{bosMetin}}</p><a href="{{bosLink}}" class="btn" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0A1220;color:#F2F4F1;font:600 15px \'Bricolage Grotesque\',sans-serif;text-decoration:none">{{bosDugme}}</a></main></sc-if><sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">' + body[m:]
+    e = body.index('</main>', body.index('<sc-if value="{{dolu}}"')) + len('</main>')
+    body = body[:e] + '</sc-if>' + body[e:]
+    extra = r"""
+class Page extends Component {
+  componentDidMount() {
+    if (super.componentDidMount) super.componentDidMount();
+    Erkam.onChange((a) => {
+      if (!a.user) { location.replace('index.html?giris=1'); return; }
+      this.setState({ pr: a.profile || {} }); this.yukle();
+    });
+  }
+  async yukle() {
+    try {
+      const d = await Erkam.rpc('gelistirici_paneli');
+      const yol = []; d.forEach((t) => t.kanitlar.forEach((k) => { if (k.durum === 'bekliyor' && k.dosya) yol.push(k.dosya); }));
+      const url = {};
+      if (yol.length) { const r = await Erkam.sb.storage.from('kanitlar').createSignedUrls(yol, 3600); (r.data || []).forEach((u) => { url[u.path] = u.signedUrl; }); }
+      this.setState({ veri: d, url, yuklendi: true });
+    } catch (e) { this.setState({ hata: Erkam.msg(e), yuklendi: true, veri: [] }); }
+  }
+  karar(id, onay) { Erkam.rpc('kanit_karar', { p_proof: id, p_onay: onay }).then(() => this.yukle()).catch((e) => alert(Erkam.msg(e))); }
+  renderVals() {
+    const v = super.renderVals();
+    const S = this.state, D = S.veri || [], pr = S.pr || {};
+    const puan = pr.puan || 0;
+    v.puan = (puan > 0 ? '+' : '') + puan; v.puanAlt = puan < 0 ? 'Borcun her onaylı günle kapanıyor' : 'Başkalarını test ettikçe artar';
+    v.bos = !!S.yuklendi && !D.length; v.dolu = !v.bos;
+    v.bosBaslik = S.hata ? 'Bir sorun oldu' : 'Henüz uygulaman yok';
+    v.bosMetin = S.hata || 'Uygulamanı İmece’ye ekle; 15 testçi dolunca 14 günlük test başlar ve bu panel dolmaya başlar.';
+    v.bosLink = 'imece.html'; v.bosDugme = 'Uygulamanı ekle';
+    const T = D[Math.min(S.s || 0, Math.max(0, D.length - 1))];
+    v.sekmeler = D.map((t, i) => ({ l: t.ad, git: () => this.setState({ s: i }),
+      st: t === T ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' }));
+    if (!T) { v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = 'Geliştirici paneli'; return v; }
+    const gun = T.gun || 0, U = T.uyeler, K = T.kanitlar;
+    const aktif = U.filter((u) => u.durum === 'aktif' || u.durum === 'bitirdi').length, yedek = U.filter((u) => u.durum === 'yedek').length;
+    const onayli = K.filter((k) => k.durum === 'onay' || k.durum === 'oto_onay');
+    const bekleyen = K.filter((k) => k.durum === 'bekliyor');
+    const bugun = K.filter((k) => k.gun === gun).length;
+    const gb = U.filter((u) => u.geri_bildirim).length;
+    const DUR = { kayit: 'kayıt açık', suruyor: gun + '. gün', durdu: 'durdu', bitti: 'tamamlandı', kapandi: 'kapandı' };
+    v.baslik = T.ad + ' · ' + (DUR[T.durum] || T.durum);
+    const yesil = 'background:#D1FAE5;color:#065F46', sari = 'background:#FEF3C7;color:#92400E', kirmizi = 'background:#FEE2E2;color:#991B1B';
+    v.ozet = T.durum === 'kayit' ? [
+      { l: 'Kayıtlı testçi', v: U.length + '/15', d: '15 gerekli', ds: U.length >= 15 ? yesil : sari, alt: 'Dolunca test herkes için aynı gün başlar' },
+      { l: 'Sahiplik', v: T.sahiplik ? '✓' : '…', d: T.sahiplik ? 'onaylı' : 'bekliyor', ds: T.sahiplik ? yesil : sari, alt: T.sahiplik ? 'Uygulaman vitrinde' : 'Doğrulanınca vitrine çıkar' }]
+    : [
+      { l: 'Aktif testçi', v: String(aktif), d: '12 gerekli', ds: aktif >= 12 ? yesil : kirmizi, alt: yedek + ' yedek hazırda' },
+      { l: 'Bugünkü kanıt', v: bugun + '/' + aktif, d: '%' + (aktif ? Math.round(bugun / aktif * 100) : 0), ds: bugun >= aktif ? yesil : sari, alt: gun + '. gün' },
+      { l: 'Onaylı kanıt', v: String(onayli.length), d: 'toplam', ds: yesil, alt: 'Yapay zekâ ' + onayli.filter((k) => k.durum === 'oto_onay').length + ' tanesini kendisi onayladı' },
+      { l: 'Bekleyen onay', v: String(bekleyen.length), d: '24 saat', ds: bekleyen.length ? kirmizi : yesil, alt: 'Sen bakmazsan kendiliğinden geçer' }];
+    // Günlük onaylı kanıt grafiği
+    const g = Math.max(1, gun), veri = Array.from({ length: g }, (_, i) => K.filter((k) => k.gun === i + 1 && k.durum !== 'red').length);
+    const X = (i) => 40 + i * 39, ust = Math.max(15, ...veri), Y = (n) => 190 - n / ust * 170;
+    v.izgara = [0, Math.round(ust / 3), Math.round(ust * 2 / 3), ust].map((n) => ({ y: Y(n), ty: Y(n) + 4, l: String(n) })); v.sinirY = Y(12);
+    v.cizgi = veri.map((n, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(n)).join(' ');
+    v.alan = v.cizgi + ' L' + X(veri.length - 1) + ' 190 L' + X(0) + ' 190 Z';
+    v.noktalar = gun ? veri.map((n, i) => ({ x: X(i), y: Y(n), r: i === veri.length - 1 ? 6 : 4, t: (i + 1) + '. gün: ' + n + ' kanıt' })) : [];
+    v.gunler = Array.from({ length: 14 }, (_, i) => ({ x: X(i), l: String(i + 1), c: i + 1 === gun ? '#047857' : 'rgba(10,18,32,.45)', w: i + 1 === gun ? '700' : '400' }));
+    // Hazırlık halkası: testçi, gün, geri bildirim eşit ağırlıkta
+    const oran = (Math.min(aktif, 12) / 12 + Math.min(T.durum === 'bitti' ? 14 : Math.max(0, gun - 1), 14) / 14 + Math.min(gb, 12) / 12) / 3;
+    v.yuzde = '%' + Math.round(oran * 100); v.halka = (2 * Math.PI * 58 * oran).toFixed(1) + ' 400';
+    v.sartlar = [{ l: '12+ testçi', v: aktif + (aktif >= 12 ? ' ✓' : ''), c: aktif >= 12 ? 'color:#047857' : 'color:#B45309' },
+      { l: '14 gün kesintisiz', v: (T.durum === 'bitti' ? 14 : gun) + ' / 14', c: T.durum === 'bitti' ? 'color:#047857' : 'color:#B45309' },
+      { l: 'Geri bildirim', v: gb + ' / 12', c: gb >= 12 ? 'color:#047857' : 'color:rgba(10,18,32,.5)' }];
+    // Testçi × gün ısı haritası
+    const RK = { o: 'background:#10B981', b: 'background:#F0C060', e: 'background:#F87171', g: 'background:#E6EBE6' };
+    v.isi = U.filter((u) => u.durum !== 'kayitli').map((u) => ({ ad: u.ad, h: Array.from({ length: 14 }, (_, d) => {
+      const k = K.find((x) => x.uye === u.uye && x.gun === d + 1);
+      const tur = !k ? (d + 1 < gun && u.durum !== 'yedek' ? 'e' : 'g') : (k.durum === 'onay' || k.durum === 'oto_onay') ? 'o' : k.durum === 'bekliyor' ? 'b' : 'e';
+      return { st: RK[tur], t: u.ad + ' · ' + (d + 1) + '. gün · ' + { o: 'onaylı', b: 'bekliyor', e: 'eksik', g: 'henüz değil' }[tur] }; }) }));
+    // Onay kuyruğu
+    const ad = (id) => (U.find((u) => u.uye === id) || {}).ad || 'Testçi';
+    v.kuyrukFazla = bekleyen.length > 6 ? '+' + (bekleyen.length - 6) + ' kanıt daha; önce bunlara bak.' : '';
+    v.kuyruk = bekleyen.slice(0, 6).map((k) => { const kal = 24 - Math.floor((Date.now() - new Date(k.zaman)) / 36e5);
+      return { ad: ad(k.uye), gun: k.gun, not: k.neden ? 'Yapay zekâ: ' + k.neden : 'Yapay zekâ henüz bakmadı ya da emin olamadı',
+        kalan: kal > 0 ? kal + ' saat kaldı' : 'birazdan kendiliğinden onaylanır', img: (S.url || {})[k.dosya] || '',
+        onay: () => this.karar(k.id, true), red: () => this.karar(k.id, false) }; });
+    v.kuyrukYok = !bekleyen.length;
+    v.menu = [['▦', 'Genel bakış', '', 'top'], ['✓', 'Kanıtlar', bekleyen.length ? String(bekleyen.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', 'Hesabım', '', 'hesap.html']]
+      .map((m, i) => ({ i: m[0], l: m[1], rozet: m[2], st: i === (S.m || 0) ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:#0A1220',
+        git: () => { if (m[3].endsWith('.html')) location.href = m[3]; else { this.setState({ m: i }); const el = document.getElementById(m[3]); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+"""
+    helmet = '<meta name="robots" content="noindex, nofollow">\n' + helmet
+    page('gelistirici.html', 'Geliştirici paneli — Erkam İmece', 'İmece testinin günlük kanıtları ve analitiği.', helmet, body, script, extra, pre=AUTH)
+
+
 def build_waitlist():
     helmet, body, script = split(SRC / 'ImeceSira.dc.html')
     i = body.index('<section aria-labelledby="l-title"'); j = body.index('</section>', i) + len('</section>')
@@ -906,6 +1029,7 @@ def main():
     build_imece()
     build_admin()
     build_waitlist()
+    build_dev()
     print('Site hazır:', OUT)
 
 

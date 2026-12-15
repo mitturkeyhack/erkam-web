@@ -137,6 +137,10 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   kanit_red; cikarildin) + pg_cron 'imece-eposta' 2 dk → Edge Function eposta_gonder (Gmail SMTP, HTML + düz metin, dil profiles.dil tr/en, hatirlatma=false ise hos_geldin dışı atlanır,
   .invalid adresler atlanır, 3 denemede 'hata'). Deneme e-postası (test_basladi_gelistirici) erkamsocialmedya'ya GÖNDERİLDİ. Butonlar SITE_URL (varsayılan canlı adres) → alan adı gelince secret SITE_URL.
   YAPILACAK: gunluk_rapor içindeki PANEL bağlantısı eski panel-ef5d… → yonetim.html yapılmalı.
+- YAPILDI (2026-12-15 12:10): Tasarımlar ONAYLANDI: GelistiriciPanel.dc.html (yorum "güzel") + GirisYeni.dc.html (akışkan giriş, "onay verdim").
+  017 UYGULANDI gelistirici_paneli() (kendi testleri: üyeler ilk ad + durum, kanıtlar). site/gelistirici.html (build_dev, noindex): özet kartları, günlük kanıt çizgi grafiği (yüklenen kanıt, 12 sınır çizgisi),
+  Google'a hazır halkası (testçi/gün/geri bildirim), testçi×gün ısı haritası, ONAY KUYRUĞU (kanit_karar; imzalı görsel), telefonda kenar çubuğu üstte. Bağlantılar: Hesabım + İmece "Benim uygulamalarım".
+  Sahte veriyle Playwright: hata yok. GirisYeni henüz siteye UYGULANMADI (sıradaki: ana sayfadaki giriş penceresi yerine).
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
