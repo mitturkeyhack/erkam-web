@@ -29,7 +29,13 @@ Antigravity işleri (023–027, Telegram, logo, vitrin medyası, 1 GB temizlik) 
    İçerik: özet kartları, günlük kanıt grafiği, Google'a hazır halkası, testçi×gün ısı haritası, onay kuyruğu, testçiler listesi, geri bildirimler, ayarlar (uygulama bilgisi/logo/örnek ekranlar).
    ÖNCE Claude Design canvas'ta (artifact 24e689aa-b8f6-46dd-a36a-24caac8f2934) masaüstü + telefon tasarımı → KULLANICI ONAYI → kod. dataviz kurallarına uy.
 
-## >>> YAPILDI (2026-12-15 19:40, Claude) — 6. İŞ: ERKAM CONSOLE KODLANDI (faz1'de, main'e "yayınla" bekliyor) <<<
+## >>> YAYIN (2026-12-15 19:45): main = faz1, HER ŞEY CANLI (Erkam Console dahil) <<<
+- İmece ekran görüntüleri: ışık kutusu parmakla kaydırılır (scroll-snap .lb-iz, noktalar, oklar, ←/→/Esc), şerit 148px + mıknatıslı kaydırma. Canlıda Erkam'ın 3 ekranıyla 375/1440 denendi.
+- Telegram botu kontrol: kurulum ucu 9/9 ok, webhook bağlı, bekleyen güncelleme 0, imece-telegram cron başarılı.
+- Kayıt sınırı 20 (şu an 3 aktif hesap) → Telegram duyurusunda ilk 17 kişi girer, gerisi sira.html'de bekler; yonetim.html'den artırılır.
+- SIRADAKİ: Telegram grubuna duyuru (metin kullanıcıda), Instagram @erkam.app profil düzeni (kullanıcı yapar), 5b panelden sa_test + ornek_yukle_gecici sil, 5c Turnstile telefondan.
+
+## >>> YAPILDI (2026-12-15 19:40, Claude)## >>> YAPILDI (2026-12-15 19:40, Claude) — 6. İŞ: ERKAM CONSOLE KODLANDI (faz1'de, main'e "yayınla" bekliyor) <<<
 - Tasarım ONAYLI ("ok devam"): canvas sayfası "Geliştirici Konsolu" (KonsolMasaustu + KonsolTelefon; kullanıcı masaüstünde iki harfli renkli avatar,
   testçi başına mini halka grafik, Telegram "Bağlı" kartı ekledi). Kopyaları: design/GelistiriciKonsol.dc.html, design/GelistiriciKonsolTelefon.dc.html.
 - Kod: src/konsol.html (şablon), src/konsol_helmet.html (CSS, ≤820px'te kenar çubuğu gizli + alt sekme çubuğu), src/konsol.js (Page sınıfı + KONSOL_EN sözlüğü).
