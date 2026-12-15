@@ -5,7 +5,7 @@ Kurallar: Tasarımı o onaylamadan koda başlama. GitHub'a/yayına ancak o "ekle
 Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.app.
 
 ## Şu an
-- Yayında: https://erkam-web.vercel.app (Vercel projesi `erkam-web`, takım `mitturkeyhack`, main'e her push otomatik yayınlanır).
+- Yayında (2026-12-15 13:10 Faz 1 main'e birleşti, CANLI): https://erkam-web.vercel.app (Vercel projesi `erkam-web`, takım `mitturkeyhack`, main'e her push otomatik yayınlanır).
 - Tasarım (Claude Design canvas): https://claude.ai/artifact/5ZHXKPqG2YNdFqukp46cd9 — sayfalar: Main, Mobile, Imece, ImeceMobil, ImeceEposta, Yonetim, Hesap, Yasal.
 - Bu depo: `design/` (tasarımın .dc.html kopyaları) → `python3 build.py design` → `site/` (Vercel `site/`'ı yayınlar, `vercel.json`).
 - `src/mini.js`: şablonu (`{{x}}`, `<sc-if>`, `<sc-for>`, `onClick="{{fn}}"`) tarayıcıda çizen küçük çalışma kodu + DOM eşitleme.
