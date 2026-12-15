@@ -12,6 +12,40 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
+## >>> YAPILACAKLAR (2026-12-15 18:25, Claude incelemesi — kullanıcı onayladı, SIRAYLA) <<<
+Antigravity işleri (023–027, Telegram, logo, vitrin medyası, 1 GB temizlik) incelendi: kritik sorun YOK. Sırayla yapılacak:
+1. DEPOLAMA KOTASI KORUMASI: 'vitrin' kovasında yükleme yalnız <uid>/simge/ ve <uid>/ornek/ altına; kişi başına en fazla 10 dosya
+   (storage.objects insert politikasında kendi klasöründeki dosya sayısı < 10). Kötüye kullanımla 1 GB dolmasın.
+2. YETİM DOSYA TEMİZLİĞİ: gunluk_rapor 07:00'de hiçbir apps.simge / apps.ornek_gorseller satırına bağlı olmayan, 2 günden eski 'vitrin' dosyalarını silsin
+   (yalnız service_role RPC: vitrin_yetim_dosyalar()). Ayrıca 'kanitlar' kovasında proofs/apps'a bağlı olmayan eski dosyalar (2 yetim kanıt dosyası var).
+3. 'vitrin oku: herkese açık' SELECT politikasını kaldır (kova public; görseller /object/public/ ile zaten açılır; politika listelemeye ve uid görünmesine izin veriyor).
+   Kaldırdıktan sonra vitrin/Testlerim/Geliştirici/Hesabım/itiraz'da logo ve ekranların hâlâ göründüğünü kontrol et (Erkam.vitrinUrl public URL kullanmalı).
+4. Süren testte (kayit/suruyor/durdu) geliştirici kendi örnek ekranlarını ve simgesini SİLEMESİN / ÜZERİNE YAZAMASIN (vitrin sil/güncelle politikasına test durumu şartı).
+5. Kalanlar: sahiplik_kontrol SSRF filtresi (127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 0.0.0.0, ::1, fc00::/7, fe80::/10; redirect:'manual' + her yönlendirmeyi tekrar kontrol);
+   Supabase panelinden sa_test ve ornek_yukle_gecici fonksiyonlarını sil (kullanıcı yapar ya da API); gerçek Turnstile ile e-posta girişi telefondan denensin.
+6. GELİŞTİRİCİ PANELİ YENİDEN TASARIM (kullanıcı isteği): şu anki hâli yeterince profesyonel değil. "Sanki ayrı bir uygulamadaymış gibi" olmalı:
+   kendi kabuğu (Erkam Geliştirici / Erkam Console gibi ayrı kimlik), masaüstünde sabit sol kenar çubuğu + üst çubuk (uygulama seçici, dil, profil), telefonda alt sekme çubuğu
+   (Genel · Kanıtlar · Testçiler · Analitik · Ayarlar), ana siteden farklı ama Erkam renkleriyle (#0A1220 lacivert, #10B981 yeşil) koyu/açık tema, cam kartlar, akıcı geçişler.
+   İçerik: özet kartları, günlük kanıt grafiği, Google'a hazır halkası, testçi×gün ısı haritası, onay kuyruğu, testçiler listesi, geri bildirimler, ayarlar (uygulama bilgisi/logo/örnek ekranlar).
+   ÖNCE Claude Design canvas'ta (artifact 24e689aa-b8f6-46dd-a36a-24caac8f2934) masaüstü + telefon tasarımı → KULLANICI ONAYI → kod. dataviz kurallarına uy.
+
+## >>> YAPILDI (2026-12-15 18:50, Claude) — YAPILACAKLAR 1–5a CANLI <<<
+- Migration `028_storage_kota_kilit_yetim.sql` UYGULANDI:
+  - 'vitrin' yükleme yalnız `<uid>/simge/x` ve `<uid>/ornek/x` (tam 2 klasör derinliği), kişi başı EN FAZLA 10 dosya (`_vitrin_dosya_sayisi()`, security definer, auth.uid()).
+  - "vitrin oku: herkese açık" KALDIRILDI; yerine "vitrin oku: kendi klasörüm" (yalnız sahip kendi klasörünü görür — upsert için gerekli). Anon listeleme `[]` döner; görseller /object/public/ ile açılıyor.
+  - Kilit: `_vitrin_kilitli_app(app)` = test `suruyor`/`durdu`, ya da `kayit` + `sahiplik_onay` (vitrine çıkmış). `kayit`+onaysız kilitsiz, çünkü ekleme akışında örnekler uygulama_ekle'den SONRA yükleniyor.
+    sil/güncelle politikaları `_vitrin_kilitli(name)` ile; `simge_ekle`/`ornek_gorsel_ekle` 'vitrin_kilitli:' hatası verir. Test bitti/kapandı → serbest.
+  - `vitrin_yetim_dosyalar()`, `kanit_yetim_dosyalar()` (yalnız service_role): bağsız + 2 günden eski dosyalar (kanıt: proofs.dosya / apps.sahiplik_gorsel / apps.ornek_gorseller / itirazlar.ek_dosya).
+- `gunluk_rapor` v7: yetimleri siler, raporda "(yetim: vitrin X, kanıt Y)". Elle çalıştırıldı: 200, silinen 0 (2 yetim kanıt bugün yüklendiği için 17 Aralık 07:00'de silinecek).
+- `src/erkam.js msg()`: kota/RLS reddi ve vitrin_kilitli için TR/EN mesaj. imece.html: örnek ekran yükleme hatası artık sessizce yutulmuyor.
+- `sahiplik_kontrol` v8: `guvenli_fetch.ts` (https+443, yerel adlar yok, DNS A/AAAA çözüp tüm IP'ler denetlenir: 0/8,10/8,127/8,100.64/10,169.254/16,172.16/12,192.168/16,224+, ::, ::1, ::ffff:iç, fc00::/7, fe80::/10, ff00::/8;
+  redirect:'manual', en fazla 3 yönlendirme, her adım denetlenir). Deno ile 30 birim denemesi geçti. DİKKAT: canlıda Deno.resolveDns'in çalıştığı gerçek kullanıcıyla henüz denenmedi —
+  "sayfa" yolu hep "kodu bulamadık" derse ilk şüphe bu (log: Supabase › Edge Functions › sahiplik_kontrol).
+- Deneme: kota/kilit/yetim SQL ile tek blokta denendi ve tamamen geri alındı (10 kabul, 11. ret, yanlış klasör ret, başkasının dosyası 0 görünür, süren testte üzerine yazma 0 satır,
+  RPC'ler ret, test bitince kabul, Erkam'ın bağlı dosyaları yetim listesinde YOK). Playwright canlı vitrin 1440+375: logo + çekmecede 3 ekran yükleniyor, konsol hatası/taşma yok.
+  Giriş gerektiren sayfalar (Testlerim, Geliştirici, Hesabım, itiraz) gerçek oturumla denenmedi; hepsi aynı public URL'yi (Erkam.vitrinUrl/simgeUrl) kullanıyor.
+- KALAN: 5b sa_test + ornek_yukle_gecici panelden silinecek (MCP'de silme aracı yok); 5c telefondan gerçek Turnstile e-posta girişi; 6 geliştirici konsolu tasarımı.
+
 ## >>> DEVİR NOTU (2026-12-15 17:50) — BURADAN BAŞLA <<<
 Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu logo, Vitrin ekran görüntüleri ve 1 GB kota/otomatik temizlik** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
 
