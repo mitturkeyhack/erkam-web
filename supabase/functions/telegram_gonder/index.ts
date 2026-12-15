@@ -96,6 +96,47 @@ function render(
     return { text, kb };
   }
 
+  if (tur === "gelistirici_kanit") {
+    const app = esc(v.uygulama);
+    const neden = String(v.neden ?? "").trim();
+    const sup = v.supheli === true;
+    const text = T(
+      l,
+      `${sup ? "🚩" : "🔍"} <b>${app} · ${esc(v.gun)}. gün · ${esc(v.testci)}</b>\n` +
+        (sup ? "Gemini bu kanıtı <b>şüpheli</b> buldu." : "Gemini bu kanıttan <b>emin olamadı</b>.") +
+        (neden ? `\n<i>${esc(neden)}</i>` : "") +
+        `\n\nBakmazsan 24 saat içinde kendiliğinden onaylanır.`,
+      `${sup ? "🚩" : "🔍"} <b>${app} · day ${esc(v.gun)} · ${esc(v.testci)}</b>\n` +
+        (sup ? "Gemini flagged this proof as <b>suspicious</b>." : "Gemini <b>wasn’t sure</b> about this proof.") +
+        (neden ? `\n<i>${esc(neden)}</i>` : "") +
+        `\n\nIf you don’t review it, it’s auto-approved within 24 hours.`
+    );
+    const kb: KB = [
+      [
+        { text: T(l, "✅ Onayla", "✅ Approve"), callback_data: `kk:o:${v.proof}` },
+        { text: T(l, "❌ Reddet", "❌ Reject"), callback_data: `kk:r:${v.proof}` },
+      ],
+      [{ text: T(l, "🔕 Bu bildirimleri kapat", "🔕 Mute these alerts"), callback_data: "mute:gelistirici" }],
+    ];
+    return { text, kb };
+  }
+
+  if (tur === "kacirma_uyari") {
+    const testler = Array.isArray(v.testler) ? (v.testler as Array<{ uygulama: string; gun: number }>) : [];
+    if (!testler.length) return null;
+    const rows = testler.map((x) => `• <b>${esc(x.uygulama)}</b> · ${T(l, `${x.gun}/14. gün`, `day ${x.gun}/14`)}`);
+    const text = T(
+      l,
+      `🚨 <b>Bugün kanıt yüklemezsen testten çıkarsın</b>\nÜst üste 2 gün kaçırdın. Bugün de olmazsa yerini bir yedek alır (kazandığın puan sende kalır):\n\n${rows.join("\n")}\n\n📸 Ekran görüntüsünü doğrudan bu sohbete fotoğraf olarak atabilirsin.`,
+      `🚨 <b>Upload a proof today or you’ll leave the test</b>\nYou missed 2 days in a row. If you miss today too, a spare takes your place (you keep earned points):\n\n${rows.join("\n")}\n\n📸 You can send the screenshot straight to this chat as a photo.`
+    );
+    const kb: KB = [
+      [{ text: T(l, "📸 Siteden yükle", "📸 Upload on the site"), url: `${SITE}/imece.html` }],
+      [{ text: T(l, "🔕 Hatırlatmaları kapat", "🔕 Turn off reminders"), callback_data: "mute:hatirlatma" }],
+    ];
+    return { text, kb };
+  }
+
   if (tur === "kanit_red") {
     const app = esc(v.uygulama);
     const neden = String(v.neden ?? "").trim();
@@ -232,14 +273,16 @@ Deno.serve(async (req) => {
   for (const row of items) {
     const { data: p } = await sb
       .from("profiles")
-      .select("telegram_id,dil,puan,guven,tg_hatirlatma,tg_onay")
+      .select("telegram_id,dil,puan,guven,tg_hatirlatma,tg_onay,tg_gelistirici")
       .eq("id", row.uye)
       .maybeSingle();
 
     if (
       !p?.telegram_id ||
       (row.tur === "aksam_hatirlatma" && p.tg_hatirlatma === false) ||
-      (row.tur === "kanit_onay" && p.tg_onay === false)
+      (row.tur === "kanit_onay" && p.tg_onay === false) ||
+      (row.tur === "kacirma_uyari" && p.tg_hatirlatma === false) ||
+      (row.tur === "gelistirici_kanit" && p.tg_gelistirici === false)
     ) {
       await sb.from("telegram_kuyrugu").update({ durum: "atlandi" }).eq("id", row.id);
       continue;
@@ -256,6 +299,21 @@ Deno.serve(async (req) => {
       if (tm) kazanilan = tm.kazanilan;
     }
 
+    // Geliştiriciye kanıt: gönderim anında hâlâ bekliyor mu? (Gemini onaylamış ya da geliştirici siteden karar vermiş olabilir)
+    let foto = "";
+    if (row.tur === "gelistirici_kanit") {
+      const { data: pr } = await sb.from("proofs").select("durum,supheli,dosya,ai_sonuc").eq("id", row.veri?.proof).maybeSingle();
+      if (!pr || pr.durum !== "bekliyor") {
+        await sb.from("telegram_kuyrugu").update({ durum: "atlandi", hata: "karar verilmiş" }).eq("id", row.id);
+        continue;
+      }
+      row.veri = { ...row.veri, supheli: !!pr.supheli, neden: pr.ai_sonuc?.aciklama ?? row.veri?.neden ?? "" };
+      if (pr.dosya) {
+        const su = await sb.storage.from("kanitlar").createSignedUrl(pr.dosya, 3600);
+        foto = su.data?.signedUrl ?? "";
+      }
+    }
+
     const l: Lang = p.dil === "tr" ? "tr" : "en";
     const msg = render(row.tur, row.veri ?? {}, p, l, kazanilan);
     if (!msg) {
@@ -264,17 +322,21 @@ Deno.serve(async (req) => {
     }
 
     try {
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: p.telegram_id,
-          text: msg.text,
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-          ...(msg.kb?.length ? { reply_markup: { inline_keyboard: msg.kb } } : {}),
-        }),
-      });
+      const markup = msg.kb?.length ? { reply_markup: { inline_keyboard: msg.kb } } : {};
+      let res = foto
+        ? await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: p.telegram_id, photo: foto, caption: msg.text.slice(0, 1000), parse_mode: "HTML", ...markup }),
+          })
+        : null;
+      if (!res || (!res.ok && res.status !== 403 && res.status !== 429)) {
+        res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: p.telegram_id, text: msg.text, parse_mode: "HTML", disable_web_page_preview: true, ...markup }),
+        });
+      }
       const body = await res.json().catch(() => ({ ok: false }));
 
       if (res.ok && body.ok) {

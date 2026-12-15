@@ -5,6 +5,7 @@
 //  - Token yalnız Deno.env.get("TELEGRAM_TOKEN") üzerinden okunur; asla loglanmaz veya dönülmez.
 //  - Kullanıcı başına hız sınırı: dakikada 20 mesaj (_tg_hiz_kontrol).
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { kanitKaydet } from "./kanit.ts";
 
 const SITE = (Deno.env.get("SITE_URL") ?? "https://erkam-web.vercel.app").replace(/\/+$/, "");
 const SUPA_URL = Deno.env.get("SUPABASE_URL")!;
@@ -130,6 +131,15 @@ async function editMsg(token: string, chatId: number, messageId: number, text: s
     return sendMsg(token, chatId, text, kb);
   }
   return r;
+}
+
+function kanitAlindi(l: Lang, app: string, gun: number): string {
+  return T(l,
+    `✅ <b>${esc(app)} · ${gun}. gün kanıtın alındı</b>\nYapay zekâ birkaç dakika içinde kontrol eder; onaylanınca +1 puan ve bildirim gelir.`,
+    `✅ <b>${esc(app)} · day ${gun} proof received</b>\nAI checks it within a few minutes; you’ll get +1 point and a message when it’s approved.`);
+}
+function kanitKb(l: Lang): KB {
+  return [[{ text: T(l, "📋 Durumum", "📋 My status"), callback_data: "durum" }, { text: T(l, "🏅 Puan", "🏅 Points"), callback_data: "puan" }]];
 }
 
 function rolLabel(rol: string, l: Lang): string {
@@ -449,6 +459,7 @@ async function buildBugun(sb: any, p: any, l: Lang): Promise<{ text: string; kb:
     }
     kb.push([{ text: T(l, `📸 ${m.ad} — Kanıt yükle`, `📸 Upload for ${m.ad}`), url: `${SITE}/imece.html` }]);
   }
+  lines.push("", T(l, "📸 <i>Ekran görüntüsünü doğrudan bu sohbete fotoğraf olarak atabilirsin.</i>", "📸 <i>You can send the screenshot straight to this chat as a photo.</i>"));
   if (doneNames.length) {
     lines.push("", T(l, `Tamamlanan: ${doneNames.map(esc).join(", ")} ✅`, `Done today: ${doneNames.map(esc).join(", ")} ✅`));
   }
@@ -597,6 +608,7 @@ function buildYardim(l: Lang, linked: boolean): { text: string; kb: KB } {
       "/vitrin — katılabileceğin testler\n" +
       "/dil — Türkçe / English\n" +
       "/bagla_kaldir — bağlantıyı kaldır\n\n" +
+      "📸 <b>Kanıtı buradan gönder:</b> uygulamanın içindeyken ekran görüntüsü al ve bu sohbete fotoğraf olarak at. Açıklamaya günün sorusunun cevabını yazabilirsin.\n\n" +
       "<b>Kısaca kurallar:</b> 15 kişi (12 asıl + 3 yedek) dolunca 14 gün başlar; her gün 1 ekran görüntüsü; onaylı her gün +1 puan; üst üste 3 gün kaçıran testten çıkar.\n\n" +
       "Soru: erkamsocialmedya@gmail.com · Instagram @erkam.app",
     "ℹ️ <b>Erkam İmece bot</b>\n\n" +
@@ -606,6 +618,7 @@ function buildYardim(l: Lang, linked: boolean): { text: string; kb: KB } {
       "/explore — tests you can join\n" +
       "/language — Türkçe / English\n" +
       "/unlink — remove link\n\n" +
+      "📸 <b>Send proof here:</b> take a screenshot inside the app and send it to this chat as a photo. Put your answer to the daily question in the caption.\n\n" +
       "<b>Rules in short:</b> 14 days start at 15 people (12 main + 3 spare); 1 screenshot a day; +1 point per approved day; 3 missed days in a row removes you.\n\n" +
       "Questions: erkamsocialmedya@gmail.com · Instagram @erkam.app"
   );
@@ -816,6 +829,56 @@ Deno.serve(async (req) => {
       return new Response("ok");
     }
 
+    if (data.startsWith("kt:")) {
+      const test = data.slice(3);
+      const { data: bek } = await sb.from("telegram_bekleyen_kanit").select("file_id,cevap,zaman").eq("tg_id", from.id).maybeSingle();
+      if (!bek || Date.now() - Date.parse(bek.zaman) > 30 * 60_000) {
+        await editMsg(token, chat.id, mid, T(l, "⌛ Bu fotoğrafın süresi doldu. Ekran görüntüsünü yeniden gönder.", "⌛ That photo expired. Send the screenshot again."));
+        return new Response("ok");
+      }
+      await editMsg(token, chat.id, mid, T(l, "⏳ Kanıtın kaydediliyor…", "⏳ Saving your proof…"));
+      const { data: liste } = await sb.rpc("tg_bugun_testler", { p_tg_id: from.id });
+      // deno-lint-ignore no-explicit-any
+      const sec = (liste ?? []).find((x: any) => x.test === test);
+      if (!sec) {
+        await editMsg(token, chat.id, mid, T(l, "Bu test için bugün kanıt gerekmiyor ya da zaten gönderilmiş.", "No proof needed for this test today, or it was already sent."));
+        return new Response("ok");
+      }
+      const r = await kanitKaydet(sb, token, from.id, sec.uye, sec.test, bek.file_id, bek.cevap, new Date(bek.zaman), l);
+      await sb.from("telegram_bekleyen_kanit").delete().eq("tg_id", from.id);
+      await editMsg(token, chat.id, mid, r.ok ? kanitAlindi(l, sec.uygulama, sec.gun) : "⚠️ " + r.mesaj, r.ok ? kanitKb(l) : undefined);
+      return new Response("ok");
+    }
+
+    if (data.startsWith("kk:")) {
+      const onay = data.startsWith("kk:o:");
+      const proof = data.slice(5);
+      const sonuc: string = (await sb.rpc("tg_kanit_karar", { p_tg_id: from.id, p_proof: proof, p_onay: onay })).data ?? "hata";
+      let not = "";
+      if (sonuc === "onay") not = T(l, "✅ Onayladın. Testçiye +1 puan verildi.", "✅ Approved. The tester got +1 point.");
+      else if (sonuc === "red") not = T(l, "❌ Reddettin. Testçi bugün yeniden yükleyebilir ya da 72 saat içinde itiraz edebilir.", "❌ Rejected. The tester can re-upload today or appeal within 72 hours.");
+      else if (sonuc.startsWith("zaten:")) not = T(l, "ℹ️ Bu kanıta zaten karar verilmiş.", "ℹ️ This proof was already decided.");
+      else not = T(l, "⚠️ Bu kanıta karar veremezsin.", "⚠️ You can’t decide on this proof.");
+      const eski = String(cb.message?.caption ?? cb.message?.text ?? "");
+      const yeni = (eski ? esc(eski) + "\n\n" : "") + "<b>" + not + "</b>";
+      const kb: KB = [[{ text: T(l, "📊 Geliştirici paneli", "📊 Developer panel"), url: `${SITE}/gelistirici.html#kanitlar` }]];
+      const r = cb.message?.photo
+        ? await tgCall(token, "editMessageCaption", { chat_id: chat.id, message_id: mid, caption: yeni.slice(0, 1000), parse_mode: "HTML", reply_markup: { inline_keyboard: kb } })
+        : await editMsg(token, chat.id, mid, yeni, kb);
+      if (!r?.ok) await sendMsg(token, chat.id, not, kb);
+      return new Response("ok");
+    }
+
+    if (data === "mute:gelistirici" || data === "unmute:gelistirici") {
+      const on = data.startsWith("unmute:");
+      await sb.from("profiles").update({ tg_gelistirici: on }).eq("id", prof.id);
+      await sendMsg(token, chat.id, on
+        ? T(l, "🔔 Onay bekleyen kanıt bildirimleri açıldı.", "🔔 Pending-proof alerts are on.")
+        : T(l, "🔕 Onay bekleyen kanıt bildirimleri kapatıldı. Kanıtlara geliştirici panelinden bakabilirsin.", "🔕 Pending-proof alerts are off. You can review proofs in the developer console."),
+        [[{ text: on ? T(l, "🔕 Kapat", "🔕 Turn off") : T(l, "🔔 Tekrar aç", "🔔 Turn back on"), callback_data: on ? "mute:gelistirici" : "unmute:gelistirici" }]]);
+      return new Response("ok");
+    }
+
     if (data === "durum") {
       const v = await buildDurum(sb, prof, l);
       await editMsg(token, chat.id, mid, v.text, v.kb);
@@ -866,6 +929,41 @@ Deno.serve(async (req) => {
   }
 
   // ---------- TEXT / COMMANDS ----------
+  // 📸 Fotoğraf (ya da görsel dosya) = kanıt
+  const foto = Array.isArray(msg?.photo) && msg.photo.length ? msg.photo[msg.photo.length - 1] : null;
+  const belge = msg?.document && /^image\//.test(String(msg.document.mime_type ?? "")) ? msg.document : null;
+  if (foto || belge) {
+    if (!prof) {
+      const v = unlinkedView(l);
+      await sendMsg(token, chat.id, T(l, "📸 Kanıt göndermek için önce hesabını bağla.\n\n", "📸 Link your account first to send proofs.\n\n") + v.text, v.kb);
+      return new Response("ok");
+    }
+    const fileId = String((foto ?? belge).file_id);
+    const cevap = String(msg.caption ?? "").trim().slice(0, 200) || null;
+    const zaman = new Date((msg.date ?? Math.floor(Date.now() / 1000)) * 1000);
+    const { data: liste } = await sb.rpc("tg_bugun_testler", { p_tg_id: from.id });
+    // deno-lint-ignore no-explicit-any
+    const testler = (liste ?? []) as any[];
+    if (!testler.length) {
+      await sendMsg(token, chat.id, T(l, "📸 Bugün kanıt bekleyen bir testin yok. Hepsini göndermişsin ya da şu an süren bir testte değilsin.", "📸 No test needs a proof from you today. Either you’re all done or you’re not in a running test."),
+        [[{ text: T(l, "📋 Durumum", "📋 My status"), callback_data: "durum" }, { text: T(l, "🛍 Vitrin", "🛍 Explore"), callback_data: "vitrin" }]]);
+      return new Response("ok");
+    }
+    if (testler.length === 1) {
+      const t = testler[0];
+      const bekle = await sendMsg(token, chat.id, T(l, "⏳ Kanıtın kaydediliyor…", "⏳ Saving your proof…"));
+      const r = await kanitKaydet(sb, token, from.id, t.uye, t.test, fileId, cevap, zaman, l);
+      const mid2 = bekle?.result?.message_id;
+      if (mid2) await editMsg(token, chat.id, mid2, r.ok ? kanitAlindi(l, t.uygulama, t.gun) : "⚠️ " + r.mesaj, r.ok ? kanitKb(l) : undefined);
+      else await sendMsg(token, chat.id, r.ok ? kanitAlindi(l, t.uygulama, t.gun) : "⚠️ " + r.mesaj, r.ok ? kanitKb(l) : undefined);
+      return new Response("ok");
+    }
+    await sb.from("telegram_bekleyen_kanit").upsert({ tg_id: from.id, file_id: fileId, cevap, zaman: zaman.toISOString() });
+    await sendMsg(token, chat.id, T(l, "📸 Bu ekran görüntüsü hangi uygulama için?", "📸 Which app is this screenshot for?"),
+      testler.slice(0, 8).map((t) => [{ text: `${t.uygulama} · ${T(l, `${t.gun}. gün`, `day ${t.gun}`)}`, callback_data: `kt:${t.test}` }]));
+    return new Response("ok");
+  }
+
   const raw = String(msg?.text ?? "").trim();
   if (!raw) return new Response("ok");
 
