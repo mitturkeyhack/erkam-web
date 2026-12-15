@@ -12,8 +12,8 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
-## >>> DEVİR NOTU (2026-12-15 17:45) — BURADAN BAŞLA <<<
-Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu uygulama logosu & Vitrin ekran görüntüleri (`vitrin` kovası)** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
+## >>> DEVİR NOTU (2026-12-15 17:50) — BURADAN BAŞLA <<<
+Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu logo, Vitrin ekran görüntüleri ve 1 GB kota/otomatik temizlik** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
 
 ### Antigravity'de bunları yaptım (2026-12-15, Claude'a devir özeti)
 1. **TELEGRAM BOTU (`@ErkamImeceBot`, kullanıcı adı onaylı, profil resmi `erkam-simge.png`):**
@@ -64,11 +64,17 @@ Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı
      - Detay çekmecesi: üstte logo + ad + geliştirici (boş kategori için sarkan `·` temizlendi) + kayıt durumu; hemen altında **"Uygulamadan ekran görüntüleri"** (`App screenshots`) yatay kaydırılabilir telefon çerçeveli şerit; dokununca/tıklayınca büyüyen sade ışık kutusu (`#shot-lb`, ileri/geri okları, Esc + ok tuşları, "Yeni sekmede aç ↗").
    - **Erkam (`com.mitturkeyhack.erkam`):** Logo (`vitrin/3fdcd9d1-.../simge/erkam-simge.png`) ve 3 gerçek telefon ekran görüntüsü (`vitrin/3fdcd9d1-.../ornek/9f753fe8-...-1..3.webp`) `vitrin` kovasına kopyalanıp `apps` kaydına bağlandı (`simgeler`'deki eski kopya silindi, `ornek_yukle_gecici` tekrar 404 + `verify_jwt=true` yapıldı).
    - **Playwright (1440px + 375px):** Canlı vitrin + çekmece logosu + 3 gerçek ekran görüntüsü (`720×1560`), ışık kutusu gezinme + Esc, TR/EN zorunlu logo uyarısı, Step 2 `vitrin` yüklemesi, Testlerim, Geliştirici paneli, Hesabım — sıfır hata, sıfır yatay taşma.
+7. **1 GB STORAGE KOTA KURALI & OTOMATİK TEMİZLİK (2026-12-15 17:50, CANLI):**
+   - **Migration `027_storage_kota_ve_temizlik.sql` (UYGULANDI):** `vitrin` kovası sert sınırları **`file_size_limit = 153600` (150 KB)** ve `allowed_mime_types = ['image/webp','image/png','image/jpeg']` olarak sıkılaştırıldı; boş kalan eski `simgeler` kovası ve politikaları tamamen silindi. `tests.bitti_at` sütunu + `trg_tests_bitti_at` tetikleyicisi (`bitti`/`kapandi`/`iptal` geçişinde otomatik dolar) eklendi. Yalnız `service_role` yetkili `vitrin_boyutu()` ve `vitrin_temizlik_adaylari()` RPC'leri eklendi.
+   - **Günlük rapor & temizlik (`supabase/functions/gunluk_rapor/index.ts`, v6, `verify_jwt=false`, DEPLOY EDİLDİ):** Her sabah 07:00 temizliğinde test `bitti`/`kapandi` olduktan **7 gün sonra** `vitrin` (ve varsa eski `kanitlar`) kovasındaki `ornek_gorseller`, **30 gün sonra** ise `simge` dosyası Storage'dan silinip DB sütunu temizleniyor; günlük özet e-postasında `Depolama: X MB / 1024 MB (vitrin: Y KB)` satırı gösteriliyor.
+   - **İstemci sıkıştırma (`build.py` → `site/imece.html`):** Simge tarayıcıda **192×192 kare WebP ≤ 25 KB** (`kucultSimge`), 2–4 örnek ekran **max 540px genişlik WebP q=0.72 ≤ 70 KB/görsel** (`kucultOrnek`) sıkıştırılıp doğrudan `vitrin` kovasına yükleniyor (çift kopya yok).
+   - **Erkam tek kopya + temizlik:** `site/img/erkam-simge.png` → `vitrin/3fdcd9d1-.../simge/erkam-simge.webp` (**1.8 KB**, 192×192); 3 yeni Erkam ekran görüntüsü → `vitrin/3fdcd9d1-.../ornek/21108877-...-{1,2,3}.webp` (**13.7 + 17.5 + 28.2 KB**, toplam vitrin **60 KB**, tüm Storage **105 KB**). Eski `kanitlar`'daki 3 eski örnek ekran silindi (çift kopya yok). `ornek_yukle_gecici` tekrar 404 + `verify_jwt=true`.
+   - **Playwright (1440px + 375px):** 192×192 WebP logo, 3 yeni Erkam ekran görüntüsü (`369×800`, `472×1024`, `472×1024`), ışık kutusu, TR/EN zorunlu logo uyarısı, tarayıcı WebP boyut sınırları (`2.2 KB` simge, `30 KB` ekran), Testlerim/Geliştirici/Hesabım — sıfır hata, sıfır yatay taşma.
 
 SIRADAKİ İŞLER (sırayla):
 1. Erkam uygulaması İmece'de (kayıt aşaması) — testçi toplanmasını izle.
 2. INSTAGRAM (`@erkam.app`): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
-3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını ve boş kalan `simgeler` kovasını sil; 2 yetim Storage dosyası (`kanitlar`); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde); kullanılmayan eski medya dosyaları `vitrin`'de birikebilir.
+3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını sil; 2 yetim Storage dosyası (`kanitlar`); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde).
 Not: Gemini zaman zaman 503 (yoğun) — `kanit_kontrol` yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
 
 ## Kararlar

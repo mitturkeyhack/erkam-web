@@ -590,7 +590,7 @@ def build_imece():
         '<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}"><img src="{{m.ic}}" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(10,18,32,.12)"></sc-if><sc-if value="{{m.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span></sc-if>')
     # Uygulama ekle formu: zorunlu simge seçici, alanlara kimlik, örnek değerleri kaldır
     sub('<div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">{{tx.k42}}</span><button type="button" style="width:120px;height:120px;border-radius:23%;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>512×512</button></div>',
-        '<div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">{{tx.k42}} <span style="font-weight:500;color:#047857">{{iconReq}}</span></span><button id="f-icon-btn" type="button" onClick="{{pickIcon}}" aria-label="{{iconAria}}" style="position:relative;overflow:hidden;padding:0;width:120px;height:120px;border-radius:23%;{{iconBtnSt}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px"><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{iconPrev}}" alt="" width="120" height="120" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{noIcon}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>256×256</span></sc-if></button><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pickIcon}}" style="border:0;background:transparent;padding:0;color:#047857;font-family:\'Bricolage Grotesque\',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">{{iconChg}}</button></sc-if></div>')
+        '<div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">{{tx.k42}} <span style="font-weight:500;color:#047857">{{iconReq}}</span></span><button id="f-icon-btn" type="button" onClick="{{pickIcon}}" aria-label="{{iconAria}}" style="position:relative;overflow:hidden;padding:0;width:120px;height:120px;border-radius:23%;{{iconBtnSt}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px"><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{iconPrev}}" alt="" width="120" height="120" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{noIcon}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>192×192</span></sc-if></button><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pickIcon}}" style="border:0;background:transparent;padding:0;color:#047857;font-family:\'Bricolage Grotesque\',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">{{iconChg}}</button></sc-if></div>')
     sub('<span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:23%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:30px;font-weight:700">H</span>',
         '<sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{iconPrev}}" alt="" width="64" height="64" style="flex:none;width:64px;height:64px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 16px rgba(10,18,32,.14)"></sc-if><sc-if value="{{noIcon}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:23%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:30px;font-weight:700">{{fL}}</span></sc-if>')
     sub('<input class="fld" type="text" placeholder="{{tx.a4}}"', '<input id="f-ad" class="fld" type="text" maxlength="60" value="{{fAd}}" placeholder="{{tx.a4}}"')
@@ -649,13 +649,24 @@ async function kucultSimge(file) {
   const bmp = await createImageBitmap(file);
   const s = Math.min(bmp.width, bmp.height);
   const sx = Math.round((bmp.width - s) / 2), sy = Math.round((bmp.height - s) / 2);
-  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-  c.getContext('2d').drawImage(bmp, sx, sy, s, s, 0, 0, 256, 256);
+  const c = document.createElement('canvas'); c.width = 192; c.height = 192;
+  c.getContext('2d').drawImage(bmp, sx, sy, s, s, 0, 0, 192, 192);
   if (bmp.close) bmp.close();
-  let q = 0.85, blob;
-  do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.1; } while (blob && blob.size > 100000 && q > 0.2);
+  let q = 0.82, blob;
+  do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.1; } while (blob && blob.size > 25000 && q > 0.2);
   if (!blob) throw new Error('Simge okunamadı.');
   return { blob, type: blob.type || 'image/webp', sha: await sha256(await blob.arrayBuffer()) };
+}
+async function kucultOrnek(file) {
+  const bmp = await createImageBitmap(file);
+  const r = Math.min(1, 540 / bmp.width);
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  if (bmp.close) bmp.close();
+  let q = 0.72, blob;
+  do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.1; } while (blob && blob.size > 70000 && q > 0.25);
+  if (!blob) throw new Error('Görüntü okunamadı.');
+  return { blob, sha: await sha256(await blob.arrayBuffer()) };
 }
 async function kucult(file) {
   const bmp = await createImageBitmap(file);
@@ -706,7 +717,7 @@ class Page extends Component {
       const fs = Array.from(rf.files || []); rf.value = '';
       this._refs = this._refs || [];
       for (const file of fs) { if (this._refs.length >= 4) break;
-        try { const k = await kucult(file); k.u = URL.createObjectURL(k.blob); this._refs.push(k); } catch (e) { this.err('Görüntü okunamadı.'); } }
+        try { const k = await kucultOrnek(file); k.u = URL.createObjectURL(k.blob); this._refs.push(k); } catch (e) { this.err('Görüntü okunamadı.'); } }
       this.setState({ nRef: this._refs.length });
     });
     const f = document.getElementById('pf-file');
