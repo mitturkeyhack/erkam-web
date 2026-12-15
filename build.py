@@ -576,7 +576,7 @@ def build_imece():
         e = body.index('</article>', i) + len('</article>')
         body = body[:s] + '<sc-if value="{{%s}}" hint-placeholder-val="{{ false }}">' % cond + body[s:e] + '</sc-if>' + body[e:]
 
-    helmet = helmet.replace('</style>', '.shot-btn{transition:transform .2s,box-shadow .2s}.shot-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,18,32,.24) !important}</style>', 1)
+    helmet = helmet.replace('</style>', '.shot-btn{transition:transform .2s,box-shadow .2s}.shot-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,18,32,.24) !important}.shot-strip{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.shot-strip::-webkit-scrollbar,.lb-iz::-webkit-scrollbar{display:none}.lb-iz{scrollbar-width:none;overscroll-behavior-x:contain}.lb-nok{transition:width .25s,background .25s}</style>', 1)
     sub('>M</a>', '>{{meIni}}</a>')
     # Vitrin, detay çekmecesi ve Testlerim: uygulama logosu varsa gerçek <img>, yoksa baş harf yedeği
     sub('<span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span>',
@@ -585,7 +585,7 @@ def build_imece():
         '<img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(10,18,32,.18)">')
     sub('{{ap.d}} · {{ap.c}}', '{{ap.meta}}')
     sub('<div style="margin-top:24px;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">\n      <span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh1}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh2}}"></span><span style="flex:none;width:118px;height:236px;border-radius:16px;background:{{ap.sh3}}"></span>\n    </div>',
-        '<sc-if value="{{ap.hasShots}}" hint-placeholder-val="{{ false }}"><div style="margin-top:24px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px"><h3 style="margin:0;font-family:\'Bricolage Grotesque\',sans-serif;font-size:17px;font-weight:600;color:#0A1220">{{shotsTitle}}</h3><span style="font-size:13px;color:rgba(10,18,32,.55);font-family:\'Bricolage Grotesque\',sans-serif">{{shotsHint}}</span></div><div class="shot-strip" style="display:flex;gap:12px;overflow-x:auto;max-width:100%;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch"><sc-for list="{{ap.shots}}" as="sh" hint-placeholder-count="3"><button type="button" class="shot-btn" onClick="{{sh.open}}" aria-label="{{sh.aria}}" style="flex:none;padding:5px;border:0;border-radius:20px;background:#0A1220;box-shadow:0 8px 22px rgba(10,18,32,.16),inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center"><span aria-hidden="true" style="width:28px;height:3px;border-radius:2px;background:rgba(242,244,241,.22);margin:1px 0 4px"></span><span style="display:block;width:118px;aspect-ratio:9/19;border-radius:14px;overflow:hidden;background:#111B2E"><img src="{{sh.u}}" alt="{{sh.alt}}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span></button></sc-for></div></div></sc-if>')
+        '<sc-if value="{{ap.hasShots}}" hint-placeholder-val="{{ false }}"><div style="margin-top:24px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px"><h3 style="margin:0;font-family:\'Bricolage Grotesque\',sans-serif;font-size:17px;font-weight:600;color:#0A1220">{{shotsTitle}}</h3><span style="font-size:13px;color:rgba(10,18,32,.55);font-family:\'Bricolage Grotesque\',sans-serif">{{shotsHint}}</span></div><div class="shot-strip" style="display:flex;gap:14px;overflow-x:auto;max-width:100%;padding:4px 24px 14px 2px;scroll-snap-type:x mandatory;scroll-padding-left:2px;-webkit-overflow-scrolling:touch"><sc-for list="{{ap.shots}}" as="sh" hint-placeholder-count="3"><button type="button" class="shot-btn" onClick="{{sh.open}}" aria-label="{{sh.aria}}" style="flex:none;padding:5px;border:0;border-radius:20px;background:#0A1220;box-shadow:0 8px 22px rgba(10,18,32,.16),inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center"><span aria-hidden="true" style="width:28px;height:3px;border-radius:2px;background:rgba(242,244,241,.22);margin:1px 0 4px"></span><span style="display:block;width:148px;aspect-ratio:9/19;border-radius:16px;overflow:hidden;background:#111B2E"><img src="{{sh.u}}" alt="{{sh.alt}}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span></button></sc-for></div></div></sc-if>')
     sub('<span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span>',
         '<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}"><img src="{{m.ic}}" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(10,18,32,.12)"></sc-if><sc-if value="{{m.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span></sc-if>')
     # Uygulama ekle formu: zorunlu simge seçici, alanlara kimlik, örnek değerleri kaldır
@@ -628,14 +628,16 @@ def build_imece():
         '<a href="{{lbUrl}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;background:rgba(242,244,241,.14);color:#F2F4F1;font-size:13px;font-weight:600;text-decoration:none">{{lbNewTab}}</a>'
         '<button type="button" onClick="{{closeLb}}" aria-label="{{tx.a11}}" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(242,244,241,.18);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
         '</div></div>'
-        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;justify-content:center;max-width:100%;max-height:calc(100vh - 150px)">'
-        '<img src="{{lbUrl}}" alt="{{lbTitle}}" style="max-width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 154px);width:auto;height:auto;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#0A1220;display:block">'
+        '<div class="lb-iz" onClick="{{lbStop}}" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(440px,100%);max-height:calc(100vh - 160px);-webkit-overflow-scrolling:touch">'
+        '<sc-for list="{{lbList}}" as="l" hint-placeholder-count="3"><div style="flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:0 10px;box-sizing:border-box">'
+        '<img src="{{l.u}}" alt="{{l.alt}}" loading="lazy" draggable="false" style="max-width:100%;max-height:calc(100vh - 164px);width:auto;height:auto;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#0A1220;display:block;user-select:none">'
+        '</div></sc-for>'
         '</div>'
         '<sc-if value="{{lbMulti}}" hint-placeholder-val="{{ false }}">'
-        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;gap:12px;font-family:\'Bricolage Grotesque\',sans-serif;color:#F2F4F1">'
-        '<button type="button" onClick="{{lbPrev}}" aria-label="{{lbPrevL}}" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(242,244,241,.16);color:#F2F4F1;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">←</button>'
-        '<span style="font-size:14px;font-variant-numeric:tabular-nums;color:rgba(242,244,241,.85)">{{lbCount}}</span>'
-        '<button type="button" onClick="{{lbNext}}" aria-label="{{lbNextL}}" style="height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(242,244,241,.16);color:#F2F4F1;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">→</button>'
+        '<div onClick="{{lbStop}}" style="display:flex;align-items:center;gap:14px;font-family:\'Bricolage Grotesque\',sans-serif;color:#F2F4F1">'
+        '<button type="button" class="lb-ok" onClick="{{lbPrev}}" aria-label="{{lbPrevL}}" disabled="{{lbIlk}}" style="width:44px;height:44px;border:0;border-radius:50%;background:rgba(242,244,241,.16);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center;{{lbPrevSt}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'
+        '<div role="tablist" aria-label="{{lbAria}}" style="display:flex;align-items:center;gap:6px"><sc-for list="{{lbList}}" as="l" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{l.on}}" aria-label="{{l.aria}}" onClick="{{l.git}}" style="width:24px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center"><span class="lb-nok" style="display:block;height:8px;border-radius:99px;{{l.st}}"></span></button></sc-for></div>'
+        '<button type="button" class="lb-ok" onClick="{{lbNext}}" aria-label="{{lbNextL}}" disabled="{{lbSon}}" style="width:44px;height:44px;border:0;border-radius:50%;background:rgba(242,244,241,.16);color:#F2F4F1;cursor:pointer;display:flex;align-items:center;justify-content:center;{{lbNextSt}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
         '</div></sc-if>'
         '</div></sc-if>'
     )
@@ -737,9 +739,20 @@ class Page extends Component {
       const ap = COMM[this.state.dr - 6];
       const n = (ap && ap.shots && ap.shots.length) || 0;
       if (e.key === 'Escape') { this.setState({ lb: -1 }); }
-      else if (e.key === 'ArrowRight' && n > 1) { this.setState({ lb: (lb + 1) % n }); }
-      else if (e.key === 'ArrowLeft' && n > 1) { this.setState({ lb: (lb - 1 + n) % n }); }
+      else if (e.key === 'ArrowRight' && lb < n - 1) { this.lbGit(lb + 1, true); }
+      else if (e.key === 'ArrowLeft' && lb > 0) { this.lbGit(lb - 1, true); }
     });
+    // Parmakla kaydırınca hangi görselde olduğumuzu güncelle
+    document.addEventListener('scroll', (e) => {
+      const t = e.target;
+      if (!t || !t.classList || !t.classList.contains('lb-iz') || !(this.state.lb >= 0)) return;
+      clearTimeout(this._lbS);
+      this._lbS = setTimeout(() => { const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); if (i !== this.state.lb) this.setState({ lb: i }); }, 90);
+    }, true);
+  }
+  lbGit(i, kaygan) {
+    this.setState({ lb: i });
+    setTimeout(() => { const t = document.querySelector('.lb-iz'); if (t) t.scrollTo({ left: i * t.clientWidth, behavior: kaygan ? 'smooth' : 'auto' }); }, 40);
   }
   isMember() { return !!this.state.user; }
   err(m, ok) { super.setState({ errMsg: m, errOk: !!ok }); clearTimeout(this._e); this._e = setTimeout(() => super.setState({ errMsg: '' }), 5000); }
@@ -785,12 +798,12 @@ class Page extends Component {
     const apShots = (ap && ap.shots || []).map((u, i) => ({
       u, alt: (ap ? ap.n : '') + ' — ' + T('Ekran görüntüsü ', 'Screenshot ') + (i + 1),
       aria: T('Ekran görüntüsünü büyüt: ', 'Enlarge screenshot: ') + (i + 1),
-      open: () => this.setState({ lb: i })
+      open: () => this.lbGit(i, false)
     }));
     if (ap && v.ap) v.ap = Object.assign({}, v.ap, { ic: ap.ic, img: ap.img, letter: ap.letter, meta: ap.c ? ap.d + ' · ' + ap.c : ap.d, hasShots: apShots.length > 0, shots: apShots });
     else if (v.ap) v.ap = Object.assign({}, v.ap, { meta: v.ap.d || '', hasShots: false, shots: [] });
     v.shotsTitle = T('Uygulamadan ekran görüntüleri', 'App screenshots');
-    v.shotsHint = T('Büyütmek için dokun', 'Tap to enlarge');
+    v.shotsHint = T('Kaydır · büyütmek için dokun', 'Swipe · tap to enlarge');
     const lbIdx = typeof S.lb === 'number' && S.lb >= 0 && S.lb < apShots.length ? S.lb : -1;
     v.lbOpen = lbIdx >= 0;
     v.lbUrl = lbIdx >= 0 ? apShots[lbIdx].u : '';
@@ -803,8 +816,12 @@ class Page extends Component {
     v.lbNextL = T('Sonraki görsel', 'Next screenshot');
     v.closeLb = () => this.setState({ lb: -1 });
     v.lbStop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
-    v.lbPrev = () => { if (apShots.length > 1) this.setState({ lb: (lbIdx - 1 + apShots.length) % apShots.length }); };
-    v.lbNext = () => { if (apShots.length > 1) this.setState({ lb: (lbIdx + 1) % apShots.length }); };
+    v.lbPrev = () => { if (lbIdx > 0) this.lbGit(lbIdx - 1, true); };
+    v.lbNext = () => { if (lbIdx < apShots.length - 1) this.lbGit(lbIdx + 1, true); };
+    v.lbIlk = lbIdx <= 0; v.lbSon = lbIdx >= apShots.length - 1;
+    v.lbPrevSt = v.lbIlk ? 'opacity:.3;cursor:default' : ''; v.lbNextSt = v.lbSon ? 'opacity:.3;cursor:default' : '';
+    v.lbList = lbIdx >= 0 ? apShots.map((sh, i) => ({ u: sh.u, alt: sh.alt, on: i === lbIdx ? 'true' : 'false', aria: T('Görsel ', 'Screenshot ') + (i + 1),
+      st: i === lbIdx ? 'width:22px;background:#F2F4F1' : 'width:8px;background:rgba(242,244,241,.35)', git: () => this.lbGit(i, true) })) : [];
     v.closeDr = () => this.setState({ dr: -1, lb: -1 });
     const u = S.user || {}, p = S.prof || {};
     const ad = p.ad || (u.email || '').split('@')[0] || '';
