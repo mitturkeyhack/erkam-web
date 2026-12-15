@@ -99,7 +99,7 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   KANIT DENEMESİ SÜRÜYOR: 14 sahte kullanıcı deneme01..14@erkam.invalid (auth.users) Erkam testine teste_katil ile girdi → test 'suruyor', baslangic 2026-12-15,
   erkamsocialmedya puanı -225 (DENEME). Sadullah (sadullahakca400) aktif. GERİ ALMA: sahte kullanıcıları sil (cascade), testi kayit/baslangic null yap,
   Sadullah'ı 'kayitli', sahibe +225 ve ilgili puan_hareketleri/notifications sil, Sadullah'ın puan hareketlerini/proof'unu sil.
-  TASARIM ONAY BEKLİYOR: canvas ImeceEpostalar.dc.html (7 e-posta şablonu: hoş geldin/sıra geldi, vitrinde, test başladı testçi+geliştirici, kanıt onaylanmadı, test bitti, testten çıkarıldın).
+  (ONAYLANDI + KODLANDI 2026-12-15) canvas ImeceEpostalar.dc.html (7 e-posta şablonu: hoş geldin/sıra geldi, vitrinde, test başladı testçi+geliştirici, kanıt onaylanmadı, test bitti, testten çıkarıldın).
 - YAPILDI (2026-12-15 02:10): Google Cloud ödeme hesabı açılmadı (TR'de 1.500 TL ön ödeme istiyor, kullanıcı istemedi) → Cloud Vision YOK.
   Yerine Gemini API (ücretsiz kota, secret GEMINI_API_KEY, model env GEMINI_MODEL varsayılan gemini-flash-latest). 013 UYGULANDI: proofs.ai_sonuc/ai_at,
   eski "ekran saati o güne aitse anında onay" kuralı KALDIRILDI; kanıt gelince tetikleyici pg_net ile Edge Function kanit_kontrol'ü çağırır (x-cron-anahtar):
@@ -132,6 +132,11 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   Yeni, gelişmiş renkli tema ile canvas'ta Main tasarımı yeniden çizilecek (rakip analizindeki 12/14 kartı, 4 adım şeridi, panel önizlemesi, "neden gerçek insan" bölümü dahil) → onay → kod.
 - YAPILDI (2026-12-15 11:30): AnaSayfaYeni.dc.html ONAYLANDI ("güzel beğendim") → index.html'de nav altına kayan vitrin (4 slayt, 6 sn) + "Dört adımda" eklendi (build_home);
   eski atölye hero'su (id=top) ve diğer bölümler aşağıda kaldı. Vitrin metinleri şimdilik yalnız TR (EN çevirisi eksik). Mobil/masaüstü Playwright ekran görüntüsü temiz.
+- YAPILDI (2026-12-15 11:40): DENEME VERİSİ TEMİZLENDİ (14 sahte kullanıcı, -225, deneme kanıtları; Erkam testi tekrar 'kayit', 1 üye Sadullah). Yönetici şifresi oluşturuldu (1 güvenli cihaz).
+  E-POSTALAR (tasarım onaylı): 016 UYGULANDI eposta_kuyrugu + tetikleyiciler (hos_geldin: profil açılınca/sıra gelince; vitrinde: sahiplik_onay; test_basladi_testci/_gelistirici; test_bitti;
+  kanit_red; cikarildin) + pg_cron 'imece-eposta' 2 dk → Edge Function eposta_gonder (Gmail SMTP, HTML + düz metin, dil profiles.dil tr/en, hatirlatma=false ise hos_geldin dışı atlanır,
+  .invalid adresler atlanır, 3 denemede 'hata'). Deneme e-postası (test_basladi_gelistirici) erkamsocialmedya'ya GÖNDERİLDİ. Butonlar SITE_URL (varsayılan canlı adres) → alan adı gelince secret SITE_URL.
+  YAPILACAK: gunluk_rapor içindeki PANEL bağlantısı eski panel-ef5d… → yonetim.html yapılmalı.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
