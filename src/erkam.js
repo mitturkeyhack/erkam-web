@@ -58,7 +58,8 @@
     var K = { apps_ad_check: T('Uygulama adını yaz (2–60 harf).', 'Enter the app name (2–60 characters).'),
       apps_package_name_check: T('Paket adı com.ornek.uygulama biçiminde olmalı.', 'Package name must look like com.example.app.'),
       apps_opt_in_link_check: T('Play test bağlantısı https://play.google.com/apps/testing/... olmalı.', 'The Play test link must be https://play.google.com/apps/testing/...'),
-      apps_gizlilik_link_check: T('Gizlilik politikası bağlantısı https:// ile başlamalı.', 'The privacy policy link must start with https://') };
+      apps_gizlilik_link_check: T('Gizlilik politikası bağlantısı https:// ile başlamalı.', 'The privacy policy link must start with https://'),
+      apps_simge_check: T('Geçerli bir uygulama logosu (simge) seç.', 'Choose a valid app icon (logo).') };
     for (var k in K) if (m.indexOf(k) >= 0) return K[k];
     if (/violates|constraint|duplicate key|null value/i.test(m)) return T('Bilgilerden biri eksik ya da hatalı. Kontrol edip tekrar dene.', 'Something is missing or invalid. Check and try again.');
     if (/Failed to fetch|NetworkError|network/i.test(m)) return T('İnternet bağlantısı yok gibi. Tekrar dene.', 'Looks like you are offline. Try again.');
@@ -70,6 +71,11 @@
     get state() { return cur; },
     onChange: function (f) { subs.push(f); if (cur.ready) f(cur); },
     refresh: async function () { await loadProfile(); emit(); },
+    simgeUrl: function (p) {
+      if (!p) return '';
+      if (/^https:\/\//.test(p)) return p;
+      return URL + '/storage/v1/object/public/simgeler/' + String(p).split('/').map(encodeURIComponent).join('/');
+    },
     google: async function () {
       var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } });
       if (r.error) throw new Error(msg(r.error));

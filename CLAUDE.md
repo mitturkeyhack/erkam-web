@@ -12,8 +12,8 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
-## >>> DEVİR NOTU (2026-12-15 14:40) — BURADAN BAŞLA <<<
-Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
+## >>> DEVİR NOTU (2026-12-15 15:20) — BURADAN BAŞLA <<<
+Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** + **Zorunlu uygulama logosu (simge)** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
 
 ### Antigravity'de bunları yaptım (2026-12-15, Claude'a devir özeti)
 1. **TELEGRAM BOTU (`@ErkamImeceBot`, kullanıcı adı onaylı, profil resmi `erkam-simge.png`):**
@@ -48,11 +48,18 @@ Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı
    - Gizli değerler: `system_settings` (`cron_anahtar`, `tuz`, `telegram_webhook_secret`) YALNIZ sunucu okur; Edge Function secrets: `SMTP_PASS`, `GEMINI_API_KEY`, `GOOGLE_SA_JSON`, `TELEGRAM_TOKEN`.
    - Cron işleri (10 adet): `imece-gunluk` (00:30 TR), `imece-oto-onay` (saatlik), `imece-gunluk-rapor` (07:00 TR), `imece-eposta` (2 dk), `imece-kanit-tekrar` (5 dk), `imece-itiraz-sure`, `imece-cihaz-temizle`, `yonetici-oturum-temizle`, `imece-telegram` (1 dk), `imece-telegram-hatirlatma` (20:00 TR).
    - Dokunulmayanlar: giriş (Google + sihirli bağlantı + Turnstile), İmece akışı, Gemini kanıt kontrolü, itiraz, e-postalar (`eposta_kuyrugu` + `eposta_gonder`), yönetim paneli.
+5. **UYGULAMA LOGOSU ZORUNLU (2026-12-15 15:20, CANLI):**
+   - **Migration `025_uygulama_logosu.sql` (UYGULANDI):** `apps.simge text` (check: 5–300 karakter, `^[a-zA-Z0-9._/-]+$`, `..` yok, başta/sonda `/` yok). Yeni **herkese açık** Storage kovası `simgeler` (512 KB, webp/png/jpeg/gif/avif); politikalar: herkes okur, oturumlu kullanıcı yalnız kendi `<uid>/` klasörüne yükler/günceller/siler. `simge_ekle(p_app, p_dosya)` RPC (yalnız sahip, `_hiz_siniri` 10/60 sn, yol `<uid>/...`). `uygulama_ekle(..., p_gunluk_soru, p_simge default null)` (eski 5 argümanlı sürüm kaldırıldı, geriye dönük uyumlu). `imece_vitrin()` sonuna `simge` sütunu (anon da görür), `gelistirici_paneli()` uygulamalarına `simge` eklendi.
+   - **`src/erkam.js`:** `Erkam.simgeUrl(yol)` → `.../storage/v1/object/public/simgeler/<yol>`; `apps_simge_check` için anlaşılır hata.
+   - **İmece (`build.py` → `site/imece.html`):** 1. adımda gerçek logo seçici (`#icon-file`, `accept="image/*"`), tarayıcıda ortadan kare kırpılıp **256×256 WebP ≤100 KB**'a küçültülür + önizleme + "Logoyu değiştir". Logo yoksa 2. adıma geçilmez: TR "Uygulamanın logosunu (simge) ekle." / EN "Add your app icon (logo).". Gönderimde `simgeler/<uid>/simge-<sha16>.webp` yüklenir, `uygulama_ekle(p_simge)` çağrılır. Logolar: vitrin kartı, detay çekmecesi, Testlerim, Benim uygulamalarım, 4. adım özeti (`object-fit: cover; border-radius: 23%`); simge yoksa eski baş harf yedeği.
+   - **Geliştirici paneli:** başlıkta uygulama logosu + uygulama hap düğmelerinde 20px logo. **Hesabım:** test kartlarında logo (`app:apps(ad,simge)`).
+   - **Erkam:** `site/img/erkam-simge.png` → `simgeler/3fdcd9d1-12d9-4445-97d0-3adc98277690/erkam-simge.png` yüklendi ve canlı Erkam uygulamasına (`com.mitturkeyhack.erkam`) bağlandı (vitrinde görünüyor). Bunun için `ornek_yukle_gecici` geçici olarak yeniden deploy edildi, sonra tekrar 404 boş koda döndürüldü (panelden silinebilir).
+   - `vercel.json` CSP `img-src` zaten Supabase'i içeriyor (değişmedi). Playwright masaüstü + 375px: canlı vitrin/çekmece logosu, zorunlu uyarı TR/EN, küçültme, Testlerim/Geliştirici/Hesabım — sıfır hata, sıfır taşma.
 
 SIRADAKİ İŞLER (sırayla):
-1. Kullanıcı yeni **Erkam** uygulamasını ekleyecek (İmece'den gerçek akışla).
+1. Erkam uygulaması İmece'de (kayıt aşaması) — testçi toplanmasını izle.
 2. INSTAGRAM (`@erkam.app`): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
-3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını sil; 2 yetim Storage dosyası (+ silinen eski Erkam'ın 3 örnek görseli); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde).
+3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını sil; 2 yetim Storage dosyası (+ silinen eski Erkam'ın 3 örnek görseli); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde); kullanılmayan eski logo dosyaları `simgeler`'de birikebilir (logo değişince eskisi silinmiyor).
 Not: Gemini zaman zaman 503 (yoğun) — `kanit_kontrol` yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
 
 ## Kararlar
