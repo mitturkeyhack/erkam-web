@@ -55,10 +55,10 @@
       var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } });
       if (r.error) throw new Error(msg(r.error));
     },
-    magic: async function (email) {
+    magic: async function (email, captcha) {
       email = String(email || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Geçerli bir e-posta adresi yaz.');
-      var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: back(), shouldCreateUser: true } });
+      var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: back(), shouldCreateUser: true, captchaToken: captcha || undefined } });
       if (r.error) throw new Error(msg(r.error));
     },
     signOut: async function () { await sb.auth.signOut(); },

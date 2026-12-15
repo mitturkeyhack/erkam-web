@@ -3,14 +3,18 @@ class Page extends Component {
     if (super.componentDidMount) super.componentDidMount();
     try { const q = new URLSearchParams(location.search).get('sonra'); if (q && /^[a-z]+\.html(#[a-z]+)?$/.test(q)) sessionStorage.setItem('erkam-sonra', q); } catch (e) {}
     if (/[?&]kayit=1/.test(location.search)) this.setState({ kayit: true });
+    // Bot koruması (Cloudflare Turnstile): e-posta bağlantısı için
+    const ts = document.createElement('script'); ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; ts.async = true;
+    ts.onload = () => ['ts1', 'ts2'].forEach((id) => { const el = document.getElementById(id); if (el && window.turnstile) window.turnstile.render(el, { sitekey: '0x4AAAAAAGwkqILIKXhvULoL', language: 'tr', size: 'flexible', callback: (t) => { this._ts = t; }, 'expired-callback': () => { this._ts = null; } }); });
+    document.head.appendChild(ts);
     Erkam.onChange((a) => { if (a.user) { let h = 'hesap.html'; try { h = sessionStorage.getItem('erkam-sonra') || h; sessionStorage.removeItem('erkam-sonra'); } catch (e) {} location.replace(h); } });
   }
   bag(id) {
     const m = ((document.getElementById(id) || {}).value || '').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { this.setState({ mesaj: 'Geçerli bir e-posta adresi yaz.', hata: true }); return; }
     this.setState({ mesgul: true, mesaj: '' });
-    Erkam.magic(m).then(() => this.setState({ mesgul: false, hata: false, mesaj: 'Bağlantı gönderildi. ' + m + ' adresine gelen e-postadaki bağlantıya dokun.' }))
-      .catch((e) => this.setState({ mesgul: false, hata: true, mesaj: Erkam.msg(e) }));
+    Erkam.magic(m, this._ts).then(() => this.setState({ mesgul: false, hata: false, mesaj: 'Bağlantı gönderildi. ' + m + ' adresine gelen e-postadaki bağlantıya dokun.' }))
+      .catch((e) => { this.setState({ mesgul: false, hata: true, mesaj: /captcha/i.test(String(e && e.message || e)) ? 'Robot doğrulamasını tamamla, sonra tekrar dene.' : Erkam.msg(e) }); try { window.turnstile && window.turnstile.reset(); } catch (x) {} this._ts = null; });
   }
   renderVals() {
     const v = super.renderVals(), S = this.state;

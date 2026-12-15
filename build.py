@@ -972,6 +972,7 @@ def build_login():
     body = body.replace(G, G.replace('class="btn"', 'class="btn" onClick="{{google}}" disabled="{{mesgul}}"'), 1)
     body = body.replace('Kullanım koşullarını ve KVKK metnini', '<a href="yasal.html#kosul" style="color:inherit">Kullanım koşullarını</a> ve <a href="yasal.html#kvkk" style="color:inherit">KVKK metnini</a>', 1)
     kutu = '<sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>'
+    body = body.replace('<input id="gm1"', '<div id="ts1" style="min-height:65px"></div><input id="gm1"', 1).replace('<input id="gm2"', '<div id="ts2" style="min-height:65px"></div><input id="gm2"', 1)
     for etiket in ['Giriş bağlantısı gönder</button>', 'Hesabımı aç</button>']:
         k = body.index(etiket) + len(etiket); body = body[:k] + kutu + body[k:]
     helmet = helmet.replace('</style>', CSS_GIRIS + '</style>', 1)
