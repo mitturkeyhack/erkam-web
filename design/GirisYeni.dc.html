@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Giriş — akışkan geçiş</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.btn{cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px)}
+/* Yalnız transform + opacity: ekran kartında çizilir, takılmaz */
+.akis{will-change:transform;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+.form{will-change:transform,opacity;transition:opacity .45s ease, transform .7s cubic-bezier(.22,1,.36,1)}
+.form.kapali{opacity:0;pointer-events:none}
+.form.acik{transition-delay:.45s}
+.top{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform;transition-property:transform;transition-timing-function:cubic-bezier(.76,0,.24,1)}
+.top>.kure{right:auto;bottom:auto}
+.kure{position:absolute;inset:0;border-radius:50%;will-change:transform;animation:sal 7s ease-in-out infinite}
+.pano{will-change:opacity,transform;transition:opacity .4s ease, transform .6s cubic-bezier(.22,1,.36,1)}
+.pano.kapali{opacity:0;pointer-events:none;transform:translate3d(0,12px,0)}
+.pano.acik{transition-delay:.55s}
+@keyframes sal{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
+.dalgala{animation:dal 9s ease-in-out infinite;transform-origin:center}
+@keyframes dal{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)}}
+.alan{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(10,18,32,.16);font-size:16px;background:#F7F8F6;transition:border-color .2s, background .2s}
+.alan:focus{outline:none;border-color:#10B981;background:#fff}
+@media (prefers-reduced-motion: reduce){.akis,.form,.top,.pano{transition-duration:.01s}.kure,.dalgala{animation:none}}
+</style>
+</helmet>
+<div style="box-sizing:border-box;min-height:760px;display:flex;padding:0;background:radial-gradient(70% 70% at 20% 10%,#0F3B33,#070D18 70%);font-family:'Source Serif 4',Georgia,serif;color:#0A1220">
+<div style="position:relative;width:100%;min-height:100%;height:auto;flex:1;overflow:hidden;background:#FFFFFF">
+
+  <!-- Giriş formu (sağda) -->
+  <div class="form {{gSinif}}" style="position:absolute;top:0;bottom:0;right:0;width:44%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 max(48px,calc((44vw - 440px)/2));transform:translate3d({{gX}},0,0)">
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Giriş yap</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Google ile tek dokunuş ya da e-postana giriş bağlantısı.</p>
+    <button type="button" class="btn" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6c1.9-5.6 7.2-9.7 13.6-9.7z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg> Google ile devam et</button>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,18,32,.5)"><span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span>ya da<span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span></div>
+    <input class="alan" placeholder="e-posta adresin">
+    <button type="button" class="btn" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">Giriş bağlantısı gönder</button>
+  </div>
+
+  <!-- Hesap oluştur formu (solda) -->
+  <div class="form {{kSinif}}" style="position:absolute;top:0;bottom:0;left:0;width:44%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 max(48px,calc((44vw - 440px)/2));transform:translate3d({{kX}},0,0)">
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Hesap oluştur</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Ücretsiz. Şifre yok; Google ya da e-posta yeter.</p>
+    <button type="button" class="btn" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><b style="color:#4285F4">G</b> Google ile hesap aç</button>
+    <input class="alan" placeholder="e-posta adresin">
+    <button type="button" class="btn" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">Hesabımı aç</button>
+    <span style="font-size:13px;line-height:1.5;color:rgba(10,18,32,.55)">Devam ederek Kullanım koşullarını ve KVKK metnini kabul edersin.</span>
+  </div>
+
+  <!-- Akışkan yeşil katman: kartın 1.2 katı genişlik, iki yanı dalgalı; yalnız kayar -->
+  <div class="akis" style="position:absolute;top:0;bottom:0;left:-20%;width:120%;transform:translate3d({{kay}},0,0);pointer-events:none">
+    <svg class="dalgala" viewBox="0 0 1200 600" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+      <defs>
+        <linearGradient id="yesil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset=".45" stop-color="#059669"/><stop offset="1" stop-color="#064E3B"/></linearGradient>
+        <radialGradient id="parilti" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M150 0 C90 110 210 210 130 320 C60 420 190 510 120 600 L640 600 C720 520 590 430 680 330 C770 230 610 120 700 0 Z" fill="url(#yesil)"/>
+      <path d="M150 0 C90 110 210 210 130 320 C60 420 190 510 120 600 L640 600 C720 520 590 430 680 330 C770 230 610 120 700 0 Z" fill="url(#parilti)"/>
+    </svg>
+  </div>
+
+  <!-- Küreler: katmandan ayrı, her biri kendi hızında süzülür (arkadan gelir), kartın içinde kalır -->
+  <span class="top" style="transform:translate3d({{t1}},0);transition-duration:1.25s;transition-delay:.05s"><span class="kure" style="width:150px;height:150px;background:radial-gradient(circle at 30% 28%,#D1FAE5,#34D399 40%,#065F46);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)"></span></span>
+  <span class="top" style="transform:translate3d({{t2}},0);transition-duration:1.45s;transition-delay:.12s"><span class="kure" style="width:60px;height:60px;background:radial-gradient(circle at 30% 30%,#FEF3C7,#F0C060 50%,#B45309);animation-duration:8s;animation-direction:reverse"></span></span>
+  <span class="top" style="transform:translate3d({{t3}},0);transition-duration:1s"><span class="kure" style="width:24px;height:24px;background:rgba(255,255,255,.4);animation-duration:5s"></span></span>
+
+  <!-- Yeşil alandaki yazılar: her durumun kendi bloğu, görünen yeşil alanın içinde kalır -->
+  <sc-for list="{{panolar}}" as="p" hint-placeholder-count="2"><div class="pano {{p.sinif}}" style="position:absolute;top:0;bottom:0;{{p.yer}};width:40%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 max(40px,calc((40vw - 460px)/2));color:#fff;z-index:2">
+    <span style="display:flex;align-items:center;gap:12px;font:700 24px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em"><img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:11px;display:block;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)">erkam</span>
+    <h1 style="margin:0;font:800 clamp(28px,3.4vw,36px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere">{{p.baslik}}</h1>
+    <p style="margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.88)">{{p.alt}}</p>
+    <button type="button" class="btn" onClick="{{degis}}" style="align-self:flex-start;min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.1);color:#fff;font:600 15px 'Bricolage Grotesque',sans-serif;white-space:nowrap">{{p.dugme}}</button>
+  </div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kayit: false }; }
+  renderVals() {
+    const k = this.state.kayit;
+    const T = (x, y) => (x / 10) + '%,' + (y / 6) + '%';
+    return {
+      // Katman: giriş 0, kayıt %48,3 (sol dalga kartın ortasına gelir). Küreler aynı yöne, farklı hızla.
+      kay: k ? '48.3%' : '0%',
+      t1: k ? T(830, 440) : T(270, 440), t2: k ? T(890, 64) : T(110, 64), t3: k ? T(560, 120) : T(340, 120),
+      panolar: [
+        { yer: 'left:0', sinif: k ? 'kapali' : 'acik', baslik: 'İmece’ye katıl', alt: 'Uygulamanı 12 gerçek testçiyle 14 günde Google Play’e hazırla. Ücretsiz.', dugme: 'Hesap oluştur' },
+        { yer: 'right:0', sinif: k ? 'acik' : 'kapali', baslik: 'Tekrar hoş geldin', alt: 'Zaten hesabın var mı? Testlerin ve puanın seni bekliyor.', dugme: 'Giriş yap' }],
+      degis: () => this.setState({ kayit: !k }),
+      gSinif: k ? 'kapali' : 'acik', gX: k ? '40px' : '0px',
+      kSinif: k ? 'acik' : 'kapali', kX: k ? '0px' : '-40px'
+    };
+  }
+}
+</script>
+</body>
+</html>

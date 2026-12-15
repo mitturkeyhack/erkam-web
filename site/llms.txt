@@ -1,0 +1,12 @@
+# Erkam — Uygulama atölyesi
+
+> Sadullah Akça'nın ("Erkam") Android uygulama atölyesi: esnaf, okul, cami ve topluluklar için özel uygulamalar yapar. Sitede ödeme yoktur.
+
+## Sayfalar
+- [Ana sayfa](https://erkam-web.vercel.app/): atölye, uygulamalar, SSS, teklif formu
+- [Erkam İmece](https://erkam-web.vercel.app/imece): Android geliştiricileri için karşılıklı kapalı test topluluğu (Google Play'in 12 testçi / 14 gün şartı). Puanla çalışır; puan satılmaz, paraya çevrilmez.
+- [Yasal metinler](https://erkam-web.vercel.app/yasal): kullanım koşulları, KVKK, çerez politikası, hizmet sözleşmesi, İmece kuralları, iptal-iade
+
+## İletişim
+- E-posta: erkamsocialmedya@gmail.com
+- Instagram: @erkam.app

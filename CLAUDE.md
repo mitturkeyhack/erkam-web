@@ -44,6 +44,131 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
      Tablolar o zaman eklenir: ig_automation_rules, ig_messages, ig_scheduled_posts (ig_conversations/ig_bot_settings gereksiz,
      ayarlar system_settings'e).
 
+## YENİ OTURUM BURADAN (2026-12-14 gece)
+- İşler `faz1` dalında (main'e gitmedi, yayın değişmedi). Önce: `git fetch origin faz1 && git checkout faz1`.
+- Faz 1 altyapısı TAMAM: Supabase erkam-web (şema + kurallar + pg_cron), Google girişi (üretimde), SMTP (Gmail).
+- YAPILDI (bu oturum, site tarafı 1. kısım):
+  - `src/vendor/supabase.js` (supabase-js 2.120 UMD, kendi sunucumuzdan; CSP script-src 'self' kalsın diye CDN yok).
+  - `src/erkam.js`: `window.Erkam` — istemci (publishable anahtar), `google()`, `magic(email)`, `signOut()`, `rpc()`, `onChange(f)` (user + profiles satırı).
+  - Ana sayfa: giriş penceresi gerçek (Google + sihirli bağlantı, hata kutusu `lgErr`), oturum açıkken hesap menüsü, `?giris=1` pencereyi açar.
+  - `hesap.html` (build_account): ad, e-posta, puan, İmece testlerim (test_members), bildirim anahtarı → profil_guncelle(hatirlatma), çıkış, veri indir/sil → mailto.
+    Oturum yoksa index.html?giris=1'e gider. Teklif bölümü teklif yoksa gizli (teklifler hâlâ e-postayla).
+  - vercel.json CSP: connect-src'ye supabase https+wss, img-src'ye blob: ve googleusercontent eklendi.
+  - Sahte oturumla Playwright'ta denendi, konsol hatası yok. Gerçek girişle henüz DENENMEDİ (önizleme dağıtımında denenmeli; Supabase yönlendirme izinlerine önizleme adresi eklenmeli).
+- UYGULANDI (2026-12-14): `supabase/migrations/003_site_vitrin_storage.sql` (imece_vitrin() + `kanitlar` Storage kovası/RLS + sahibe yonetici rolü) .
+- YAPILDI (2. kısım): Önizleme https://erkam-web-git-faz1-mitturkeyhack.vercel.app (Vercel korumalı; Supabase yönlendirme izinlerine eklendi). Google girişi gerçek hesapla denendi, çalışıyor.
+  - 004_sahiplik.sql UYGULANDI: apps.gizlilik_link, yeni uygulama_ekle(p_ad,p_package,p_opt_in_link,p_gizlilik_link,p_gunluk_soru) → (test,app,kod); onaysız eski taslak silinir;
+    vitrin + teste_katil yalnız sahiplik_onay uygulamalar. Edge Function `sahiplik_kontrol` (gizlilik sayfası / Play sayfasında kodu arar, onaylar; CORS: canlı + önizleme adresi).
+  - imece.html artık design/Imece.dc.html'den derleniyor (build_imece): vitrin=imece_vitrin(), Katıl=teste_katil, Uygulama ekle 4 adım (2. adımda uygulama_ekle, 3. adımda sahiplik_kontrol),
+    Testlerim = kendi test_members + proofs, kanıt = WebP ≤150KB + sha256 + 8x8 aHash → Storage kanitlar/<uid>/<test>/... → kanit_gonder. Benim uygulamam paneli gerçek kayıt sayısı.
+    Örnek bölümler gizlendi (bekleyen "Hesap Defteri", Fer özeti, testçi adları, kategoriler, Erkam vitrini).
+  - mini.js: disabled/checked/hidden="{{x}}" false ise yazılmıyor (önceden "false" yazıp kilitliyordu).
+- DENEME (2026-12-14 22:10, önizleme) BAŞARILI: erkamsocialmedya hesabıyla Erkam (com.mitturkeyhack.erkam) eklendi → kod ERKAM-AEEE →
+  sahiplik_kontrol kod yokken doğru reddetti → sahiplik ELLE onaylandı (SQL, kullanıcı onayıyla) → "Erkam vitrinde". Çıkış → sadullahakca400 hesabıyla giriş →
+  vitrinde Erkam 0/15 → Kayıt ol → "Kaydoldun" (1/15). Kanıt yükleme denenmedi (test 15 kişide başlar).
+  Gerçek veride şimdi: Erkam uygulaması + testi (kayit), 1 üye (Sadullah). Gerekirse silinir.
+- KARAR (kullanıcı, 22:04): Kapalı test uygulamalarının Play sayfası herkese açık değil, sunucu okuyamaz. Kodu Play Console'a/ gizlilik sayfasına yapıştırmak + EKRAN GÖRÜNTÜSÜ yükleme
+  seçeneği eklenecek: sahiplik_kontrol kodu bulamazsa "Ekran görüntüsü yükle" → yönetici elle onaylar (Yönetim paneline "sahiplik bekleyenler" listesi). Tasarımı canvas'ta yapılıp onaylanacak.
+- YAPILDI (22:25, tasarım onaylı: canvas ImeceSahiplik.dc.html, design/ kopyası): sahiplik 3 yol. 005 UYGULANDI (apps.sahiplik_yontem/gorsel/okunan/bekliyor/tarih,
+  sahiplik_gorsel_gonder, sahiplik_kuyrugu, sahiplik_karar — yalnız yonetici). sahiplik_kontrol v2: yontem sayfa|play|gorsel. play = Play Developer Reporting apps:search,
+  gorsel = Cloud Vision OCR (kod+paket okunursa otomatik onay, yoksa kuyruk). İkisi de Supabase secret GOOGLE_SA_JSON ister — HENÜZ YOK (play "birkaç gün içinde" der, gorsel kuyruğa düşer).
+  Site: imece 3. adım 3 sekme (src/imece_s3.html), yonetim.html = sahiplik kuyruğu (noindex). Önizlemede denendi (Deneme uygulaması silindi).
+  YAPILDI (22:30): Play Developer Reporting API + Cloud Vision API etkin; hizmet hesabı imece-robot@erkam-web.iam.gserviceaccount.com (rol yok) açıldı, sitede yazıyor.
+  YAPILDI (22:35): kullanıcı GOOGLE_SA_JSON'u koydu. Robot, Play Console'a ERKAM için salt okunur davet edildi. Deneme: Play apps:search com.mitturkeyhack.erkam'ı GÖRÜYOR (play yolu çalışıyor).
+  Vision: 'billing disabled' (403) — ödeme hesabı bağlanmadan OCR çalışmaz; o zamana kadar ekran görüntüleri yönetici kuyruğuna düşer. Geçici sa_test fonksiyonu 404 dönen boş koda çevrildi (panelden silinebilir). Eski not: Google Cloud erkam-web projesinde hizmet hesabı + Play Developer Reporting API + Cloud Vision API aç, anahtarı kullanıcı Supabase secrets'a GOOGLE_SA_JSON olarak yapıştırır;
+  robot e-postasını sitedeki v.robot'a yaz. Kuyruk e-posta bildirimi yok (yalnız notifications tablosu).
+- YAPILDI (22:45): Google Grubu erkam-imece@googlegroups.com (herkes katılır, yalnız sahip yazar) açıldı; Erkam Play kapalı testine eklendi (eski erkam-testcler de duruyor).
+  Sitede "Gruba katıl" gerçek bağlantı, 2. adımda grup adresi yazıyor. Kanıt otomatik onayı 24 saat (006 + Imece/Yasal/Yonetim metinleri, canvas da).
+  007 UYGULANDI: proofs.supheli (farklı hesaptan aynı sha256/phash → şüpheli, oto_onay atlar, yöneticiye bildirim), yeni hesap ilk 7 gün en fazla 2 teste,
+  güven < 50 yeni teste giremez (test_members tetikleyicisi). Cihaz/IP toplama YAPILMADI (KVKK metni gerekir; kullanıcıya sorulacak).
+  ONAYLANDI + KODLANDI (22:55): canvas ImeceSira.dc.html. 008 UYGULANDI: system_settings.kayit_limiti (varsayılan 20, 0=sınırsız), profiles.bekleme
+  (yeni profil sınır doluysa sıraya; yönetici de sayılır), kayit_durumu(), kayit_ozet(), kayit_limiti_ayarla(n) (yalnız yonetici; sıradakileri kayıt sırasıyla alır,
+  notifications 'kayit_acildi'), sıradakiler teste katılamaz/uygulama ekleyemez (tetikleyiciler). Site: sira.html (TR/EN, noindex), imece.html bekleme → sira.html,
+  yonetim.html üstte "Kayıt sınırı" kartı. E-POSTA YOK: metinler "Telegram'dan duyuracağız / sayfa seni alır" diye değiştirildi (tasarımda e-posta yazıyordu).
+- YAPILDI (2026-12-15 00:45): Yönetim sayfası (ESKİ, 015'te yonetim.html oldu) GİZLİ adreste: site/panel-ef5d4e043699.html (build.py ADMIN sabiti; yonetim.html silindi; hiçbir yerde bağlantı yok,
+  noindex; veriler zaten yalnız rol=yonetici'ye açık). 009 UYGULANDI: aynı cihaz/ağ kontrolü — KİMSEYİ ENGELLEMEZ, yalnız yöneticiye: cihaz_izleri (tarayıcı localStorage
+  'erkam-cihaz' rastgele kimlik + IP /24|/64 ağının tuzlu sha256 özeti; ham IP yok; 30 gün sonra pg_cron 'imece-cihaz-temizle' siler), cihaz_bildir() (erkam.js girişte çağırır),
+  supheler tablosu (ayni_cihaz / ayni_ag / ayni_kanit), supheli_listesi() (ad + e-posta görünür) + supheli_bakildi(). Panelde "Şüpheliler" kartı. KVKK metnine (TR/EN, canvas da) eklendi.
+- Google Grubu erkam-imece: üye listesi ve e-postaları YALNIZ grup sahibi görür (2026-12-15).
+- YAPILDI (2026-12-15 00:55) 010+011 UYGULANDI: kanıt OTOMATİK KONTROL (proofs_oto_kontrol): şüpheli değil + ekran_saati o test gününe ait (İstanbul) → anında 'oto_onay' (+1);
+  şüpheli → panelde "Kanıtı onayla/Reddet" (kanit_karar yönetici de yapabilir); diğerleri geliştirici/24 saat. Yasal kural metni (TR/EN, canvas) güncellendi.
+  Site hataları: erkam.js window error/unhandledrejection → hata_bildir() (anon da; dakikada 20, aynı hata saatte 1) → panelde "Site hataları" + Temizle.
+  Edge Function gunluk_rapor (verify_jwt false, x-cron-anahtar = system_settings.cron_anahtar), pg_cron 'imece-gunluk-rapor' 04:00 UTC = 07:00 TR (pg_net):
+  onaylı kanıt + karara bağlanmış sahiplik görüntülerini Storage'dan siler (1 GB), yöneticiye özet e-posta. E-POSTA İÇİN secret SMTP_PASS (Gmail uygulama şifresi) GEREKİR — yoksa yalnız temizlik. Elle deneme 200 döndü.
+- (01:00) SMTP_PASS kondu, günlük rapor e-postası gönderildi (eposta:true). 012: DB saat dilimi Europe/Istanbul (current_date doğru gün).
+  KANIT DENEMESİ SÜRÜYOR: 14 sahte kullanıcı deneme01..14@erkam.invalid (auth.users) Erkam testine teste_katil ile girdi → test 'suruyor', baslangic 2026-12-15,
+  erkamsocialmedya puanı -225 (DENEME). Sadullah (sadullahakca400) aktif. GERİ ALMA: sahte kullanıcıları sil (cascade), testi kayit/baslangic null yap,
+  Sadullah'ı 'kayitli', sahibe +225 ve ilgili puan_hareketleri/notifications sil, Sadullah'ın puan hareketlerini/proof'unu sil.
+  (ONAYLANDI + KODLANDI 2026-12-15) canvas ImeceEpostalar.dc.html (7 e-posta şablonu: hoş geldin/sıra geldi, vitrinde, test başladı testçi+geliştirici, kanıt onaylanmadı, test bitti, testten çıkarıldın).
+- YAPILDI (2026-12-15 02:10): Google Cloud ödeme hesabı açılmadı (TR'de 1.500 TL ön ödeme istiyor, kullanıcı istemedi) → Cloud Vision YOK.
+  Yerine Gemini API (ücretsiz kota, secret GEMINI_API_KEY, model env GEMINI_MODEL varsayılan gemini-flash-latest). 013 UYGULANDI: proofs.ai_sonuc/ai_at,
+  eski "ekran saati o güne aitse anında onay" kuralı KALDIRILDI; kanıt gelince tetikleyici pg_net ile Edge Function kanit_kontrol'ü çağırır (x-cron-anahtar):
+  Gemini telefon ekranı mı / uygulama açık mı / okunan tarih / düzenleme izi → onay (+1) | supheli (supheler 'ai_supheli', panelde) | belirsiz (geliştirici/24 saat).
+  Gemini yoksa/kota dolarsa eski akış. sahiplik_kontrol v6: görsel yolu Gemini ile okur. Anahtar denemesi 200. GERÇEK KANITLA HENÜZ DENENMEDİ.
+  YAPILDI: KVKK (TR/EN) Gemini cümlesi + İmece kural metni güncellendi (canvas da).
+  014 UYGULANDI: apps.ornek_gorseller (geliştiricinin uygulama içi örnek ekranları, 2-4 adet, 1. adımdaki tasarımdaki "Ekran görüntüleri en az 2" alanı artık gerçek),
+  ornek_gorsel_ekle RPC, Storage kanitlar/<uid>/ornek/. kanit_kontrol v2: kanıtı örneklerle karşılaştırır (orneklerle_uyumlu hayir → şüpheli).
+  Erkam uygulamasına 3 örnek görsel eklendi (kullanıcının telefon ekranları; geçici ornek_yukle_gecici fonksiyonu ile, sonra 404 yapıldı, panelden silinebilir).
+  Birden çok hesaptan Gemini anahtarı ile kota aşma YAPILMAYACAK (Google kuralı).
+- YAPILDI (02:40) 015 UYGULANDI: Yönetim paneli artık site/yonetim.html (gizli panel-ef5d… adresi KALDIRILDI); Hesabım'da yalnız rol=yonetici'ye "Yönetim paneli" düğmesi.
+  Kapı: yonetici_sifre (bcrypt), yonetici_cihazlar (localStorage 'erkam-yonetici' rastgele anahtar, DB'de sha256), yonetici_oturumlar (JWT session_id).
+  İlk giriş şifre oluştur → cihaz güvenli; yeni cihazda bir kez şifre (15 dk'da 5 deneme). TÜM yönetici RPC'leri + Storage yönetici okuması _yonetici_oturum() ister (sunucu tarafı).
+  Panelde "Güvenli cihazlarım" kartı (kaldır). Şifre unutulursa: delete from yonetici_sifre where uye=… (kullanıcı onayıyla). IP ile değil cihaz anahtarıyla (mobil IP değişir).
+- (02:45) Hesabım'da "Yönetim paneli" düğmesi puan kartına taşındı. imece.html hatası düzeltildi (örnek ekranlar sc-for each= → list=; mini.js:70 TypeError).
+  YARIN BURADAN: kullanıcı yönetim paneline girip şifre oluşturacak → Şüpheliler kartında ai_supheli kanıtı (proof 44dc02f7…) görünmeli → sonra deneme verisini geri al
+  (yukarıdaki GERİ ALMA notu + bu kanıt). Panelde eski "Site hataları" kaydını Temizle.
+- PLAN (kullanıcı, 2026-12-15 02:45) EN SON İŞ — "profesyonel panel görünümü": kullanıcı 6 Instagram videosu gösterdi (Glassy Sidebar V12, Liquid login animasyonu,
+  SaaS revenue analytics / cohort tablosu, Dashboard V15 açık pastel, Admin Dashboard V2 cam efektli, Dashboard V22 yeşil-beyaz kartlı). Yalnız ŞABLON/ilham; kopya değil.
+  Uygulanacak yerler: testçi ekranı (Testlerim), geliştirici paneli (+ analitik), yönetim paneli, giriş penceresi. Yaklaşım: sol kenar çubuğu (açılır/kapanır),
+  üstte özet kartları (puan, süren test, kanıt), grafik + çizelge (14 gün x 15 testçi ısı haritası = cohort tablosu gibi), cam/blur kartlar, yumuşak geçiş animasyonları,
+  koyu + açık tema. Erkam renkleri (#10B981 yeşil, #0A1220 lacivert) korunur. ÖNCE canvas'ta tasarım → onay → kod.
+  KULLANICI ÖZELLİKLE İSTEDİ: grafikler ve analitik ÇOK İYİ olmalı. Öneri: günlük kanıt oranı çizgi grafiği (onaylı/bekleyen/eksik), testçi tutma eğrisi (14 gün),
+  kohort ısı haritası, Gemini karar dağılımı (onay/şüpheli/belirsiz), en aktif testçiler, geri bildirim sayısı, geliştiriciye "Google'a başvuruya hazır mısın" ilerleme halkası.
+  Gerçek veriden (RPC), etkileşimli (üzerine gelince değer), mobilde de okunur; tasarımdan önce dataviz kurallarına bak.
+- RAKİP (2026-12-15): Destek Hub (destekhub.net) — ÜCRETLİ (paket ~500 TL), 12 SANAL Android cihaz 14 gün her gün ~3 dk uygulamayı açar. Bizim farkımız: ücretsiz, GERÇEK insan,
+  geri bildirim, yedekli 15 kişi (sanal cihaz/ücretli testçi Google'ca reddedilme riski taşır). Onlardan alınacak: ana sayfada "Google'ın şartı 12 kişi / 14 gün" açıklama kartı,
+  "4 adımda" anlatım şeridi, 1–14 gün takvim çizelgesi (bugün vurgulu), Play Console adım adım rehber (test bağlantısı web/Android kopyala), temiz panel önizlemesi.
+- KARAR (kullanıcı, 2026-12-15 02:50): ANA SAYFA YENİDEN SIRALANACAK — İmece (testçi ol / uygulamanı test ettir) EN ÜSTE, "Uygulama atölyesi" (ısmarlama uygulama) aşağıya.
+  Yeni, gelişmiş renkli tema ile canvas'ta Main tasarımı yeniden çizilecek (rakip analizindeki 12/14 kartı, 4 adım şeridi, panel önizlemesi, "neden gerçek insan" bölümü dahil) → onay → kod.
+- YAPILDI (2026-12-15 11:30): AnaSayfaYeni.dc.html ONAYLANDI ("güzel beğendim") → index.html'de nav altına kayan vitrin (4 slayt, 6 sn) + "Dört adımda" eklendi (build_home);
+  eski atölye hero'su (id=top) ve diğer bölümler aşağıda kaldı. Vitrin + Dört adım TR/EN (12:30). giris.html ve gelistirici.html henüz yalnız TR. Mobil/masaüstü Playwright ekran görüntüsü temiz.
+- YAPILDI (2026-12-15 11:40): DENEME VERİSİ TEMİZLENDİ (14 sahte kullanıcı, -225, deneme kanıtları; Erkam testi tekrar 'kayit', 1 üye Sadullah). Yönetici şifresi oluşturuldu (1 güvenli cihaz).
+  E-POSTALAR (tasarım onaylı): 016 UYGULANDI eposta_kuyrugu + tetikleyiciler (hos_geldin: profil açılınca/sıra gelince; vitrinde: sahiplik_onay; test_basladi_testci/_gelistirici; test_bitti;
+  kanit_red; cikarildin) + pg_cron 'imece-eposta' 2 dk → Edge Function eposta_gonder (Gmail SMTP, HTML + düz metin, dil profiles.dil tr/en, hatirlatma=false ise hos_geldin dışı atlanır,
+  .invalid adresler atlanır, 3 denemede 'hata'). Deneme e-postası (test_basladi_gelistirici) erkamsocialmedya'ya GÖNDERİLDİ. Butonlar SITE_URL (varsayılan canlı adres) → alan adı gelince secret SITE_URL.
+- YAPILDI (2026-12-15 12:10): Tasarımlar ONAYLANDI: GelistiriciPanel.dc.html (yorum "güzel") + GirisYeni.dc.html (akışkan giriş, "onay verdim").
+  017 UYGULANDI gelistirici_paneli() (kendi testleri: üyeler ilk ad + durum, kanıtlar). site/gelistirici.html (build_dev, noindex): özet kartları, günlük kanıt çizgi grafiği (yüklenen kanıt, 12 sınır çizgisi),
+  Google'a hazır halkası (testçi/gün/geri bildirim), testçi×gün ısı haritası, ONAY KUYRUĞU (kanit_karar; imzalı görsel), telefonda kenar çubuğu üstte. Bağlantılar: Hesabım + İmece "Benim uygulamalarım".
+  Sahte veriyle Playwright: hata yok.
+  GİRİŞ: site/giris.html (build_login + src/giris_page.js) GirisYeni'den; Google + e-posta bağlantısı, giriş yapmışsa hesap.html'e (ya da ?sonra=x.html). Tüm 'index.html?giris=1' → giris.html;
+  ana sayfadaki eski giriş penceresi açılmak yerine giris.html'e gider. Telefonda yeşil başlık üstte, kayma kapalı. Masaüstü+telefon Playwright temiz.
+- TURNSTILE (2026-12-15 12:05): Cloudflare hesabı (erkamsocialmedya, Google ile) + widget "Erkam" (Managed; hostlar erkam-web.vercel.app + önizleme; alan adı gelince ekle).
+  Site key 0x4AAAAAAGwkqILIKXhvULoL (giris_page.js). Secret Supabase Auth > Attack Protection > CAPTCHA (Turnstile) — KULLANICI YAPIŞTIRDI, KAYDEDİLDİ (12:10). E-postayla giriş denemesi henüz yapılmadı.
+  'Prevent use of leaked passwords' KAPALI kalır (Pro özelliği; sitede şifre yok, gerek yok). Ana sayfadaki eski e-posta giriş kutusu captcha göndermez (giriş butonları zaten giris.html'e gider). erkam.js magic(email, captcha) captchaToken gönderir.
+  CSP: script/frame/connect-src challenges.cloudflare.com. Google OAuth captcha'dan etkilenmez.
+- YAPILDI (12:25): Giriş sayfası TAM EKRAN (kart yok, 100vh; toplar kart yüzdesine göre konumlanır; formlar geniş ekranda ortalı). Canvas GirisYeni de güncellendi.
+  E-POSTA DİLİ: 018 UYGULANDI profiles.dil varsayılan 'en' + dil_secildi; profil_dil(p_dil) RPC. erkam.js: girişte sitede seçili TR/EN (localStorage erkam-lang) ya da ilk girişte
+  tarayıcı dili (tr → tr, diğerleri en) profile yazılır; site dil düğmesi değişince profil de güncellenir. eposta_gonder v2: kuyruğu 1 dk bekletir (ilk girişte dil yazılsın), dil yoksa İngilizce.
+  Mevcut 2 hesap Türkçe kaldı (dil_secildi=true).
+- YAPILDI (12:45) İTİRAZ (tasarım ImeceItiraz.dc.html onaylı): 019 UYGULANDI itirazlar + itiraz_oylari; itiraz_et (red kanıt, 72 saat içinde, testte en fazla 2, isteğe ek görsel),
+  itirazlarim, itiraz_kuyrugu (yalnız rol=kidemli; kendi/aynı test/kendi uygulaması hariç), itiraz_oy (2 aynı oy → karar), kidemli_ozet, itiraz_yonetici_listesi + itiraz_karar (yönetici),
+  pg_cron 'imece-itiraz-sure' 48 saat → 'yonetici'. Haklı → _kanit_onayla (+1); oy uyumu güven +2/-1. Kıdemli terfi: test 'bitirdi' + güven>=80. Storage politikası _itiraz_gorsel.
+  Site: itiraz.html (build_itiraz + src/itiraz_page.js; sol testçi, sağ kıdemli), Hesabım'da "İtirazlar" düğmesi, yönetim panelinde "Karar bekleyen itirazlar" kartı. Sahte veriyle Playwright temiz.
+  YAPILDI (2026-12-15 13:00): eposta_gonder v3 deploy (kanit_red → /itiraz.html, geliştirici e-postaları → /gelistirici.html); gunluk_rapor v4 panel bağlantısı yonetim.html.
+  giris.html + gelistirici.html + itiraz.html TR/EN (localStorage erkam-lang). itiraz: çizimden sonra metin çevirisi (IT_EN sözlüğü; mini.js artık her çizimden sonra componentDidUpdate çağırır).
+- DENEME (2026-12-15 13:00) 14 GÜN SİMÜLASYONU BAŞARILI, SONRA TEMİZLENDİ: 14 sahte + 2 sahte kıdemli; Gemini yanlış uygulamayı şüpheli buldu, geliştirici reddetti,
+  itiraz → 2 kıdemli "ret doğru" → haksız. 14 gün: Sadullah 14 puan + geri bildirim bonusu = 15, kıdemli oldu; 3 gün kaçıran 8. gün çıktı, yedek aktif oldu; test 15. gün 'bitti'.
+  Geliştirici -225'te kalır (borç yalnız başkasını test ederek kapanır — model böyle).
+  BULUNAN/DÜZELTİLEN: (1) reddedilen kanıttan sonra aynı gün yeniden yükleme engelliydi → 021 kısmi unique; gunluk_isler red kanıtı saymıyor.
+  (2) Gemini 503 / pg_net DNS zaman aşımı → kanıt sonsuza dek beklerdi: kanit_kontrol v3 yedek modeller (flash-lite, 2.5-flash), 020 pg_cron 'imece-kanit-tekrar' 5 dk, 6 deneme; sonra geliştirici/24 saat.
+  (3) Hatalı form girişlerinde ham İngilizce veritabanı hatası çıkıyordu → erkam.js msg() TR/EN anlaşılır mesajlar (paket adı, Play bağlantısı, gizlilik bağlantısı, ad).
+- PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
+- SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
+  Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
+  Google onay ekranında supabase.co yerine "Erkam" görünmesi (Google marka doğrulaması ücretsiz; özel alan adı Supabase'de ücretli).
+- Not: Hesap tasarımında eski "emanet" ifadesi koddan "X puan kazandın" diye değiştirildi; tasarım canvas'ında da düzeltilmeli.
+- Yayından önce kullanıcıya göster; main'e birleştirme/yayın ancak "yayınla" deyince.
+
 ## Sıradaki işler
 1. Alan adı (Natro): kullanıcı alınca Vercel'e ekle (`add_project_domain`), Natro DNS: kök için A 76.76.21.21, www için CNAME cname.vercel-dns.com (Vercel'in o an verdiği değerleri kontrol et). Sonra og:image/sitemap'teki erkam-web.vercel.app adresini değiştir, yasal metinlerde [ALAN ADI] doldur.
 2. 2. aşama (Supabase, ücretsiz plan; kullanıcı hesap açmalı):
@@ -54,5 +179,25 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
    - Grafik: `data/imece.js` yerine `imece_sayac` view'ından oku, `ornek:false`.
    - Teklif formu: mailto yerine edge function + e-posta.
    - Yönetim paneli (design/Yonetim.dc.html), 2FA.
-3. Puan modeline göre güncellenecekler: design/Imece.dc.html (30 puan hediye, 225 kilit ifadeleri, Hesap Defteri), Yasal.dc.html İmece kuralları + İptal/iade (İmece puanları) metinleri. Önce tasarım, kullanıcı onaylayınca kod.
-4. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).
+3. (2026-12-14) Puan modeli tasarımı ONAYLANDI (Imece.dc.html + Yasal İmece kuralları; canvas sürüm 1797265639-3b1b; emanet yok, onaylı gün +1 hemen, bonus +1, 3 gün kaçıran kazandığını korur/güveni düşer).
+   Supabase: YENİ proje `erkam-web` (id wpdktslokvltfvzffifn, eu-central-1; "erkam" projesi sosyal ağ uygulamasına ait, karıştırma).
+   Uygulandı: supabase/migrations/001_imece_cekirdek.sql — tablolar + RLS (yalnız okuma) + fonksiyonlar: uygulama_ekle, teste_katil (FOR UPDATE kilitli,
+   15. kişide test başlar, geliştirici -225), testten_ayril, kanit_gonder, kanit_karar, oto_onay (48 saat), imece_sayac(), profil_guncelle, yeni kullanıcıya profil tetikleyicisi.
+   Akış SQL ile denendi (geri alındı): -225 borç, 12 aktif + 3 yedek, onay +1, borçluyken 2. uygulama engelli.
+   002_kurallar_hiz_siniri.sql uygulandı: rate_limits + _hiz_siniri (her işlemde dakikada 30), geri_bildirim_gonder (bonus), testi_birak
+   (kayıtta 10 gün sonra iptal; süren testte: kapandi, geliştirici test_acabilir=false, güven -30, aktif testçilere 15'e tamamlanır),
+   gunluk_isler (3 gün kaçıran → cikti, güven -10, sıradaki yedek aktif; 14. günde bitti + bonus, artan yedekler serbest).
+   pg_cron: imece-gunluk 21:30 UTC (00:30 İstanbul), imece-oto-onay saatte bir. SQL ile denendi (geri alındı), hepsi doğru.
+   Eksik: itiraz oylaması (3 kıdemli, 48 saat), Storage (kanıt görselleri), Play link kontrolü + hatırlatma e-postası (Edge Function),
+   Auth (2026-12-14): Google Cloud projesi `erkam-web` (erkamsocialmedya@gmail.com hesabında; Chrome'da authuser=2), OAuth onay ekranı "Erkam" (Harici, ÜRETİMDE — yayınlandı;
+   marka: ana sayfa, /yasal#kvkk, /yasal#kosul), Web istemcisi: kaynak https://erkam-web.vercel.app, yönlendirme
+   https://wpdktslokvltfvzffifn.supabase.co/auth/v1/callback. Supabase'de Google ETKİN (ID/secret'ı kullanıcı yapıştırdı), Site URL https://erkam-web.vercel.app,
+   yönlendirme izni https://erkam-web.vercel.app/** (alan adı gelince ikisini de ekle). Özel SMTP KURULDU: smtp.gmail.com:465, gönderen "Erkam" <erkamsocialmedya@gmail.com>, Gmail uygulama şifresi (kullanıcı girdi). Test sihirli bağlantı 200 döndü, sonra site tarafı (Hesabım, İmece sayfaları). Henüz commit/push YOK.
+4. Yayın öncesi kontrol listesi (Instagram 20 madde + güvenlik, 2026-12-14 değerlendirildi):
+   VAR: gizlilik/KVKK, koşullar, çerez onayı, CTA, mobil, sitemap, robots, 404, favicon, og:image, SSS, güvenlik başlıkları (CSP, HSTS).
+   YAPILDI (yerel): canonical + og:url + twitter kartı (build.py SITE sabiti; alan adı gelince orayı + sitemap/robots/llms.txt değiştir), static/llms.txt.
+   alt="" olanlar yalnız ad yanında duran logo/simgeler (süs, doğru); fotoğrafların alt metni var.
+   EKSİK: analytics (çerezsiz Vercel Web Analytics — CSP'ye izin gerekir), kırık link + Lighthouse hız taraması (yayın sonrası), teklif formu (mailto → edge function).
+   Gizli anahtar: .env .gitignore'da, .env.example eklendi. service_role / SMTP / Turnstile secret yalnız Supabase Edge Function secrets'ta.
+   Hız sınırı: statik site Vercel CDN'de; Supabase Auth kendi sınırları + Turnstile; RPC'lere kullanıcı başına sınır (rate_limits tablosu) eklenecek; Cloudflare ancak alan adı alınınca düşünülür.
+5. Eski site mitturkeyhack.github.io/Erkam/site kapatılabilir (Erkam deposu docs/site). Numara eski commit geçmişinde duruyor; temizlemek için kullanıcının onayı gerekir (geçmiş yeniden yazılır).

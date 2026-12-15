@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim — Erkam</title>
+<meta name="description" content="Erkam İmece yönetim.">
+<meta property="og:title" content="Yönetim — Erkam">
+<meta property="og:description" content="Erkam İmece yönetim.">
+<link rel="canonical" href="https://erkam-web.vercel.app/yonetim">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erkam-web.vercel.app/yonetim">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://erkam-web.vercel.app/img/atolye-masa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07493A">
+<link rel="icon" href="img/erkam-simge.png">
+<meta name="robots" content="noindex, nofollow">
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065F46}
+.tab{cursor:pointer;transition:background .2s,box-shadow .2s}
+.btn{cursor:pointer;transition:background .2s,color .2s}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">Bu site JavaScript ile çalışır. Lütfen tarayıcında JavaScript’i aç.</p></noscript>
+<script type="text/x-template" id="tpl"><sc-if value="{{kapali}}" hint-placeholder-val="{{ false }}"><div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #F2F4F1"><div style="width: 100%; max-width: 420px; padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857"><a href="index.html" style="color: inherit">Erkam</a> · Yönetim</p><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">{{kBaslik}}</h1><p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(10,18,32,.7)">{{kMetin}}</p><sc-if value="{{kForm}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Yönetici şifresi</span><input id="y-sifre" class="fld" type="password" autocomplete="{{kAuto}}" minlength="10" required style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(10,18,32,.2); font-size: 16px"></label><sc-if value="{{kYeni}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Şifre tekrar</span><input id="y-sifre2" class="fld" type="password" autocomplete="new-password" minlength="10" required style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(10,18,32,.2); font-size: 16px"></label></sc-if><button type="button" class="btn" onClick="{{gonder}}" disabled="{{kMesgul}}" style="min-height: 48px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 16px 'Bricolage Grotesque', sans-serif; cursor: pointer">{{kDugme}}</button></sc-if><sc-if value="{{kHata}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 15px">{{kHata}}</p></sc-if><sc-if value="{{kHesap}}" hint-placeholder-val="{{ false }}"><a href="giris.html" style="font-size: 15px; color: #047857">Erkam Sosyal hesabıyla giriş yap</a></sc-if></div></div></sc-if><sc-if value="{{acik}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; min-height: 1500px; background: #F2F4F1; color: #0A1220; font-family: 'Source Serif 4', Georgia, serif; padding: 64px 4vw 96px">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 760px); justify-content: center; gap: 40px; align-items: start">
+
+<section aria-labelledby="l-title" style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Deneme turu</p>
+<div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 22px">
+<h2 id="l-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Kayıt sınırı</h2>
+<div style="display: flex; align-items: baseline; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif"><span style="font-size: 56px; font-weight: 650; line-height: 1">{{uye}}</span><span style="font-size: 20px; color: rgba(10,18,32,.6)">/ {{limit}} üye</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E5E7EB; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #10B981"></div></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(10,18,32,.7)">Sınır dolunca yeni gelenler sıraya yazılır. Sınırı artırınca sıradakiler kayıt sırasıyla içeri alınır.</p>
+<div role="group" aria-label="Kayıt sınırı" style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button type="button" class="btn" aria-pressed="{{o.on}}" onClick="{{o.go}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: 600 15px 'Bricolage Grotesque', sans-serif; {{o.st}}">{{o.l}}</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 14px; background: #F7F7F5">
+<span style="font-size: 16px">Sırada bekleyen</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 650">{{bekleyen}}</span>
+</div>
+</div>
+</section><section aria-labelledby="s-title" style="display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Hile kontrolü</p><div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 16px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h2 id="s-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Şüpheliler</h2><span style="font-size: 15px; color: rgba(10,18,32,.6)">Kimse engellenmez, yalnız sana bildirilir</span></div><sc-for list="{{sup}}" as="x" hint-placeholder-count="2"><article style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; background: #F7F7F5"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="padding: 4px 10px; border-radius: 999px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; {{x.tagSt}}">{{x.tag}}</span><span style="font-size: 14px; color: rgba(10,18,32,.6)">{{x.when}}</span></div><span style="font-size: 16px; line-height: 1.5">{{x.kim}}</span><span style="font-size: 15px; color: rgba(10,18,32,.65)">{{x.not}}</span><sc-if value="{{x.kanit}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap"><sc-if value="{{x.img}}" hint-placeholder-val="{{ false }}"><a href="{{x.img}}" target="_blank" rel="noopener" style="display: block; width: 96px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #E5E7EB"><img src="{{x.img}}" alt="Şüpheli kanıt" style="width: 100%; height: 100%; object-fit: cover"></a></sc-if><span style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn" onClick="{{x.onay}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #10B981; color: #04261A; font: 600 14px 'Bricolage Grotesque', sans-serif">Kanıtı onayla</button><button type="button" class="btn" onClick="{{x.red}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #F87171; background: #FFFFFF; color: #991B1B; font: 600 14px 'Bricolage Grotesque', sans-serif">Reddet</button></span></div></sc-if><button type="button" class="btn" onClick="{{x.ok}}" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #0A1220; color: #F2F4F1; font: 600 14px 'Bricolage Grotesque', sans-serif">Baktım</button></article></sc-for><sc-if value="{{supYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Şüpheli bir şey yok.</p></sc-if></div></section><section aria-labelledby="i-title" style="display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857">İtirazlar</p><div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 14px"><h2 id="i-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Karar bekleyen itirazlar</h2><span style="font-size: 15px; color: rgba(10,18,32,.6)">48 saatte kıdemli oyu tamamlanmayanlar ve kıdemli olmayan dönemde gelenler. Oylanırken de karar verebilirsin.</span><sc-for list="{{itz}}" as="x" hint-placeholder-count="1"><article style="display: flex; gap: 14px; padding: 14px; border-radius: 16px; background: #F7F7F5; align-items: flex-start; flex-wrap: wrap"><a href="{{x.img}}" target="_blank" rel="noopener" style="width: 64px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #0A1220; display: block"><sc-if value="{{x.img}}" hint-placeholder-val="{{ false }}"><img src="{{x.img}}" alt="Kanıt" style="width: 100%; height: 100%; object-fit: cover"></sc-if></a><span style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px"><b style="font-family: 'Bricolage Grotesque', sans-serif">{{x.baslik}}</b><span style="font-size: 14px; color: rgba(10,18,32,.65)">Ret: {{x.ret}}</span><span style="font-size: 15px">“{{x.not}}”</span><span style="font-size: 13px; color: #B45309">{{x.durum}}</span></span><span style="display: flex; flex-direction: column; gap: 6px"><button type="button" class="btn" onClick="{{x.hakli}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: #10B981; color: #04261A; font: 600 13px 'Bricolage Grotesque', sans-serif">Testçi haklı</button><button type="button" class="btn" onClick="{{x.haksiz}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #F87171; background: #fff; color: #991B1B; font: 600 13px 'Bricolage Grotesque', sans-serif">Ret doğru</button></span></article></sc-for><sc-if value="{{itzYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Bekleyen itiraz yok.</p></sc-if></div></section><section aria-labelledby="h-title" style="display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Site sağlığı</p><div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h2 id="h-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Site hataları</h2><button type="button" class="btn" onClick="{{hTemizle}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #F2F4F1; color: #0A1220; font: 600 14px 'Bricolage Grotesque', sans-serif">Temizle</button></div><sc-for list="{{hatalar}}" as="h" hint-placeholder-count="2"><div style="padding: 12px 14px; border-radius: 12px; background: #FEF2F2; display: flex; flex-direction: column; gap: 4px"><span style="font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #7F1D1D; word-break: break-word">{{h.mesaj}}</span><span style="font-size: 13px; color: rgba(10,18,32,.6)">{{h.alt}}</span></div></sc-for><sc-if value="{{hYok}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hata yok, her şey yolunda.</p></sc-if></div></section><section aria-labelledby="c-title" style="display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857">Güvenlik</p><div style="padding: 32px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(10,18,32,.08); display: flex; flex-direction: column; gap: 12px"><h2 id="c-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Güvenli cihazlarım</h2><p style="margin: 0; font-size: 15px; color: rgba(10,18,32,.65)">Bu cihazlarda panel şifre sormaz. Kullanmadığını kaldır; o cihazda bir dahaki girişte şifre sorulur.</p><sc-for list="{{cihazlar}}" as="c" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #F7F7F5"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{c.ad}}</span><span style="font-size: 13px; color: rgba(10,18,32,.6)">{{c.alt}}</span></span><button type="button" class="btn" onClick="{{c.sil}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #F87171; background: #FFFFFF; color: #991B1B; font: 600 13px 'Bricolage Grotesque', sans-serif">Kaldır</button></div></sc-for></div></section><section aria-labelledby="q-title" style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; color: #047857"><a href="index.html">Erkam</a> · Yönetim</p>
+<div style="padding: 32px; border-radius: 24px; background: #0A1220; color: #F2F4F1; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="q-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 650">Sahiplik bekleyenler</h2>
+<span style="font-size: 15px; color: rgba(242,244,241,.65)">Yalnız otomatik onaylanamayanlar</span>
+</div>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="2">
+<article style="display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 18px; border-radius: 18px; background: rgba(242,244,241,.06); box-shadow: inset 0 0 0 1px rgba(242,244,241,.1)">
+<a href="{{q.img}}" target="_blank" rel="noopener" style="display: block; width: 120px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: rgba(242,244,241,.12)"><img src="{{q.img}}" alt="{{q.alt}}" style="width: 100%; height: 100%; object-fit: cover"></a>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600">{{q.n}}</span><span style="font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: rgba(242,244,241,.7)">{{q.pkg}}</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<li style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; {{q.codeDot}}"></span>{{q.code}}</li>
+<li style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; {{q.pkgDot}}"></span>{{q.pkgRead}}</li>
+</ul>
+<span style="font-size: 14px; color: rgba(242,244,241,.6)">{{q.when}}</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn" onClick="{{q.ok}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #10B981; color: #04261A; font: 600 15px 'Bricolage Grotesque', sans-serif">Onayla</button>
+<button type="button" class="btn" onClick="{{q.no}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(248,113,113,.6); background: transparent; color: #FECACA; font: 600 15px 'Bricolage Grotesque', sans-serif">Reddet</button>
+</div>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">{{emptyMsg}}</p></sc-if><p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(242,244,241,.7)">Gizlilik sayfası ve Play Console yolu bu listeye hiç düşmez.</p>
+</div>
+</section>
+
+</div>
+</div>
+</sc-if></script>
+<script src="js/supabase.js"></script>
+<script src="js/erkam.js"></script>
+<script src="js/mini.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0 }; }
+  renderVals() {
+    const s = this.state.tab;
+    const T = [
+      ['Gizlilik sayfasına kod', 'Kodu yapıştır, biz okuyalım', 'Önerilen'],
+      ['Play Console’a robot ekle', 'Salt okunur izin, en sağlam yol', 'Otomatik'],
+      ['Ekran görüntüsü', 'Kodun göründüğü ekranı yükle', 'Yedek']
+    ];
+    return {
+      tabs: T.map((t, i) => ({
+        n: String(i + 1), title: t[0], sub: t[1], tag: t[2], sel: i === s ? 'true' : 'false',
+        go: () => this.setState({ tab: i }),
+        st: i === s ? 'background:#ECFDF5;box-shadow:inset 0 0 0 2px #10B981' : 'background:#F7F7F5;box-shadow:inset 0 0 0 1px rgba(10,18,32,.1)',
+        dot: i === s ? 'background:#10B981;color:#04261A' : 'background:#FFFFFF;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.2)',
+        tagSt: i === 2 ? 'background:#F2F4F1;color:rgba(10,18,32,.7)' : 'background:#D1FAE5;color:#065F46'
+      })),
+      isA: s === 0, isB: s === 1, isC: s === 2,
+      queue: [
+        { n: 'Hesap Defteri', pkg: 'com.mehmetk.hesapdefteri', code: 'Kod okundu: ERKAM-7F3K', codeDot: 'background:#10B981', pkgRead: 'Paket adı okunamadı', pkgDot: 'background:#F59E0B', when: 'Yükleme: 2 saat önce' },
+        { n: 'Okul Saati', pkg: 'com.emret.okulsaati', code: 'Kod okunamadı', codeDot: 'background:#F87171', pkgRead: 'Paket adı okundu', pkgDot: 'background:#10B981', when: 'Yükleme: 5 saat önce' }
+      ]
+    };
+  }
+}
+const CIHAZ_KEY = 'erkam-yonetici';
+function cihazAdi() {
+  const u = navigator.userAgent;
+  const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Cihaz';
+  const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'Tarayıcı';
+  return br + ' · ' + os;
+}
+class Page extends Component {
+  componentDidMount() {
+    this.setState({ kapi: 'bekle' });
+    Erkam.onChange(async (a) => {
+      if (!a.user) { this.setState({ kapi: 'hesap' }); return; }
+      let d;
+      try { d = await Erkam.rpc('yonetici_durum'); } catch (e) { this.setState({ kapi: 'hesap', kHata: Erkam.msg(e) }); return; }
+      if (!d.yonetici) { this.setState({ kapi: 'hesap' }); return; }
+      if (!d.oturum) {
+        let t = null; try { t = localStorage.getItem(CIHAZ_KEY); } catch (e) {}
+        let ok = false; if (t) { try { ok = await Erkam.rpc('yonetici_cihaz', { p_anahtar: t }); } catch (e) {} }
+        if (!ok) { this.setState({ kapi: d.sifre_var ? 'giris' : 'olustur' }); return; }
+      }
+      this.ac();
+    });
+  }
+  ac() { this.setState({ kapi: 'acik' }); this.load(); this.ozet(); this.sup(); this.cihaz(); }
+  async cihaz() { try { this.setState({ cl: await Erkam.rpc('yonetici_cihaz_listesi') }); } catch (e) {} }
+  async kapiGonder(ev) {
+    if (ev) ev.preventDefault();
+    const s1 = (document.getElementById('y-sifre') || {}).value || '';
+    const yeni = this.state.kapi === 'olustur';
+    if (s1.length < 10) { this.setState({ kHata: 'Şifre en az 10 karakter olmalı.' }); return; }
+    if (yeni && s1 !== ((document.getElementById('y-sifre2') || {}).value || '')) { this.setState({ kHata: 'İki şifre aynı değil.' }); return; }
+    this.setState({ kMesgul: true, kHata: '' });
+    try {
+      const t = await Erkam.rpc(yeni ? 'yonetici_sifre_olustur' : 'yonetici_giris', { p_sifre: s1, p_ad: cihazAdi() });
+      try { localStorage.setItem(CIHAZ_KEY, t); } catch (e) {}
+      this.setState({ kMesgul: false }); this.ac();
+    } catch (e) { this.setState({ kMesgul: false, kHata: Erkam.msg(e) }); }
+  }
+  async sup() {
+    try {
+      const sl = await Erkam.rpc('supheli_listesi');
+      const paths = sl.map((x) => x.dosya).filter(Boolean); const urls = {};
+      if (paths.length) { const r = await Erkam.sb.storage.from('kanitlar').createSignedUrls(paths, 3600); (r.data || []).forEach((u) => { urls[u.path] = u.signedUrl; }); }
+      this.setState({ sl: sl.map((x) => Object.assign({}, x, { url: urls[x.dosya] || '' })) });
+    } catch (e) {}
+    try { this.setState({ hl: await Erkam.rpc('hata_listesi') }); } catch (e) {}
+    try {
+      const il = await Erkam.rpc('itiraz_yonetici_listesi'); const ip = il.map((x) => x.dosya).filter(Boolean), iu = {};
+      if (ip.length) { const r = await Erkam.sb.storage.from('kanitlar').createSignedUrls(ip, 3600); (r.data || []).forEach((u) => { iu[u.path] = u.signedUrl; }); }
+      this.setState({ il: il.map((x) => Object.assign({}, x, { url: iu[x.dosya] || '' })) });
+    } catch (e) {}
+  }
+  async ozet() { try { const d = (await Erkam.rpc('kayit_ozet'))[0]; this.setState({ oz: d }); } catch (e) {} }
+  limit(n) { Erkam.rpc('kayit_limiti_ayarla', { p_limit: n }).then((r) => this.setState({ oz: r[0] })).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
+  async load() {
+    let rows = [];
+    try { rows = await Erkam.rpc('sahiplik_kuyrugu'); } catch (e) { this.setState({ msg: Erkam.msg(e), items: [] }); return; }
+    const paths = rows.map((r) => r.gorsel).filter(Boolean);
+    const urls = {};
+    if (paths.length) { const s = await Erkam.sb.storage.from('kanitlar').createSignedUrls(paths, 3600); (s.data || []).forEach((x) => { urls[x.path] = x.signedUrl; }); }
+    this.setState({ items: rows.map((r) => Object.assign({}, r, { url: urls[r.gorsel] || '' })), msg: '' });
+  }
+  karar(app, onay) { Erkam.rpc('sahiplik_karar', { p_app: app, p_onay: onay }).then(() => this.load()).catch((e) => this.setState({ msg: Erkam.msg(e) })); }
+  renderVals() {
+    const v = super.renderVals();
+    const K = this.state.kapi || 'bekle';
+    v.acik = K === 'acik'; v.kapali = !v.acik;
+    v.kForm = K === 'olustur' || K === 'giris'; v.kYeni = K === 'olustur'; v.kHesap = K === 'hesap';
+    v.kAuto = K === 'olustur' ? 'new-password' : 'current-password';
+    v.kBaslik = { bekle: 'Kontrol ediliyor…', hesap: 'Bu sayfa yalnız yönetici için', olustur: 'Yönetici şifresi oluştur', giris: 'Yeni cihaz' }[K] || '';
+    v.kMetin = { bekle: '', hesap: 'Erkam Sosyal hesabıyla giriş yapmalısın.', olustur: 'İlk kez giriyorsun. En az 10 karakterlik bir şifre belirle. Bu cihaz güvenli cihaz olarak kaydedilir, burada bir daha şifre sorulmaz.', giris: 'Bu tarayıcıyı tanımıyoruz. Şifreni bir kez gir; bu cihaz güvenli olarak kaydedilir.' }[K] || '';
+    v.kDugme = this.state.kMesgul ? 'Bekle…' : (K === 'olustur' ? 'Şifreyi oluştur' : 'Gir');
+    v.kMesgul = !!this.state.kMesgul; v.kHata = this.state.kHata || '';
+    v.gonder = (e) => this.kapiGonder(e);
+    v.cihazlar = (this.state.cl || []).map((c) => ({ ad: c.ad + (c.bu ? ' (bu cihaz)' : ''),
+      alt: 'Son giriş: ' + new Date(c.son).toLocaleString('tr-TR') + ' · Eklendi: ' + new Date(c.created_at).toLocaleDateString('tr-TR'),
+      sil: () => Erkam.rpc('yonetici_cihaz_sil', { p_id: c.id }).then(() => { if (c.bu) { try { localStorage.removeItem(CIHAZ_KEY); } catch (e) {} location.reload(); } else this.cihaz(); }) }));
+    const it = this.state.items || [];
+    const once = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? m + ' dakika önce' : Math.round(m / 60) + ' saat önce'; };
+    v.queue = it.map((r) => {
+      const o = r.okunan;
+      return { n: r.ad, pkg: r.package_name, img: r.url, alt: r.ad + ' sahiplik ekran görüntüsü',
+        code: o ? (o.kod ? 'Kod okundu: ' + r.sahiplik_kodu : 'Kod okunamadı (' + r.sahiplik_kodu + ')') : 'Otomatik okuma yapılmadı (' + r.sahiplik_kodu + ')',
+        codeDot: o && o.kod ? 'background:#10B981' : (o ? 'background:#F87171' : 'background:#F59E0B'),
+        pkgRead: o ? (o.paket ? 'Paket adı okundu' : 'Paket adı okunamadı') : 'Paket adını görüntüde kontrol et',
+        pkgDot: o && o.paket ? 'background:#10B981' : (o ? 'background:#F87171' : 'background:#F59E0B'),
+        when: 'Yükleme: ' + once(r.tarih), ok: () => this.karar(r.app, true), no: () => this.karar(r.app, false) };
+    });
+    v.empty = !it.length; v.emptyMsg = this.state.msg || 'Bekleyen yok.';
+    const TUR = { ayni_cihaz: ['Aynı cihaz', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı tarayıcıdan girdi. Aile ya da ortak bilgisayar olabilir; aynı teste birlikte girdiyse dikkat.'],
+      ayni_ag: ['Aynı ağ', 'background:#FEF3C7;color:#713F12', 'Aynı teste aynı internet ağından girdiler. Mobil operatörlerde ve yurtlarda normaldir; tek başına hile değildir.'],
+      ai_supheli: ['Yapay zekâ şüphelendi', 'background:#FEF3C7;color:#78350F', 'Gemini kanıt görselinde düzenleme izi, yanlış tarih ya da telefon ekranı olmayan bir görüntü gördü. Görsele bak, onayla ya da reddet.'],
+      ayni_kanit: ['Aynı kanıt', 'background:#FEE2E2;color:#7F1D1D', 'İki hesap aynı ya da neredeyse aynı ekran görüntüsünü yükledi. Kanıt otomatik onaylanmadı.'] };
+    const sl = this.state.sl || [];
+    v.sup = sl.map((x) => { const t = TUR[x.tur] || [x.tur, '', '']; return { tag: t[0], tagSt: t[1], not: t[2],
+      kim: (x.uye_ad || '?') + ' (' + (x.uye_eposta || '') + ') ↔ ' + (x.diger_ad || '?') + ' (' + (x.diger_eposta || '') + ')' + (x.uygulama ? ' · ' + x.uygulama : ''),
+      when: new Date(x.tarih).toLocaleString('tr-TR'), ok: () => Erkam.rpc('supheli_bakildi', { p_id: x.id }).then(() => this.sup()),
+      kanit: !!x.proof && x.kanit_durum === 'bekliyor', img: x.url,
+      onay: () => Erkam.rpc('kanit_karar', { p_proof: x.proof, p_onay: true }).then(() => Erkam.rpc('supheli_bakildi', { p_id: x.id })).then(() => this.sup()),
+      red: () => Erkam.rpc('kanit_karar', { p_proof: x.proof, p_onay: false }).then(() => Erkam.rpc('supheli_bakildi', { p_id: x.id })).then(() => this.sup()) }; });
+    const hl = this.state.hl || [];
+    v.hatalar = hl.map((h) => ({ mesaj: h.mesaj, alt: (h.sayfa || '') + ' · ' + new Date(h.created_at).toLocaleString('tr-TR') + (h.tarayici ? ' · ' + h.tarayici.slice(0, 60) : '') }));
+    v.hYok = !hl.length; v.hTemizle = () => Erkam.rpc('hata_temizle').then(() => this.sup());
+    v.supYok = !sl.length;
+    const il = this.state.il || [];
+    v.itz = il.map((x) => ({ img: x.url, baslik: x.uygulama + ' · ' + x.gun + '. gün', ret: x.ret || '—', not: x.aciklama,
+      durum: x.durum === 'yonetici' ? 'Süre doldu: ' + x.oy + ' oy (' + x.hakli + ' haklı)' : 'Oylanıyor: ' + x.oy + '/3',
+      hakli: () => Erkam.rpc('itiraz_karar', { p_itiraz: x.id, p_hakli: true }).then(() => this.sup()),
+      haksiz: () => Erkam.rpc('itiraz_karar', { p_itiraz: x.id, p_hakli: false }).then(() => this.sup()) }));
+    v.itzYok = !il.length;
+    const oz = this.state.oz || { n_uye: 0, n_bekleyen: 0, n_limit: 20 }, L = oz.n_limit;
+    v.uye = String(oz.n_uye); v.limit = L === 0 ? 'sınırsız' : String(L); v.bekleyen = String(oz.n_bekleyen);
+    v.pct = L === 0 ? '100%' : Math.min(100, Math.round(oz.n_uye / L * 100)) + '%';
+    v.opts = [20, 100, 1500, 0].map((n) => ({ l: n === 0 ? 'Sınırsız' : String(n), on: n === L ? 'true' : 'false', go: () => this.limit(n),
+      st: n === L ? 'background:#0A1220;color:#F2F4F1' : 'background:#F2F4F1;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.15)' }));
+    return v;
+  }
+}
+ErkamMount(document.getElementById('app'), document.getElementById('tpl').textContent, Page);
+</script>
+</body>
+</html>

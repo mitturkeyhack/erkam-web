@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Geliştirici paneli — kanıt onayı ve analitik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.btn{cursor:pointer;transition:transform .15s ease,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.kart{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 1px 0 rgba(10,18,32,.05),0 18px 40px -24px rgba(10,18,32,.25)}
+.gir{animation:gir .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hucre{transition:transform .15s}
+.hucre:hover{transform:scale(1.25)}
+@media (prefers-reduced-motion: reduce){.gir{animation:none}}
+</style>
+</helmet>
+<div style="box-sizing:border-box;min-height:1180px;padding:28px;background:radial-gradient(80% 60% at 10% 0%,#E0F2EA 0%,transparent 60%),radial-gradient(60% 60% at 100% 10%,#E6E4FA 0%,transparent 60%),radial-gradient(60% 50% at 70% 100%,#FDF0D5 0%,transparent 60%),#F4F6F3;color:#0A1220;font-family:'Source Serif 4',Georgia,serif">
+<div style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">
+
+<!-- Kenar çubuğu -->
+<aside class="kart" style="width:{{yanW}};transition:width .3s;padding:18px 12px;display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:28px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 14px">
+    <span style="display:flex;align-items:center;gap:10px;font:700 20px 'Bricolage Grotesque',sans-serif"><img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="32" height="32" style="width:32px;height:32px;flex:none;border-radius:10px;display:block"><sc-if value="{{acik}}" hint-placeholder-val="{{ true }}">erkam</sc-if></span>
+    <button type="button" class="btn" onClick="{{yanDegis}}" aria-label="Kenar çubuğunu daralt" style="width:30px;height:30px;border-radius:9px;border:0;background:#EEF1ED;color:#0A1220">{{yanOk}}</button>
+  </div>
+  <sc-for list="{{menu}}" as="m" hint-placeholder-count="5"><button type="button" class="btn" onClick="{{m.git}}" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;border:0;text-align:left;font:600 15px 'Bricolage Grotesque',sans-serif;{{m.st}}"><span style="width:22px;text-align:center;font-size:17px">{{m.i}}</span><sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><span style="flex:1">{{m.l}}</span><sc-if value="{{m.rozet}}" hint-placeholder-val="{{ false }}"><span style="padding:2px 8px;border-radius:999px;background:#F87171;color:#fff;font-size:12px">{{m.rozet}}</span></sc-if></sc-if></button></sc-for>
+  <sc-if value="{{acik}}" hint-placeholder-val="{{ true }}"><div style="margin-top:18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0A1220,#0F3B33);color:#EEF2EF">
+    <div style="font:600 13px 'Bricolage Grotesque',sans-serif;color:#6EE7B7">İmece puanın</div>
+    <div style="font:700 30px 'Bricolage Grotesque',sans-serif;color:#F0D080">-187</div>
+    <div style="font-size:13px;color:rgba(238,242,239,.7)">Borcun her onaylı günle kapanıyor</div>
+  </div></sc-if>
+</aside>
+
+<main style="display:flex;flex-direction:column;gap:22px;min-width:0">
+  <!-- Üst -->
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <div><p style="margin:0;font:600 14px 'Bricolage Grotesque',sans-serif;color:#047857">Geliştirici paneli</p>
+      <h1 style="margin:2px 0 0;font:700 34px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Hesap Defteri · 9. gün</h1></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{sekmeler}}" as="s" hint-placeholder-count="3"><button type="button" class="btn" onClick="{{s.git}}" style="min-height:40px;padding:0 16px;border-radius:999px;border:0;font:600 14px 'Bricolage Grotesque',sans-serif;{{s.st}}">{{s.l}}</button></sc-for></div>
+  </div>
+
+  <!-- Özet kartları -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <sc-for list="{{ozet}}" as="o" hint-placeholder-count="4"><div class="kart gir" style="padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+      <span style="font:600 14px 'Bricolage Grotesque',sans-serif;color:rgba(10,18,32,.6)">{{o.l}}</span>
+      <span style="display:flex;align-items:baseline;gap:10px"><b style="font:700 38px/1 'Bricolage Grotesque',sans-serif">{{o.v}}</b><span style="padding:3px 9px;border-radius:999px;font:600 12px 'Bricolage Grotesque',sans-serif;{{o.ds}}">{{o.d}}</span></span>
+      <span style="font-size:14px;color:rgba(10,18,32,.6)">{{o.alt}}</span>
+    </div></sc-for>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
+    <!-- Günlük kanıt grafiği -->
+    <section class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px 'Bricolage Grotesque',sans-serif">Günlük kanıt</h2><span style="font-size:14px;color:rgba(10,18,32,.6)">12 asıl testçi · Google sınırı kesikli çizgi</span></div>
+      <svg viewBox="0 0 560 220" role="img" aria-label="14 günlük onaylı kanıt grafiği" style="width:100%;height:auto;overflow:visible">
+        <defs><linearGradient id="dolgu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".35"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs>
+        <sc-for list="{{izgara}}" as="g" hint-placeholder-count="4"><line x1="30" x2="550" y1="{{g.y}}" y2="{{g.y}}" stroke="rgba(10,18,32,.08)"/><text x="0" y="{{g.ty}}" font-size="11" fill="rgba(10,18,32,.5)" font-family="Bricolage Grotesque">{{g.l}}</text></sc-for>
+        <line x1="30" x2="550" y1="{{sinirY}}" y2="{{sinirY}}" stroke="#F87171" stroke-dasharray="5 5"/>
+        <path d="{{alan}}" fill="url(#dolgu)"/>
+        <path d="{{cizgi}}" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <sc-for list="{{noktalar}}" as="p" hint-placeholder-count="9"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="#fff" stroke="#059669" stroke-width="2.5"><title>{{p.t}}</title></circle></sc-for>
+        <sc-for list="{{gunler}}" as="d" hint-placeholder-count="14"><text x="{{d.x}}" y="214" font-size="11" text-anchor="middle" fill="{{d.c}}" font-family="Bricolage Grotesque" font-weight="{{d.w}}">{{d.l}}</text></sc-for>
+      </svg>
+    </section>
+
+    <!-- Google'a hazır halkası -->
+    <section class="kart gir" style="padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+      <svg viewBox="0 0 140 140" style="width:150px;flex:none" role="img" aria-label="Google başvurusuna hazırlık yüzde 64">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#E6EBE6" stroke-width="14"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="url(#halka)" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{halka}}" transform="rotate(-90 70 70)"/>
+        <defs><linearGradient id="halka"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+        <text x="70" y="72" text-anchor="middle" font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="#0A1220">%64</text>
+        <text x="70" y="92" text-anchor="middle" font-family="Bricolage Grotesque" font-size="11" fill="rgba(10,18,32,.6)">hazır</text>
+      </svg>
+      <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font:650 20px 'Bricolage Grotesque',sans-serif">Google’a başvuruya hazır mısın?</h2>
+        <sc-for list="{{sartlar}}" as="s" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>{{s.l}}</span><b style="font-family:'Bricolage Grotesque',sans-serif;{{s.c}}">{{s.v}}</b></div></sc-for>
+      </div>
+    </section>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
+    <!-- Isı haritası -->
+    <section class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font:650 20px 'Bricolage Grotesque',sans-serif">Testçi × gün</h2>
+        <span style="display:flex;gap:12px;font-size:13px;color:rgba(10,18,32,.65)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#10B981"></i> onaylı</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F0C060"></i> bekliyor</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F87171"></i> eksik</span></span></div>
+      <div style="display:grid;grid-template-columns:70px repeat(14,1fr);gap:4px;align-items:center">
+        <sc-for list="{{isi}}" as="r" hint-placeholder-count="8"><span style="font:600 13px 'Bricolage Grotesque',sans-serif;color:rgba(10,18,32,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.ad}}</span><sc-for list="{{r.h}}" as="h" hint-placeholder-count="14"><span class="hucre" title="{{h.t}}" style="aspect-ratio:1;border-radius:5px;{{h.st}}"></span></sc-for></sc-for>
+      </div>
+    </section>
+
+    <!-- Kanıt onay kuyruğu -->
+    <section class="kart gir" style="padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:650 20px 'Bricolage Grotesque',sans-serif">Onayını bekleyen kanıtlar</h2><span style="font-size:14px;color:rgba(10,18,32,.6)">24 saat içinde bakmazsan kendiliğinden onaylanır</span></div>
+      <sc-for list="{{kuyruk}}" as="k" hint-placeholder-count="3"><div style="display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#F5F7F4">
+        <span style="width:54px;aspect-ratio:9/16;flex:none;border-radius:8px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><b style="font:650 16px 'Bricolage Grotesque',sans-serif">{{k.ad}} · {{k.gun}}. gün</b><span style="font-size:14px;color:rgba(10,18,32,.65)">{{k.not}}</span><span style="font-size:13px;color:#B45309">{{k.kalan}}</span></span>
+        <span style="display:flex;flex-direction:column;gap:6px"><button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#10B981;color:#04261A;font:600 13px 'Bricolage Grotesque',sans-serif">Onayla</button><button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #F87171;background:#fff;color:#991B1B;font:600 13px 'Bricolage Grotesque',sans-serif">Reddet</button></span>
+      </div></sc-for>
+    </section>
+  </div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { acik: true, m: 0, s: 0 }; }
+  renderVals() {
+    const S = this.state, ON = 'background:#0A1220;color:#F2F4F1', OFF = 'background:transparent;color:#0A1220';
+    const veri = [12, 12, 11, 12, 10, 11, 12, 9, 7];
+    const X = (i) => 40 + i * 39, Y = (v) => 190 - v / 15 * 170;
+    const cizgi = veri.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(' ');
+    const adlar = ['Elif', 'Kerem', 'Zeynep', 'Ahmet', 'Büşra', 'Mert', 'Selin', 'Yusuf'];
+    const RK = { o: 'background:#10B981', b: 'background:#F0C060', e: 'background:#F87171', g: 'background:#E6EBE6' };
+    return {
+      acik: S.acik, yanW: S.acik ? '230px' : '72px', yanOk: S.acik ? '‹' : '›', yanDegis: () => this.setState({ acik: !S.acik }),
+      menu: [['▦', 'Genel bakış'], ['✓', 'Kanıtlar', '3'], ['◎', 'Testçiler'], ['✎', 'Geri bildirim'], ['⚙', 'Ayarlar']].map((m, i) => ({ i: m[0], l: m[1], rozet: m[2] || '', git: () => this.setState({ m: i }), st: i === S.m ? ON : OFF })),
+      sekmeler: ['Bu test', 'Testlerim', 'Puan'].map((l, i) => ({ l, git: () => this.setState({ s: i }), st: i === S.s ? ON : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' })),
+      ozet: [
+        { l: 'Aktif testçi', v: '14', d: '12 gerekli', ds: 'background:#D1FAE5;color:#065F46', alt: '2 yedek hazırda' },
+        { l: 'Bugünkü kanıt', v: '7/14', d: '%50', ds: 'background:#FEF3C7;color:#92400E', alt: 'Gece yarısına 9 saat var' },
+        { l: 'Onaylı gün', v: '98', d: '+11 dün', ds: 'background:#D1FAE5;color:#065F46', alt: 'Gemini 81’ini kendisi onayladı' },
+        { l: 'Bekleyen onay', v: '3', d: '24 saat', ds: 'background:#FEE2E2;color:#991B1B', alt: 'Sen bakmazsan kendiliğinden geçer' }],
+      izgara: [0, 5, 10, 15].map((v) => ({ y: Y(v), ty: Y(v) + 4, l: String(v) })), sinirY: Y(12),
+      cizgi, alan: cizgi + ' L' + X(veri.length - 1) + ' 190 L' + X(0) + ' 190 Z',
+      noktalar: veri.map((v, i) => ({ x: X(i), y: Y(v), r: i === veri.length - 1 ? 6 : 4, t: (i + 1) + '. gün: ' + v + ' onaylı' })),
+      gunler: Array.from({ length: 14 }, (_, i) => ({ x: X(i), l: String(i + 1), c: i === 8 ? '#047857' : 'rgba(10,18,32,.45)', w: i === 8 ? '700' : '400' })),
+      halka: (2 * Math.PI * 58 * 0.64).toFixed(1) + ' 400',
+      sartlar: [{ l: '12+ testçi', v: '14 ✓', c: 'color:#047857' }, { l: '14 gün kesintisiz', v: '9 / 14', c: 'color:#B45309' }, { l: 'Geri bildirim', v: '0 / 12', c: 'color:rgba(10,18,32,.5)' }],
+      isi: adlar.map((ad, r) => ({ ad, h: Array.from({ length: 14 }, (_, d) => {
+        const k = d > 8 ? 'g' : d === 8 ? (r % 3 ? 'o' : 'b') : ((r * 5 + d * 3) % 13 === 0 ? 'e' : ((r + d) % 9 === 0 ? 'b' : 'o'));
+        return { st: RK[k], t: ad + ' · ' + (d + 1) + '. gün · ' + { o: 'onaylı', b: 'bekliyor', e: 'eksik', g: 'henüz değil' }[k] }; }) })),
+      kuyruk: [
+        { ad: 'Kerem', gun: 9, not: 'Gemini emin olamadı: ekranda tarih yok', kalan: '19 saat kaldı' },
+        { ad: 'Selin', gun: 9, not: 'Gemini emin olamadı: uygulama ekranı bulanık', kalan: '15 saat kaldı' },
+        { ad: 'Yusuf', gun: 8, not: 'Gemini emin olamadı: farklı bir ekran', kalan: '3 saat kaldı' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
--- Erkam İmece veritabanı TASLAĞI (2. aşama). Henüz uygulanmadı.
+-- ESKİ TASLAK. Geçerli şema: supabase/migrations/001_imece_cekirdek.sql (Supabase erkam-web projesine uygulandı 2026-12-14).
 -- Puan modeli "Önce aç, testle öde": ilk uygulama puansız açılır, test başlayınca geliştiricinin puanı
 -- 225 düşer (borç, en fazla -225). Testçi her onaylı gün +1 emanet, bitince 15 (+1 bonus dahil) öder.
 -- Borç kapanmadan (puan < 0) yeni test açılamaz. 15 kayıt dolunca 14 gün başlar; 10 günde dolmazsa iptal edilebilir.

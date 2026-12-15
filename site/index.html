@@ -7,7 +7,12 @@
 <meta name="description" content="Esnafa, derneğe, okula ve kendi fikriyle gelen herkese Android uygulaması yazan atölye. Reklamsız Erkam uygulamaları ve Erkam İmece test topluluğu.">
 <meta property="og:title" content="Erkam — Uygulama atölyesi">
 <meta property="og:description" content="Esnafa, derneğe, okula ve kendi fikriyle gelen herkese Android uygulaması yazan atölye. Reklamsız Erkam uygulamaları ve Erkam İmece test topluluğu.">
+<link rel="canonical" href="https://erkam-web.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erkam-web.vercel.app/">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://erkam-web.vercel.app/img/atolye-masa.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07493A">
 <link rel="icon" href="img/erkam-simge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +97,12 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
 @keyframes isPulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
 @container (max-width:700px){.is-lbl,.is-line{display:none}.is-wrap{aspect-ratio:1/1;max-width:420px}.is-svg{left:-29.5%;width:159%}.is-legend{display:grid !important}}
 @media (prefers-reduced-motion:reduce){.is-orbit,.is-dot{animation:none}.is-on .is-seg{animation:none;stroke-dasharray:var(--len) 1000}.is-on .is-line{animation:none;stroke-dashoffset:0}.is-on .is-num{animation:none;--num:var(--to)}.is-lbl{transition:none}.is-on .is-stat{animation:none}}
+.slide{animation:gir .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gir{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes yuz{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes ilerle{from{width:0}to{width:100%}}
+.cam{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion: reduce){.slide,.blob{animation:none}}
 </style>
 </head>
 <body>
@@ -131,7 +142,7 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
         <button type="submit" style="height:52px;border:1.5px solid rgba(242,244,241,.4);border-radius:999px;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{t.lgSend}}</button>
         <p style="margin:0;font-size:14px;line-height:1.5;color:rgba(242,244,241,.6)">{{t.lgMailNote}}</p>
       </form></sc-if>
-      <sc-if value="{{lgSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(52,211,153,.12);color:#A7F3D0;font-size:16px;line-height:1.5">{{t.lgSentP}}</div></sc-if>
+      <sc-if value="{{lgErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="position:relative;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(248,113,113,.12);color:#FECACA;font-size:15px;line-height:1.5">{{lgErr}}</div></sc-if><sc-if value="{{lgSent}}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(52,211,153,.12);color:#A7F3D0;font-size:16px;line-height:1.5">{{t.lgSentP}}</div></sc-if>
       <p style="position:relative;margin:18px 0 0;font-size:14px;line-height:1.55;color:rgba(242,244,241,.6);text-align:center">{{t.lgTerms1}} <a href="yasal.html#kosul" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms2}}</a> {{t.lgTerms3}} <a href="yasal.html#kvkk" style="text-decoration:underline;text-underline-offset:3px;color:rgba(242,244,241,.85)">{{t.lgTerms4}}</a> {{t.lgTerms5}}</p>
     </div>
   </div>
@@ -264,11 +275,11 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
       </div>
       <sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}"><button type="button" class="lgbtn" onClick="{{openLogin}}" aria-label="{{t.lgIn}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 4px;border:0;background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:500;cursor:pointer;white-space:nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg><span class="lg-label">{{t.lgIn}}</span></button></sc-if>
       <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><div style="position:relative">
-        <button type="button" onClick="{{toggleMenu}}" aria-label="{{t.mAcct}}" aria-expanded="{{menuOpenStr}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 4px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:rgba(10,18,32,.25);color:#F2F4F1;cursor:pointer"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700">M</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button type="button" onClick="{{toggleMenu}}" aria-label="{{t.mAcct}}" aria-expanded="{{menuOpenStr}}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 4px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:rgba(10,18,32,.25);color:#F2F4F1;cursor:pointer"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700">{{meIni}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="pop" role="menu" style="position:absolute;right:0;top:56px;z-index:70;width:270px;padding:8px;border-radius:14px;background:#0F1B30;border:1px solid rgba(242,244,241,.12);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left">
-          <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-bottom:1px solid rgba(242,244,241,.1)"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">M</span><div style="min-width:0"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;color:#F2F4F1">Mert Yılmaz</div><div style="font-size:14px;color:rgba(242,244,241,.6);overflow:hidden;text-overflow:ellipsis">mert.yilmaz@gmail.com</div></div></div>
-          <a class="mi" role="menuitem" href="#" style="font-weight:600">{{t.mAcc}}</a>
-          <a class="mi" role="menuitem" href="#">{{t.mOffers}}</a>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-bottom:1px solid rgba(242,244,241,.1)"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#34D399,#0E7A5A);color:#0A1220;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">{{meIni}}</span><div style="min-width:0"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;color:#F2F4F1">{{meAd}}</div><div style="font-size:14px;color:rgba(242,244,241,.6);overflow:hidden;text-overflow:ellipsis">{{meMail}}</div></div></div>
+          <a class="mi" role="menuitem" href="hesap.html" style="font-weight:600">{{t.mAcc}}</a>
+          <a class="mi" role="menuitem" href="hesap.html">{{t.mOffers}}</a>
           <a class="mi" role="menuitem" href="#uygulamalar">{{t.mTests}}</a>
           <button class="mi" role="menuitem" type="button" onClick="{{signOut}}" style="color:rgba(242,244,241,.7);border-top:1px solid rgba(242,244,241,.1);border-radius:0 0 8px 8px">{{t.mOut}}</button>
         </div></sc-if>
@@ -277,7 +288,92 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
     </div>
   </nav>
 
-  <div id="top" style="display:flex;flex-wrap:wrap;gap:clamp(36px,4cqw,56px);align-items:center;padding:clamp(28px,4cqw,56px) 0 clamp(40px,5cqw,72px)">
+  <div style="padding-top:clamp(12px,2cqw,24px)"><!-- KAYAN VİTRİN -->
+<section aria-roledescription="carousel" aria-label="Öne çıkanlar" style="position:relative;max-width:1280px;margin:8px auto 0;padding:0">
+  <div style="position:relative;border-radius:32px;overflow:hidden;min-height:560px;background:radial-gradient(120% 120% at 0% 0%,#0F3B33 0%,#0A1A2E 45%,#070D18 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)">
+    <span class="blob" style="position:absolute;width:520px;height:520px;border-radius:50%;left:-120px;top:-160px;background:radial-gradient(circle,rgba(16,185,129,.45),transparent 65%);filter:blur(10px);animation:yuz 14s ease-in-out infinite"></span>
+    <span class="blob" style="position:absolute;width:460px;height:460px;border-radius:50%;right:-100px;bottom:-180px;background:radial-gradient(circle,rgba(56,189,248,.28),transparent 65%);filter:blur(10px);animation:yuz 18s ease-in-out infinite reverse"></span>
+    <span class="blob" style="position:absolute;width:300px;height:300px;border-radius:50%;right:30%;top:-120px;background:radial-gradient(circle,rgba(240,208,128,.18),transparent 65%);animation:yuz 16s ease-in-out infinite"></span>
+
+    <!-- 1 -->
+    <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+    <div class="slide" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px;align-items:center;padding:clamp(28px,5vw,64px) clamp(20px,4.5vw,56px) 96px">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <span style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:rgba(16,185,129,.16);color:#6EE7B7;font:600 14px 'Bricolage Grotesque',sans-serif">{{t.vt0}}</span>
+        <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,5vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.02">{{t.vt1}} <span style="background:linear-gradient(90deg,#34D399,#A7F3D0);-webkit-background-clip:text;background-clip:text;color:transparent">{{t.vt2}}</span> {{t.vt3}}</h1>
+        <p style="margin:0;font-size:19px;line-height:1.6;color:rgba(238,242,239,.75);max-width:520px">{{t.vt4}}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="imece.html" class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#10B981;color:#04261A;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 30px -10px rgba(16,185,129,.7)">{{t.v_ekle}}</a>
+          <a href="imece.html" class="btn cam" style="display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:0 26px;border-radius:999px;border:0;color:#EEF2EF;font:650 16px 'Bricolage Grotesque',sans-serif">{{t.v_testci}}</a>
+        </div>
+      </div>
+      <div class="cam" style="border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 15px 'Bricolage Grotesque',sans-serif">{{t.vt5}}</span><span style="padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.18);color:#6EE7B7;font:600 13px 'Bricolage Grotesque',sans-serif">{{t.vt6}}</span></div>
+        <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">
+          <sc-for list="{{isi}}" as="h" hint-placeholder-count="70"><span style="aspect-ratio:1;border-radius:4px;{{h}}"></span></sc-for>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px;color:rgba(238,242,239,.65)"><span>■ <span style="color:#34D399">{{t.vt7}}</span></span><span>■ <span style="color:#F0D080">{{t.vt8}}</span></span><span>■ <span style="color:#F87171">{{t.vt9}}</span></span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- 2 -->
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+    <div class="slide" style="position:relative;padding:clamp(32px,5.5vw,72px) clamp(20px,4.5vw,56px) 96px;display:flex;flex-direction:column;gap:28px">
+      <span style="font:600 15px 'Bricolage Grotesque',sans-serif;color:#6EE7B7">{{t.vt10}}</span>
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,4.4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.05;max-width:760px">{{t.vt11}}</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:900px">
+        <div class="cam" style="border-radius:22px;padding:clamp(14px,2.4vw,26px)"><div style="font:700 clamp(40px,7vw,72px)/1 'Bricolage Grotesque',sans-serif;color:#34D399">12</div><div style="margin-top:8px;font-size:clamp(13px,1.6vw,17px);color:rgba(238,242,239,.75)">{{t.vt12}}</div></div>
+        <div class="cam" style="border-radius:22px;padding:clamp(14px,2.4vw,26px)"><div style="font:700 clamp(40px,7vw,72px)/1 'Bricolage Grotesque',sans-serif;color:#F0D080">14</div><div style="margin-top:8px;font-size:clamp(13px,1.6vw,17px);color:rgba(238,242,239,.75)">{{t.vt13}}</div></div>
+        <div class="cam" style="border-radius:22px;padding:clamp(14px,2.4vw,26px)"><div style="font:700 clamp(40px,7vw,72px)/1 'Bricolage Grotesque',sans-serif;color:#7DD3FC">+3</div><div style="margin-top:8px;font-size:clamp(13px,1.6vw,17px);color:rgba(238,242,239,.75)">{{t.vt14}}</div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- 3 -->
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+    <div class="slide" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;padding:clamp(28px,5vw,64px) clamp(20px,4.5vw,56px) 96px">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span style="font:600 15px 'Bricolage Grotesque',sans-serif;color:#6EE7B7">{{t.vt15}}</span>
+        <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.05">{{t.vt16}}</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;color:rgba(238,242,239,.75)">{{t.vt17}}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{nedenler}}" as="n" hint-placeholder-count="3"><div class="cam" style="border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(135deg,#34D399,#047857);display:flex;align-items:center;justify-content:center;font:700 18px 'Bricolage Grotesque',sans-serif;color:#04261A">{{n.i}}</span><span style="display:flex;flex-direction:column;gap:2px"><b style="font:650 17px 'Bricolage Grotesque',sans-serif">{{n.t}}</b><span style="font-size:15px;color:rgba(238,242,239,.7)">{{n.d}}</span></span></div></sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- 4 -->
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+    <div class="slide" style="position:relative;padding:clamp(32px,5.5vw,72px) clamp(20px,4.5vw,56px) 96px;display:flex;flex-direction:column;gap:22px;max-width:760px">
+      <span style="font:600 15px 'Bricolage Grotesque',sans-serif;color:#F0D080">{{t.vt18}}</span>
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.05">{{t.vt19}}</h2>
+      <p style="margin:0;font-size:18px;line-height:1.6;color:rgba(238,242,239,.75)">{{t.vt20}}</p>
+      <a href="#teklif" class="btn" style="align-self:flex-start;display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#F0D080;color:#2A1F05;font:650 16px 'Bricolage Grotesque',sans-serif">{{t.v_teklif}}</a>
+    </div>
+    </sc-if>
+
+    <!-- Kontroller -->
+    <div style="position:absolute;left:clamp(20px,4.5vw,56px);right:clamp(20px,4.5vw,56px);bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{noktalar}}" as="d" hint-placeholder-count="4"><button type="button" class="btn" onClick="{{d.git}}" aria-label="{{d.l}}" aria-current="{{d.on}}" style="position:relative;height:6px;border:0;padding:0;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.2);{{d.st}}"><span style="position:absolute;inset:0;background:#34D399;{{d.ic}}"></span></button></sc-for>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn cam" onClick="{{geri}}" aria-label="Önceki" style="width:44px;height:44px;border-radius:50%;border:0;color:#EEF2EF;font-size:18px">‹</button>
+        <button type="button" class="btn cam" onClick="{{ileri}}" aria-label="Sonraki" style="width:44px;height:44px;border-radius:50%;border:0;color:#EEF2EF;font-size:18px">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 adım şeridi -->
+<section style="max-width:1280px;margin:56px auto 0;padding:0">
+  <p style="margin:0 0 18px;font:600 15px 'Bricolage Grotesque',sans-serif;color:#6EE7B7">{{t.vt21}}</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+    <sc-for list="{{adimlar}}" as="a" hint-placeholder-count="4"><div class="cam" style="border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font:700 40px/1 'Bricolage Grotesque',sans-serif;background:linear-gradient(135deg,#34D399,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent">{{a.n}}</span><b style="font:650 19px 'Bricolage Grotesque',sans-serif">{{a.t}}</b><span style="font-size:16px;line-height:1.5;color:rgba(238,242,239,.7)">{{a.d}}</span></div></sc-for>
+  </div>
+</section></div><div id="top" style="display:flex;flex-wrap:wrap;gap:clamp(36px,4cqw,56px);align-items:center;padding:clamp(28px,4cqw,56px) 0 clamp(40px,5cqw,72px)">
     <div style="flex:1 1 440px;min-width:0">
       <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(42px,4.9cqw,70px);line-height:1.03;letter-spacing:-0.03em;max-width:640px">{{t.k4}}</h1>
       <p style="margin:clamp(20px,2.2cqw,32px) 0 0;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;max-width:520px;color:rgba(242,244,241,.9)">{{t.k5}}</p>
@@ -475,6 +571,8 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
 </div>
 </script>
 <script src="data/imece.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/erkam.js"></script>
 <script src="js/mini.js"></script>
 <script>
 const CM_TR = {"cm0": "Kredi kazan", "cm1": "Şimdilik kredi satmıyoruz. Sitede yaptıklarınla kazanırsın; kredilerin süresi dolmaz.", "cm2": "Erkam uygulamalarını test et", "cm3": "Şimdilik Erkam’ın testi açık; yeni uygulamalar teste girdikçe her biri ayrıca kazandırır. En çok kredi buradan.", "cm4": "Testlere bak", "cm5": "İmece’de bir testi bitir", "cm6": "14 günün kanıtı ve geri bildirimin tamamsa.", "cm7": "İmece’ye git", "cm8": "Uygulamalarımızda hata bul", "cm9": "Bildirdiğin hata gerçekten varsa ve düzeltirsek. Ayda en fazla 5.", "cm10": "Hata bildir", "cm11": "Arkadaşını davet et", "cm12": "Arkadaşın ilk taslağını oluşturunca, ayda en fazla 5 davet.", "cm13": "Taslağını puanla", "cm14": "Oluşturduğun taslağa kısa bir yorum yaz. Haftada en fazla 3 kez.", "cm15": "Taslaklara git", "cm16": "Teklifin işe dönüşsün", "cm17": "Gönderdiğin film ya da uygulama talebiyle birlikte çalışmaya başlarsak.", "cm18": "Teklif iste", "cm19": "Hesabını aç", "cm20": "Erkam’a ilk girişte bir kez.", "cm21": "Alındı", "cm22": "Krediler satılamaz, başkasına aktarılamaz. Sahte hesap ya da kendi kendini davetle kazanılan krediler silinir.", "cm23": "Neye kaç kredi?", "cm24": "Film taslağı (senaryo ve sahne kareleri)", "cm25": "2 kredi", "cm26": "Tek bir sahneyi değiştirme", "cm27": "1 kredi", "cm28": "Hareketli film önizlemesi", "cm29": "6 kredi", "cm30": "Yeni üyelere 4 kredi hediye.", "cm31": "İptal ve iade koşulları", "close": "Kapat"};
@@ -638,16 +736,57 @@ class Page extends Component {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
     try { const c = localStorage.getItem('erkam-cerez'); if (c) this.setState({ ck: 'no', ckPref: JSON.parse(c) }); } catch (e) {}
     if (super.componentDidMount) super.componentDidMount();
+    Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, meMail: a.user ? a.user.email : '', lgBusy: false }));
+    this.setState({ vi: 0 }); this.vitrinTik();
+    if (/[?&]giris=1/.test(location.search)) { this.setState({ loginOpen: true }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
+  vitrinTik() { clearTimeout(this._vt); this._vt = setTimeout(() => { this.setState({ vi: ((this.state.vi || 0) + 1) % 4 }); this.vitrinTik(); }, 6000); }
+  vitrinGit(k) { this.setState({ vi: (k + 4) % 4 }); this.vitrinTik(); }
   setState(p) {
+    if (p && p.loginOpen === true) { location.href = 'giris.html'; return; }
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
     if (p && p.ck === 'no') { try { localStorage.setItem('erkam-cerez', JSON.stringify(p.ckPref || this.state.ckPref)); } catch (e) {} }
     return super.setState(p);
   }
   renderVals() {
     const v = super.renderVals();
-    // 1. aşama: giriş ve hesap henüz yok
-    v.signedOut = false; v.signedIn = false;
+    // Giriş: Google + e-posta sihirli bağlantı (Supabase)
+    const fail = (e) => this.setState({ lgBusy: false, lgErr: Erkam.msg(e) });
+    v.signIn = () => { this.setState({ lgBusy: true, lgErr: '' }); Erkam.google().catch(fail); };
+    v.sendLink = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const m = (document.getElementById('lgmail') || {}).value;
+      this.setState({ lgBusy: true, lgErr: '' });
+      Erkam.magic(m).then(() => this.setState({ lgSent: true, lgBusy: false })).catch(fail);
+    };
+    v.signOut = () => { this.setState({ menuOpen: false }); Erkam.signOut(); };
+    v.lgErr = this.state.lgErr || '';
+    // Kayan vitrin
+    const vi = this.state.vi || 0;
+    v.s0 = vi === 0; v.s1 = vi === 1; v.s2 = vi === 2; v.s3 = vi === 3;
+    const RK = ['background:#10B981', 'background:#F0D080', 'background:#F87171'];
+    v.isi = []; for (let r = 0; r < 5; r++) for (let d = 0; d < 14; d++) v.isi.push(d > 8 ? 'background:rgba(255,255,255,.07)' : d === 8 ? (r % 2 ? RK[1] : RK[0]) : RK[(r * 7 + d * 3) % 17 === 0 ? 2 : ((r + d) % 11 === 0 ? 1 : 0)]);
+    v.noktalar = [0, 1, 2, 3].map((k) => ({ l: (k + 1) + '', on: k === vi ? 'true' : 'false', git: () => this.vitrinGit(k),
+      st: k === vi ? 'width:56px' : 'width:20px', ic: k === vi ? 'animation:ilerle 6s linear both' : 'width:0' }));
+    v.geri = () => this.vitrinGit(vi - 1); v.ileri = () => this.vitrinGit(vi + 1);
+    v.nedenler = [{ i: '1', t: 'Her gün kanıt', d: 'Testçi uygulamayı açıp ekran görüntüsü yükler.' },
+      { i: '2', t: 'Yapay zekâ kontrolü', d: 'Başka günden ya da başka uygulamadan kanıt geçmez.' },
+      { i: '3', t: 'Geri bildirim', d: '14. gün testçiler ne gördüklerini yazar.' }];
+    v.adimlar = [{ n: '01', t: 'Hesabını aç', d: 'Google ile bir dokunuşta. Ücret yok.' },
+      { n: '02', t: 'Uygulamanı ekle', d: 'Play kapalı test bağlantısı ve 2 ekran görüntüsü.' },
+      { n: '03', t: '15 testçi gelsin', d: '12 asıl, 3 yedek. Dolunca test aynı gün başlar.' },
+      { n: '04', t: 'Gün gün izle', d: 'Kanıtlar, grafikler, 14. gün Google’a başvur.' }];
+    const EN = this.state.lang === 'en', VT = [["Ücretsiz · Gerçek insanlar · Karşılıklı", "Free · Real people · Mutual"], ["Uygulamanı Google Play’e", "Get your app on Google Play"], ["imeceyle", "together"], ["çıkar.", ""], ["Google yeni hesaplardan 12 testçiyle 14 günlük kapalı test istiyor. İmece’de geliştiriciler birbirinin uygulamasını test eder; sanal cihaz yok, ücret yok.", "Google asks new accounts for a 14-day closed test with 12 testers. On İmece, developers test each other’s apps: no virtual devices, no fees."], ["Hesap Defteri · kapalı test", "Hesap Defteri · closed test"], ["9. gün", "Day 9"], ["onaylı", "approved"], ["bekliyor", "pending"], ["eksik", "missing"], ["Google Play · yeni kişisel geliştirici hesapları", "Google Play · new personal developer accounts"], ["Yayına almadan önce kapalı test şart.", "A closed test is required before you publish."], ["test kullanıcısı, en az", "testers, at least"], ["gün boyunca kesintisiz", "days without a break"], ["İmece’de yedek testçi, biri bırakırsa testin yanmaz", "spare testers on İmece, so one dropping out won’t sink your test"], ["Neden sanal cihaz değil?", "Why not virtual devices?"], ["Gerçek insan, gerçek geri bildirim.", "Real people, real feedback."], ["Google kapalı testte uygulamanın gerçekten kullanılmasını ister. İmece’de her testçi her gün kanıt yükler, yapay zekâ kontrol eder, 14. gün geri bildirim yazar.", "Google wants your app to be genuinely used during the closed test. On İmece every tester uploads daily proof, AI checks it, and on day 14 they write feedback."], ["Uygulama atölyesi", "App workshop"], ["Uygulaman yok mu? Senin için yapalım.", "No app yet? We’ll build it for you."], ["Esnaf, dernek, okul ya da kendi fikrin için ısmarlama Android uygulaması. Reklamsız, verini satmadan.", "Custom Android apps for shops, associations, schools or your own idea. No ads, and we never sell your data."], ["Dört adımda", "In four steps"]];
+    const tx = { v_ekle: EN ? 'Add your app' : 'Uygulamanı ekle', v_testci: EN ? 'Become a tester' : 'Testçi ol', v_teklif: EN ? 'Get a quote' : 'Teklif iste' };
+    VT.forEach((p, i) => { tx['vt' + i] = p[EN ? 1 : 0]; });
+    v.t = Object.assign({}, v.t, tx);
+    if (EN) {
+      v.nedenler = [{ i: '1', t: 'Daily proof', d: 'Each tester opens the app and uploads a screenshot.' }, { i: '2', t: 'AI check', d: 'Proof from another day or another app won’t pass.' }, { i: '3', t: 'Feedback', d: 'On day 14 testers write what they saw.' }];
+      v.adimlar = [{ n: '01', t: 'Open an account', d: 'One tap with Google. No fees.' }, { n: '02', t: 'Add your app', d: 'Play closed-test link and 2 screenshots.' },
+        { n: '03', t: '15 testers join', d: '12 main, 3 spares. The test starts the same day for all.' }, { n: '04', t: 'Follow day by day', d: 'Proofs, charts, and apply to Google on day 14.' }];
+    }
+    const ad = (this.state.me && this.state.me.ad) || (this.state.meMail || '').split('@')[0];
+    v.meAd = ad; v.meMail = this.state.meMail || ''; v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir
     if (!window.IMECE_DATA || window.IMECE_DATA.ornek) {
       const en = this.state.lang === 'en';
