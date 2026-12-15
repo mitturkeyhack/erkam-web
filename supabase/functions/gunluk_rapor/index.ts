@@ -1,4 +1,4 @@
-// Her sabah 07:00 (İstanbul): 1) onaylanan kanıt ve sahiplik görüntülerini Storage'dan siler (1 GB sınırı için),
+// Her sabah 07:00 (İstanbul): 1) onaylanan kanıt, sahiplik ve biten/kapanan testlerin vitrin görsellerini Storage'dan siler (1 GB sınırı için),
 // 2) yöneticiye (erkamsocialmedya@gmail.com) günlük özet e-postası atar. pg_cron 'imece-gunluk-rapor' çağırır.
 // E-posta için Supabase secret SMTP_PASS (Gmail uygulama şifresi) gerekir; yoksa yalnız temizlik yapar.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -28,6 +28,25 @@ Deno.serve(async (req) => {
     const r = await db.storage.from("kanitlar").remove(ap.map((a) => a.sahiplik_gorsel as string));
     if (!r.error) { await db.from("apps").update({ sahiplik_gorsel: null }).in("id", ap.map((a) => a.id)); silinen += ap.length; }
   }
+  // Biten/kapanan testlerin vitrin medyası: 7 gün sonra ornek_gorseller, 30 gün sonra simge
+  const { data: vAday } = await db.rpc("vitrin_temizlik_adaylari");
+  for (const row of (vAday || []) as { app: string; ornekler: string[] | null; simge: string | null }[]) {
+    if (row.ornekler && row.ornekler.length) {
+      const r1 = await db.storage.from("vitrin").remove(row.ornekler);
+      await db.storage.from("kanitlar").remove(row.ornekler);
+      if (!r1.error) {
+        await db.from("apps").update({ ornek_gorseller: [] }).eq("id", row.app);
+        silinen += row.ornekler.length;
+      }
+    }
+    if (row.simge) {
+      const r2 = await db.storage.from("vitrin").remove([row.simge]);
+      if (!r2.error) {
+        await db.from("apps").update({ simge: null }).eq("id", row.app);
+        silinen += 1;
+      }
+    }
+  }
 
   // --- Özet ---
   const say = async (t: string, f: (q: any) => any) => { const { count } = await f(db.from(t).select("*", { count: "exact", head: true })); return count ?? 0; };
@@ -40,14 +59,17 @@ Deno.serve(async (req) => {
   const sahiplik = await say("apps", (q) => q.eq("sahiplik_bekliyor", true));
   const hata = await say("hata_kayitlari", (q) => q.gt("created_at", gun));
   const { data: depo } = await db.rpc("depo_boyutu");
+  const { data: vitrinB } = await db.rpc("vitrin_boyutu");
   const mb = Math.round(((depo as number) || 0) / 1048576);
+  const vByte = Number(vitrinB || 0);
+  const vTxt = vByte >= 1048576 ? (vByte / 1048576).toFixed(1) + " MB" : Math.round(vByte / 1024) + " KB";
 
   const satirlar = [
     `Yeni üye (24 saat): ${yeniUye}  ·  Toplam üye: ${toplamUye}  ·  Sırada: ${sirada}`,
     `Yeni kanıt: ${kanit}  ·  Geliştirici onayı bekleyen: ${bekleyenKanit}`,
     `Şüpheli (bakılmamış): ${supheli}  ·  Sahiplik onayı bekleyen: ${sahiplik}`,
     `Site hatası (24 saat): ${hata}`,
-    `Depolama: ${mb} MB / 1024 MB  ·  Bu gece silinen görüntü: ${silinen}`,
+    `Depolama: ${mb} MB / 1024 MB (vitrin: ${vTxt})  ·  Bu gece silinen görüntü: ${silinen}`,
   ];
   const dikkat = supheli + sahiplik + hata > 0;
 
@@ -63,5 +85,5 @@ Deno.serve(async (req) => {
     });
     await c.close();
   }
-  return new Response(JSON.stringify({ ok: true, silinen, eposta: !!pass }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ ok: true, silinen, depo_mb: mb, vitrin_kb: Math.round(vByte / 1024), eposta: !!pass }), { headers: { "Content-Type": "application/json" } });
 });
