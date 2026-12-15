@@ -51,27 +51,27 @@ body{margin:0}
 <div id="app"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">Bu site JavaScript ile çalışır. Lütfen tarayıcında JavaScript’i aç.</p></noscript>
 <script type="text/x-template" id="tpl">
-<div style="box-sizing:border-box;min-height:100vh;display:flex;padding:0;background:radial-gradient(70% 70% at 20% 10%,#0F3B33,#070D18 70%);font-family:'Source Serif 4',Georgia,serif;color:#0A1220">
+<div style="position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px"><button type="button" class="btn" onClick="{{trSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px 'Bricolage Grotesque',sans-serif;{{trSt}}">TR</button><button type="button" class="btn" onClick="{{enSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px 'Bricolage Grotesque',sans-serif;{{enSt}}">EN</button></div><div style="box-sizing:border-box;min-height:100vh;display:flex;padding:0;background:radial-gradient(70% 70% at 20% 10%,#0F3B33,#070D18 70%);font-family:'Source Serif 4',Georgia,serif;color:#0A1220">
 <div class="kartg" style="position:relative;width:100%;height:100vh;min-height:560px;flex:1;overflow:hidden;background:#FFFFFF">
 
   <!-- Giriş formu (sağda) -->
   <div class="form {{gSinif}}" style="position:absolute;top:0;bottom:0;right:0;width:44%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 max(48px,calc((44vw - 440px)/2));transform:translate3d({{gX}},0,0)">
-    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Giriş yap</h2>
-    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Google ile tek dokunuş ya da e-postana giriş bağlantısı.</p>
-    <button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6c1.9-5.6 7.2-9.7 13.6-9.7z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg> Google ile devam et</button>
-    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,18,32,.5)"><span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span>ya da<span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span></div>
-    <div id="ts1" style="min-height:65px"></div><input id="gm1" class="alan" type="email" autocomplete="email" placeholder="e-posta adresin">
-    <button type="button" class="btn" onClick="{{bag1}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">Giriş bağlantısı gönder</button><sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">{{gt.h1}}</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">{{gt.g4}}</p>
+    <button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6c1.9-5.6 7.2-9.7 13.6-9.7z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg> {{gt.g0}}</button>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(10,18,32,.5)"><span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span>{{gt.g6}}<span style="flex:1;height:1px;background:rgba(10,18,32,.12)"></span></div>
+    <div id="ts1" style="min-height:65px"></div><input id="gm1" class="alan" type="email" autocomplete="email" placeholder="{{gt.ph}}">
+    <button type="button" class="btn" onClick="{{bag1}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">{{gt.g2}}</button><sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>
   </div>
 
   <!-- Hesap oluştur formu (solda) -->
   <div class="form {{kSinif}}" style="position:absolute;top:0;bottom:0;left:0;width:44%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 max(48px,calc((44vw - 440px)/2));transform:translate3d({{kX}},0,0)">
-    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">Hesap oluştur</h2>
-    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">Ücretsiz. Şifre yok; Google ya da e-posta yeter.</p>
-    <button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><b style="color:#4285F4">G</b> Google ile hesap aç</button>
-    <div id="ts2" style="min-height:65px"></div><input id="gm2" class="alan" type="email" autocomplete="email" placeholder="e-posta adresin">
-    <button type="button" class="btn" onClick="{{bag2}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">Hesabımı aç</button><sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>
-    <span style="font-size:13px;line-height:1.5;color:rgba(10,18,32,.55)">Devam ederek <a href="yasal.html#kosul" style="color:inherit">Kullanım koşullarını</a> ve <a href="yasal.html#kvkk" style="color:inherit">KVKK metnini</a> kabul edersin.</span>
+    <h2 style="margin:0;font:700 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em">{{gt.h2}}</h2>
+    <p style="margin:0;font-size:16px;color:rgba(10,18,32,.65)">{{gt.g5}}</p>
+    <button type="button" class="btn" onClick="{{google}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:1px solid rgba(10,18,32,.15);background:#fff;font:600 16px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px"><b style="color:#4285F4">G</b> {{gt.g1}}</button>
+    <div id="ts2" style="min-height:65px"></div><input id="gm2" class="alan" type="email" autocomplete="email" placeholder="{{gt.ph}}">
+    <button type="button" class="btn" onClick="{{bag2}}" disabled="{{mesgul}}" style="min-height:52px;border-radius:14px;border:0;background:linear-gradient(135deg,#10B981,#047857);color:#fff;font:650 16px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 26px -12px rgba(4,120,87,.8)">{{gt.g3}}</button><sc-if value="{{mesaj}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;{{mesajSt}}">{{mesaj}}</div></sc-if>
+    <span style="font-size:13px;line-height:1.5;color:rgba(10,18,32,.55)">{{gt.g7}} <a href="yasal.html#kosul" style="color:inherit">{{gt.g8}}</a>{{gt.g11}}<a href="yasal.html#kvkk" style="color:inherit">{{gt.g9}}</a> {{gt.g10}}</span>
   </div>
 
   <!-- Akışkan yeşil katman: kartın 1.2 katı genişlik, iki yanı dalgalı; yalnız kayar -->
@@ -123,29 +123,44 @@ class Component extends DCLogic {
     };
   }
 }
+const GT_TR = ["Google ile devam et", "Google ile hesap aç", "Giriş bağlantısı gönder", "Hesabımı aç", "Google ile tek dokunuş ya da e-postana giriş bağlantısı.", "Ücretsiz. Şifre yok; Google ya da e-posta yeter.", "ya da", "Devam ederek", "Kullanım koşullarını", "KVKK metnini", "kabul edersin.", "ve"], GT_EN = ["Continue with Google", "Sign up with Google", "Send sign-in link", "Create my account", "One tap with Google, or a sign-in link to your email.", "Free. No password; Google or email is enough.", "or", "By continuing you accept the", "Terms of use", "Privacy notice", "", " and "];
 class Page extends Component {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
+    let l = null; try { l = localStorage.getItem('erkam-lang'); } catch (e) {}
+    if (l !== 'tr' && l !== 'en') l = /^tr\b/i.test(navigator.language || '') ? 'tr' : 'en';
+    this.setState({ lang: l });
     try { const q = new URLSearchParams(location.search).get('sonra'); if (q && /^[a-z]+\.html(#[a-z]+)?$/.test(q)) sessionStorage.setItem('erkam-sonra', q); } catch (e) {}
     if (/[?&]kayit=1/.test(location.search)) this.setState({ kayit: true });
     // Bot koruması (Cloudflare Turnstile): e-posta bağlantısı için
     const ts = document.createElement('script'); ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; ts.async = true;
-    ts.onload = () => ['ts1', 'ts2'].forEach((id) => { const el = document.getElementById(id); if (el && window.turnstile) window.turnstile.render(el, { sitekey: '0x4AAAAAAGwkqILIKXhvULoL', language: 'tr', size: 'flexible', callback: (t) => { this._ts = t; }, 'expired-callback': () => { this._ts = null; } }); });
+    ts.onload = () => ['ts1', 'ts2'].forEach((id) => { const el = document.getElementById(id); if (el && window.turnstile) window.turnstile.render(el, { sitekey: '0x4AAAAAAGwkqILIKXhvULoL', language: (this.state.lang || 'tr'), size: 'flexible', callback: (t) => { this._ts = t; }, 'expired-callback': () => { this._ts = null; } }); });
     document.head.appendChild(ts);
     Erkam.onChange((a) => { if (a.user) { let h = 'hesap.html'; try { h = sessionStorage.getItem('erkam-sonra') || h; sessionStorage.removeItem('erkam-sonra'); } catch (e) {} location.replace(h); } });
   }
   bag(id) {
     const m = ((document.getElementById(id) || {}).value || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { this.setState({ mesaj: 'Geçerli bir e-posta adresi yaz.', hata: true }); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { this.setState({ mesaj: (this.state.lang === 'en' ? 'Enter a valid email address.' : 'Geçerli bir e-posta adresi yaz.'), hata: true }); return; }
     this.setState({ mesgul: true, mesaj: '' });
-    Erkam.magic(m, this._ts).then(() => this.setState({ mesgul: false, hata: false, mesaj: 'Bağlantı gönderildi. ' + m + ' adresine gelen e-postadaki bağlantıya dokun.' }))
-      .catch((e) => { this.setState({ mesgul: false, hata: true, mesaj: /captcha/i.test(String(e && e.message || e)) ? 'Robot doğrulamasını tamamla, sonra tekrar dene.' : Erkam.msg(e) }); try { window.turnstile && window.turnstile.reset(); } catch (x) {} this._ts = null; });
+    Erkam.magic(m, this._ts).then(() => this.setState({ mesgul: false, hata: false, mesaj: (this.state.lang === 'en' ? 'Link sent. Tap the link in the email sent to ' + m + '.' : 'Bağlantı gönderildi. ' + m + ' adresine gelen e-postadaki bağlantıya dokun.') }))
+      .catch((e) => { this.setState({ mesgul: false, hata: true, mesaj: /captcha/i.test(String(e && e.message || e)) ? (this.state.lang === 'en' ? 'Complete the robot check, then try again.' : 'Robot doğrulamasını tamamla, sonra tekrar dene.') : Erkam.msg(e) }); try { window.turnstile && window.turnstile.reset(); } catch (x) {} this._ts = null; });
   }
   renderVals() {
     const v = super.renderVals(), S = this.state;
     v.google = () => { this.setState({ mesgul: true, mesaj: '' }); Erkam.google().catch((e) => this.setState({ mesgul: false, hata: true, mesaj: Erkam.msg(e) })); };
     v.bag1 = () => this.bag('gm1'); v.bag2 = () => this.bag('gm2');
     v.mesgul = !!S.mesgul; v.mesaj = S.mesaj || '';
+    const EN = S.lang === 'en', A = EN ? GT_EN : GT_TR;
+    v.gt = { ph: EN ? 'your email address' : 'e-posta adresin', h1: EN ? 'Sign in' : 'Giriş yap', h2: EN ? 'Create account' : 'Hesap oluştur' };
+    A.forEach((x, i) => { v.gt['g' + i] = x; });
+    if (v.gt.g11 === 've') v.gt.g11 = ' ve '; if (v.gt.g11 === ' and ') v.gt.g11 = ' and ';
+    if (EN && v.panolar) v.panolar = v.panolar.map((p, i) => Object.assign({}, p, i === 0
+      ? { baslik: 'Join İmece', alt: 'Get your app ready for Google Play with 12 real testers in 14 days. Free.', dugme: 'Create account' }
+      : { baslik: 'Welcome back', alt: 'Already have an account? Your tests and points are waiting.', dugme: 'Sign in' }));
+    const on = 'background:#0A1220;color:#F2F4F1', off = 'background:rgba(255,255,255,.85);color:#0A1220';
+    v.trSt = EN ? off : on; v.enSt = EN ? on : off;
+    v.trSec = () => { try { localStorage.setItem('erkam-lang', 'tr'); } catch (e) {} this.setState({ lang: 'tr' }); };
+    v.enSec = () => { try { localStorage.setItem('erkam-lang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); };
     v.mesajSt = S.hata ? 'background:#FEF2F2;color:#991B1B' : 'background:#ECFDF5;color:#065F46';
     return v;
   }

@@ -894,6 +894,10 @@ def build_dev():
     for a, b in rep:
         assert a in body, a[:60]
         body = body.replace(a, b, 1)
+    DT = [('Günlük kanıt', 'Daily proofs'), ('12 asıl testçi · Google sınırı kesikli çizgi', '12 main testers · Google’s minimum as dashed line'), ('Google’a başvuruya hazır mısın?', 'Ready to apply to Google?'), ('Testçi × gün', 'Tester × day'), ('Onayını bekleyen kanıtlar', 'Proofs awaiting your review'), ('24 saat içinde bakmazsan kendiliğinden onaylanır', 'Auto-approved if you don’t review within 24 hours'), ('Onayla', 'Approve'), ('Reddet', 'Reject'), ('İmece puanın', 'Your İmece points'), ('hazır', 'ready'), ('onaylı', 'approved'), ('bekliyor', 'pending'), ('eksik', 'missing'), ('Bekleyen kanıt yok. Temiz kanıtları yapay zekâ kendisi onaylıyor.', 'No pending proofs. AI approves clean proofs on its own.'), ('· Geliştirici paneli', '· Developer panel')]
+    for n, (tr, en) in enumerate(DT):
+        for k in ('>' + tr + '<', '> ' + tr + '<'):
+            if k in body: body = body.replace(k, k.replace(tr, '{{dt.d%d}}' % n)); break
     # Telefon: kenar çubuğu üstte yatay şerit, içerik tek sütun
     body = body.replace('<div style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', '<div class="duzen" style="max-width:1380px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px">', 1)
     body = body.replace('<aside class="kart" style=', '<aside class="kart yan" style=', 1)
@@ -912,6 +916,7 @@ def build_dev():
 class Page extends Component {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
+    try { const l = localStorage.getItem('erkam-lang'); this.setState({ lang: l === 'en' || l === 'tr' ? l : (/^tr\\b/i.test(navigator.language || '') ? 'tr' : 'en') }); } catch (e) {}
     Erkam.onChange((a) => {
       if (!a.user) { location.replace('giris.html'); return; }
       this.setState({ pr: a.profile || {} }); this.yukle();
@@ -930,62 +935,64 @@ class Page extends Component {
   renderVals() {
     const v = super.renderVals();
     const S = this.state, D = S.veri || [], pr = S.pr || {};
+    const EN = S.lang === 'en', T = (a, b) => (EN ? b : a);
+    v.dt = {}; ["Daily proofs", "12 main testers · Google’s minimum as dashed line", "Ready to apply to Google?", "Tester × day", "Proofs awaiting your review", "Auto-approved if you don’t review within 24 hours", "Approve", "Reject", "Your İmece points", "ready", "approved", "pending", "missing", "No pending proofs. AI approves clean proofs on its own.", "· Developer panel"].forEach((e, i) => { v.dt['d' + i] = EN ? e : ["Günlük kanıt", "12 asıl testçi · Google sınırı kesikli çizgi", "Google’a başvuruya hazır mısın?", "Testçi × gün", "Onayını bekleyen kanıtlar", "24 saat içinde bakmazsan kendiliğinden onaylanır", "Onayla", "Reddet", "İmece puanın", "hazır", "onaylı", "bekliyor", "eksik", "Bekleyen kanıt yok. Temiz kanıtları yapay zekâ kendisi onaylıyor.", "· Geliştirici paneli"][i]; });
     const puan = pr.puan || 0;
-    v.puan = (puan > 0 ? '+' : '') + puan; v.puanAlt = puan < 0 ? 'Borcun her onaylı günle kapanıyor' : 'Başkalarını test ettikçe artar';
+    v.puan = (puan > 0 ? '+' : '') + puan; v.puanAlt = puan < 0 ? T('Borcun her onaylı günle kapanıyor', 'Your debt shrinks with every approved day') : T('Başkalarını test ettikçe artar', 'Grows as you test others');
     v.bos = !!S.yuklendi && !D.length; v.dolu = !v.bos;
-    v.bosBaslik = S.hata ? 'Bir sorun oldu' : 'Henüz uygulaman yok';
-    v.bosMetin = S.hata || 'Uygulamanı İmece’ye ekle; 15 testçi dolunca 14 günlük test başlar ve bu panel dolmaya başlar.';
-    v.bosLink = 'imece.html'; v.bosDugme = 'Uygulamanı ekle';
-    const T = D[Math.min(S.s || 0, Math.max(0, D.length - 1))];
+    v.bosBaslik = S.hata ? T('Bir sorun oldu', 'Something went wrong') : T('Henüz uygulaman yok', 'No apps yet');
+    v.bosMetin = S.hata || T('Uygulamanı İmece’ye ekle; 15 testçi dolunca 14 günlük test başlar ve bu panel dolmaya başlar.', 'Add your app to İmece; when 15 testers join, the 14-day test starts and this panel fills up.');
+    v.bosLink = 'imece.html'; v.bosDugme = T('Uygulamanı ekle', 'Add your app');
+    const TS = D[Math.min(S.s || 0, Math.max(0, D.length - 1))];
     v.sekmeler = D.map((t, i) => ({ l: t.ad, git: () => this.setState({ s: i }),
-      st: t === T ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' }));
-    if (!T) { v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = 'Geliştirici paneli'; return v; }
-    const gun = T.gun || 0, U = T.uyeler, K = T.kanitlar;
+      st: t === TS ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' }));
+    if (!TS) { v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = T('Geliştirici paneli', 'Developer panel'); return v; }
+    const gun = TS.gun || 0, U = TS.uyeler, K = TS.kanitlar;
     const aktif = U.filter((u) => u.durum === 'aktif' || u.durum === 'bitirdi').length, yedek = U.filter((u) => u.durum === 'yedek').length;
     const onayli = K.filter((k) => k.durum === 'onay' || k.durum === 'oto_onay');
     const bekleyen = K.filter((k) => k.durum === 'bekliyor');
     const bugun = K.filter((k) => k.gun === gun).length;
     const gb = U.filter((u) => u.geri_bildirim).length;
-    const DUR = { kayit: 'kayıt açık', suruyor: gun + '. gün', durdu: 'durdu', bitti: 'tamamlandı', kapandi: 'kapandı' };
-    v.baslik = T.ad + ' · ' + (DUR[T.durum] || T.durum);
+    const DUR = { kayit: T('kayıt açık', 'sign-ups open'), suruyor: T(gun + '. gün', 'day ' + gun), durdu: T('durdu', 'paused'), bitti: T('tamamlandı', 'completed'), kapandi: T('kapandı', 'closed') };
+    v.baslik = TS.ad + ' · ' + (DUR[TS.durum] || TS.durum);
     const yesil = 'background:#D1FAE5;color:#065F46', sari = 'background:#FEF3C7;color:#92400E', kirmizi = 'background:#FEE2E2;color:#991B1B';
-    v.ozet = T.durum === 'kayit' ? [
-      { l: 'Kayıtlı testçi', v: U.length + '/15', d: '15 gerekli', ds: U.length >= 15 ? yesil : sari, alt: 'Dolunca test herkes için aynı gün başlar' },
-      { l: 'Sahiplik', v: T.sahiplik ? '✓' : '…', d: T.sahiplik ? 'onaylı' : 'bekliyor', ds: T.sahiplik ? yesil : sari, alt: T.sahiplik ? 'Uygulaman vitrinde' : 'Doğrulanınca vitrine çıkar' }]
+    v.ozet = TS.durum === 'kayit' ? [
+      { l: T('Kayıtlı testçi', 'Signed-up testers'), v: U.length + '/15', d: T('15 gerekli', '15 needed'), ds: U.length >= 15 ? yesil : sari, alt: T('Dolunca test herkes için aynı gün başlar', 'Test starts the same day for all when full') },
+      { l: T('Sahiplik', 'Ownership'), v: TS.sahiplik ? '✓' : '…', d: TS.sahiplik ? T('onaylı', 'verified') : T('bekliyor', 'pending'), ds: TS.sahiplik ? yesil : sari, alt: TS.sahiplik ? T('Uygulaman vitrinde', 'Your app is live') : T('Doğrulanınca vitrine çıkar', 'Goes live once verified') }]
     : [
-      { l: 'Aktif testçi', v: String(aktif), d: '12 gerekli', ds: aktif >= 12 ? yesil : kirmizi, alt: yedek + ' yedek hazırda' },
-      { l: 'Bugünkü kanıt', v: bugun + '/' + aktif, d: '%' + (aktif ? Math.round(bugun / aktif * 100) : 0), ds: bugun >= aktif ? yesil : sari, alt: gun + '. gün' },
-      { l: 'Onaylı kanıt', v: String(onayli.length), d: 'toplam', ds: yesil, alt: 'Yapay zekâ ' + onayli.filter((k) => k.durum === 'oto_onay').length + ' tanesini kendisi onayladı' },
-      { l: 'Bekleyen onay', v: String(bekleyen.length), d: '24 saat', ds: bekleyen.length ? kirmizi : yesil, alt: 'Sen bakmazsan kendiliğinden geçer' }];
+      { l: T('Aktif testçi', 'Active testers'), v: String(aktif), d: T('12 gerekli', '12 needed'), ds: aktif >= 12 ? yesil : kirmizi, alt: yedek + T(' yedek hazırda', ' spares ready') },
+      { l: T('Bugünkü kanıt', 'Today’s proofs'), v: bugun + '/' + aktif, d: '%' + (aktif ? Math.round(bugun / aktif * 100) : 0), ds: bugun >= aktif ? yesil : sari, alt: T(gun + '. gün', 'day ' + gun) },
+      { l: T('Onaylı kanıt', 'Approved proofs'), v: String(onayli.length), d: T('toplam', 'total'), ds: yesil, alt: T('Yapay zekâ ' + onayli.filter((k) => k.durum === 'oto_onay').length + ' tanesini kendisi onayladı', 'AI approved ' + onayli.filter((k) => k.durum === 'oto_onay').length + ' on its own') },
+      { l: T('Bekleyen onay', 'Awaiting review'), v: String(bekleyen.length), d: T('24 saat', '24 hours'), ds: bekleyen.length ? kirmizi : yesil, alt: T('Sen bakmazsan kendiliğinden geçer', 'Auto-approved if you don’t review') }];
     // Günlük onaylı kanıt grafiği
     const g = Math.max(1, gun), veri = Array.from({ length: g }, (_, i) => K.filter((k) => k.gun === i + 1 && k.durum !== 'red').length);
     const X = (i) => 40 + i * 39, ust = Math.max(15, ...veri), Y = (n) => 190 - n / ust * 170;
     v.izgara = [0, Math.round(ust / 3), Math.round(ust * 2 / 3), ust].map((n) => ({ y: Y(n), ty: Y(n) + 4, l: String(n) })); v.sinirY = Y(12);
     v.cizgi = veri.map((n, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(n)).join(' ');
     v.alan = v.cizgi + ' L' + X(veri.length - 1) + ' 190 L' + X(0) + ' 190 Z';
-    v.noktalar = gun ? veri.map((n, i) => ({ x: X(i), y: Y(n), r: i === veri.length - 1 ? 6 : 4, t: (i + 1) + '. gün: ' + n + ' kanıt' })) : [];
+    v.noktalar = gun ? veri.map((n, i) => ({ x: X(i), y: Y(n), r: i === veri.length - 1 ? 6 : 4, t: (i + 1) + T('. gün: ' + n + ' kanıt', ': ' + n + ' proofs') })) : [];
     v.gunler = Array.from({ length: 14 }, (_, i) => ({ x: X(i), l: String(i + 1), c: i + 1 === gun ? '#047857' : 'rgba(10,18,32,.45)', w: i + 1 === gun ? '700' : '400' }));
     // Hazırlık halkası: testçi, gün, geri bildirim eşit ağırlıkta
-    const oran = (Math.min(aktif, 12) / 12 + Math.min(T.durum === 'bitti' ? 14 : Math.max(0, gun - 1), 14) / 14 + Math.min(gb, 12) / 12) / 3;
+    const oran = (Math.min(aktif, 12) / 12 + Math.min(TS.durum === 'bitti' ? 14 : Math.max(0, gun - 1), 14) / 14 + Math.min(gb, 12) / 12) / 3;
     v.yuzde = '%' + Math.round(oran * 100); v.halka = (2 * Math.PI * 58 * oran).toFixed(1) + ' 400';
-    v.sartlar = [{ l: '12+ testçi', v: aktif + (aktif >= 12 ? ' ✓' : ''), c: aktif >= 12 ? 'color:#047857' : 'color:#B45309' },
-      { l: '14 gün kesintisiz', v: (T.durum === 'bitti' ? 14 : gun) + ' / 14', c: T.durum === 'bitti' ? 'color:#047857' : 'color:#B45309' },
-      { l: 'Geri bildirim', v: gb + ' / 12', c: gb >= 12 ? 'color:#047857' : 'color:rgba(10,18,32,.5)' }];
+    v.sartlar = [{ l: T('12+ testçi', '12+ testers'), v: aktif + (aktif >= 12 ? ' ✓' : ''), c: aktif >= 12 ? 'color:#047857' : 'color:#B45309' },
+      { l: T('14 gün kesintisiz', '14 days in a row'), v: (TS.durum === 'bitti' ? 14 : gun) + ' / 14', c: TS.durum === 'bitti' ? 'color:#047857' : 'color:#B45309' },
+      { l: T('Geri bildirim', 'Feedback'), v: gb + ' / 12', c: gb >= 12 ? 'color:#047857' : 'color:rgba(10,18,32,.5)' }];
     // Testçi × gün ısı haritası
     const RK = { o: 'background:#10B981', b: 'background:#F0C060', e: 'background:#F87171', g: 'background:#E6EBE6' };
     v.isi = U.filter((u) => u.durum !== 'kayitli').map((u) => ({ ad: u.ad, h: Array.from({ length: 14 }, (_, d) => {
       const k = K.find((x) => x.uye === u.uye && x.gun === d + 1);
       const tur = !k ? (d + 1 < gun && u.durum !== 'yedek' ? 'e' : 'g') : (k.durum === 'onay' || k.durum === 'oto_onay') ? 'o' : k.durum === 'bekliyor' ? 'b' : 'e';
-      return { st: RK[tur], t: u.ad + ' · ' + (d + 1) + '. gün · ' + { o: 'onaylı', b: 'bekliyor', e: 'eksik', g: 'henüz değil' }[tur] }; }) }));
+      return { st: RK[tur], t: u.ad + ' · ' + (d + 1) + T('. gün · ', ' · ') + (EN ? { o: 'approved', b: 'pending', e: 'missing', g: 'not yet' } : { o: 'onaylı', b: 'bekliyor', e: 'eksik', g: 'henüz değil' })[tur] }; }) }));
     // Onay kuyruğu
     const ad = (id) => (U.find((u) => u.uye === id) || {}).ad || 'Testçi';
-    v.kuyrukFazla = bekleyen.length > 6 ? '+' + (bekleyen.length - 6) + ' kanıt daha; önce bunlara bak.' : '';
+    v.kuyrukFazla = bekleyen.length > 6 ? '+' + (bekleyen.length - 6) + T(' kanıt daha; önce bunlara bak.', ' more proofs; review these first.') : '';
     v.kuyruk = bekleyen.slice(0, 6).map((k) => { const kal = 24 - Math.floor((Date.now() - new Date(k.zaman)) / 36e5);
-      return { ad: ad(k.uye), gun: k.gun, not: k.neden ? 'Yapay zekâ: ' + k.neden : 'Yapay zekâ henüz bakmadı ya da emin olamadı',
-        kalan: kal > 0 ? kal + ' saat kaldı' : 'birazdan kendiliğinden onaylanır', img: (S.url || {})[k.dosya] || '',
+      return { ad: ad(k.uye), gun: k.gun, not: k.neden ? T('Yapay zekâ: ', 'AI: ') + k.neden : T('Yapay zekâ henüz bakmadı ya da emin olamadı', 'AI hasn’t checked yet or wasn’t sure'),
+        kalan: kal > 0 ? kal + T(' saat kaldı', 'h left') : T('birazdan kendiliğinden onaylanır', 'will be auto-approved soon'), img: (S.url || {})[k.dosya] || '',
         onay: () => this.karar(k.id, true), red: () => this.karar(k.id, false) }; });
     v.kuyrukYok = !bekleyen.length;
-    v.menu = [['▦', 'Genel bakış', '', 'top'], ['✓', 'Kanıtlar', bekleyen.length ? String(bekleyen.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', 'Hesabım', '', 'hesap.html']]
+    v.menu = [['▦', T('Genel bakış', 'Overview'), '', 'top'], ['✓', T('Kanıtlar', 'Proofs'), bekleyen.length ? String(bekleyen.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', T('Hesabım', 'My account'), '', 'hesap.html']]
       .map((m, i) => ({ i: m[0], l: m[1], rozet: m[2], st: i === (S.m || 0) ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:#0A1220',
         git: () => { if (m[3].endsWith('.html')) location.href = m[3]; else { this.setState({ m: i }); const el = document.getElementById(m[3]); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
     return v;
@@ -1018,8 +1025,26 @@ def build_login():
     body = body.replace('<input id="gm1"', '<div id="ts1" style="min-height:65px"></div><input id="gm1"', 1).replace('<input id="gm2"', '<div id="ts2" style="min-height:65px"></div><input id="gm2"', 1)
     for etiket in ['Giriş bağlantısı gönder</button>', 'Hesabımı aç</button>']:
         k = body.index(etiket) + len(etiket); body = body[:k] + kutu + body[k:]
+    GT = [('Google ile devam et', 'Continue with Google'), ('Google ile hesap aç', 'Sign up with Google'), ('Giriş bağlantısı gönder', 'Send sign-in link'),
+          ('Hesabımı aç', 'Create my account'), ('Google ile tek dokunuş ya da e-postana giriş bağlantısı.', 'One tap with Google, or a sign-in link to your email.'),
+          ('Ücretsiz. Şifre yok; Google ya da e-posta yeter.', 'Free. No password; Google or email is enough.'), ('ya da', 'or'),
+          ('Devam ederek', 'By continuing you accept the'), ('Kullanım koşullarını', 'Terms of use'), ('KVKK metnini', 'Privacy notice'), ('kabul edersin.', ''), (' ve ', ' and ')]
+    for i, (tr, en) in enumerate(GT):
+        k = '>' + tr + '<'
+        if k in body: body = body.replace(k, '>{{gt.g%d}}<' % i); continue
+        k = '>' + tr + ' <'
+        if k in body: body = body.replace(k, '>{{gt.g%d}} <' % i, 1); continue
+        k = '> ' + tr + '<'
+        if k in body: body = body.replace(k, '> {{gt.g%d}}<' % i, 1); continue
+        if tr == ' ve ': body = body.replace('</a> ve <a', '</a>{{gt.g%d}}<a' % i, 1); continue
+        if tr == 'Devam ederek': body = body.replace('>Devam ederek <a', '>{{gt.g%d}} <a' % i, 1); continue
+        if tr == 'kabul edersin.': body = body.replace('</a> kabul edersin.<', '</a> {{gt.g%d}}<' % i, 1); continue
+    body = body.replace('placeholder="e-posta adresin"', 'placeholder="{{gt.ph}}"')
+    body = body.replace('<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">Giriş yap</h2>', '<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">{{gt.h1}}</h2>', 1)
+    body = body.replace('<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">Hesap oluştur</h2>', '<h2 style="margin:0;font:700 30px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">{{gt.h2}}</h2>', 1)
+    body = body.replace('<div style="box-sizing:border-box;min-height:100vh', '<div style="position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px"><button type="button" class="btn" onClick="{{trSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px \'Bricolage Grotesque\',sans-serif;{{trSt}}">TR</button><button type="button" class="btn" onClick="{{enSec}}" style="min-height:34px;padding:0 12px;border-radius:999px;border:0;font:600 13px \'Bricolage Grotesque\',sans-serif;{{enSt}}">EN</button></div><div style="box-sizing:border-box;min-height:100vh', 1)
     helmet = helmet.replace('</style>', CSS_GIRIS + '</style>', 1)
-    extra = (ROOT / 'src' / 'giris_page.js').read_text(encoding='utf-8')
+    extra = 'const GT_TR = ' + json.dumps([t.strip() for t, _ in GT], ensure_ascii=False) + ', GT_EN = ' + json.dumps([e for _, e in GT], ensure_ascii=False) + ';\n' + (ROOT / 'src' / 'giris_page.js').read_text(encoding='utf-8')
     page('giris.html', 'Giriş — Erkam', 'Erkam İmece’ye Google ya da e-posta ile gir.', helmet, body, script, extra, pre=AUTH)
 
 CSS_GIRIS = """
