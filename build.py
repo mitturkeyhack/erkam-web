@@ -124,6 +124,22 @@ def build_home():
     body = body.replace('class="lg-back" style="position:absolute;', 'class="lg-back" style="position:fixed;')
     script = script.replace('const IMECE_SAYAC = {', 'const IMECE_SAYAC = window.IMECE_DATA || {', 1)
     assert 'window.IMECE_DATA' in script
+    # Kayan vitrin + 4 adım (design/AnaSayfaYeni.dc.html, onaylı 2026-12-15): İmece en üstte, atölye aşağıda
+    yh, yb, _ys = split(SRC / 'AnaSayfaYeni.dc.html')
+    a = yb.index('<!-- KAYAN VİTRİN -->'); b = yb.rindex('</section>') + len('</section>')
+    vit = yb[a:b].replace('padding:0 4vw', 'padding:0').replace('padding:64px 56px', 'padding:clamp(28px,5vw,64px) clamp(20px,4.5vw,56px) 96px') \
+        .replace('padding:72px 56px', 'padding:clamp(32px,5.5vw,72px) clamp(20px,4.5vw,56px) 96px').replace('left:56px;right:56px', 'left:clamp(20px,4.5vw,56px);right:clamp(20px,4.5vw,56px)')
+    vit = vit.replace('<button type="button" class="btn" style="min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#10B981;', '<a href="imece.html" class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#10B981;', 1)
+    vit = vit.replace('>Uygulamanı ekle</button>', '>{{t.v_ekle}}</a>', 1)
+    vit = vit.replace('<button type="button" class="btn cam" style="min-height:52px;', '<a href="imece.html" class="btn cam" style="display:inline-flex;align-items:center;text-decoration:none;min-height:52px;', 1).replace('>Testçi ol</button>', '>{{t.v_testci}}</a>', 1)
+    vit = vit.replace('<button type="button" class="btn" style="align-self:flex-start;min-height:52px;', '<a href="#teklif" class="btn" style="align-self:flex-start;display:inline-flex;align-items:center;text-decoration:none;min-height:52px;', 1).replace('>Teklif iste</button>', '>{{t.v_teklif}}</a>', 1)
+    vit = vit.replace('grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px', 'grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:900px') \
+        .replace('border-radius:22px;padding:26px"><div style="font:700 72px/1', 'border-radius:22px;padding:clamp(14px,2.4vw,26px)"><div style="font:700 clamp(40px,7vw,72px)/1') \
+        .replace('<div style="margin-top:8px;font-size:17px;', '<div style="margin-top:8px;font-size:clamp(13px,1.6vw,17px);')
+    css = yh[yh.index('.slide{'):yh.index('</style>')]
+    helmet = helmet.replace('</style>', css + '</style>', 1)
+    t0 = body.index('<div id="top"')
+    body = body[:t0] + '<div style="padding-top:clamp(12px,2cqw,24px)">' + vit + '</div>' + body[t0:]
     extra = r'''
 class Page extends Component {
   componentDidMount() {
@@ -131,8 +147,11 @@ class Page extends Component {
     try { const c = localStorage.getItem('erkam-cerez'); if (c) this.setState({ ck: 'no', ckPref: JSON.parse(c) }); } catch (e) {}
     if (super.componentDidMount) super.componentDidMount();
     Erkam.onChange((a) => this.setState({ signedIn: !!a.user, me: a.profile, meMail: a.user ? a.user.email : '', lgBusy: false }));
+    this.setState({ vi: 0 }); this.vitrinTik();
     if (/[?&]giris=1/.test(location.search)) { this.setState({ loginOpen: true }); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
+  vitrinTik() { clearTimeout(this._vt); this._vt = setTimeout(() => { this.setState({ vi: ((this.state.vi || 0) + 1) % 4 }); this.vitrinTik(); }, 6000); }
+  vitrinGit(k) { this.setState({ vi: (k + 4) % 4 }); this.vitrinTik(); }
   setState(p) {
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
     if (p && p.ck === 'no') { try { localStorage.setItem('erkam-cerez', JSON.stringify(p.ckPref || this.state.ckPref)); } catch (e) {} }
@@ -151,6 +170,22 @@ class Page extends Component {
     };
     v.signOut = () => { this.setState({ menuOpen: false }); Erkam.signOut(); };
     v.lgErr = this.state.lgErr || '';
+    // Kayan vitrin
+    const vi = this.state.vi || 0;
+    v.s0 = vi === 0; v.s1 = vi === 1; v.s2 = vi === 2; v.s3 = vi === 3;
+    const RK = ['background:#10B981', 'background:#F0D080', 'background:#F87171'];
+    v.isi = []; for (let r = 0; r < 5; r++) for (let d = 0; d < 14; d++) v.isi.push(d > 8 ? 'background:rgba(255,255,255,.07)' : d === 8 ? (r % 2 ? RK[1] : RK[0]) : RK[(r * 7 + d * 3) % 17 === 0 ? 2 : ((r + d) % 11 === 0 ? 1 : 0)]);
+    v.noktalar = [0, 1, 2, 3].map((k) => ({ l: (k + 1) + '', on: k === vi ? 'true' : 'false', git: () => this.vitrinGit(k),
+      st: k === vi ? 'width:56px' : 'width:20px', ic: k === vi ? 'animation:ilerle 6s linear both' : 'width:0' }));
+    v.geri = () => this.vitrinGit(vi - 1); v.ileri = () => this.vitrinGit(vi + 1);
+    v.nedenler = [{ i: '1', t: 'Her gün kanıt', d: 'Testçi uygulamayı açıp ekran görüntüsü yükler.' },
+      { i: '2', t: 'Yapay zekâ kontrolü', d: 'Başka günden ya da başka uygulamadan kanıt geçmez.' },
+      { i: '3', t: 'Geri bildirim', d: '14. gün testçiler ne gördüklerini yazar.' }];
+    v.adimlar = [{ n: '01', t: 'Hesabını aç', d: 'Google ile bir dokunuşta. Ücret yok.' },
+      { n: '02', t: 'Uygulamanı ekle', d: 'Play kapalı test bağlantısı ve 2 ekran görüntüsü.' },
+      { n: '03', t: '15 testçi gelsin', d: '12 asıl, 3 yedek. Dolunca test aynı gün başlar.' },
+      { n: '04', t: 'Gün gün izle', d: 'Kanıtlar, grafikler, 14. gün Google’a başvur.' }];
+    v.t = Object.assign({}, v.t, { v_ekle: 'Uygulamanı ekle', v_testci: 'Testçi ol', v_teklif: 'Teklif iste' });
     const ad = (this.state.me && this.state.me.ad) || (this.state.meMail || '').split('@')[0];
     v.meAd = ad; v.meMail = this.state.meMail || ''; v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
     // Gerçek veri gelene kadar grafik "örnek görünüm" olarak işaretlenir

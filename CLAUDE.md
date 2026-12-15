@@ -130,6 +130,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   "4 adımda" anlatım şeridi, 1–14 gün takvim çizelgesi (bugün vurgulu), Play Console adım adım rehber (test bağlantısı web/Android kopyala), temiz panel önizlemesi.
 - KARAR (kullanıcı, 2026-12-15 02:50): ANA SAYFA YENİDEN SIRALANACAK — İmece (testçi ol / uygulamanı test ettir) EN ÜSTE, "Uygulama atölyesi" (ısmarlama uygulama) aşağıya.
   Yeni, gelişmiş renkli tema ile canvas'ta Main tasarımı yeniden çizilecek (rakip analizindeki 12/14 kartı, 4 adım şeridi, panel önizlemesi, "neden gerçek insan" bölümü dahil) → onay → kod.
+- YAPILDI (2026-12-15 11:30): AnaSayfaYeni.dc.html ONAYLANDI ("güzel beğendim") → index.html'de nav altına kayan vitrin (4 slayt, 6 sn) + "Dört adımda" eklendi (build_home);
+  eski atölye hero'su (id=top) ve diğer bölümler aşağıda kaldı. Vitrin metinleri şimdilik yalnız TR (EN çevirisi eksik). Mobil/masaüstü Playwright ekran görüntüsü temiz.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
   Geliştiricinin kanıt onay ekranı (kanit_karar) tasarımda yok → Yönetim/Testlerim'e eklenmeli. Sonra Turnstile (Cloudflare hesabı + site key), itiraz oylaması,
