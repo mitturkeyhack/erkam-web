@@ -144,7 +144,8 @@ Gemini'nin önerdiği `imece_posts`, `imece_contributions` gibi genel tablolar K
   GİRİŞ: site/giris.html (build_login + src/giris_page.js) GirisYeni'den; Google + e-posta bağlantısı, giriş yapmışsa hesap.html'e (ya da ?sonra=x.html). Tüm 'index.html?giris=1' → giris.html;
   ana sayfadaki eski giriş penceresi açılmak yerine giris.html'e gider. Telefonda yeşil başlık üstte, kayma kapalı. Masaüstü+telefon Playwright temiz.
 - TURNSTILE (2026-12-15 12:05): Cloudflare hesabı (erkamsocialmedya, Google ile) + widget "Erkam" (Managed; hostlar erkam-web.vercel.app + önizleme; alan adı gelince ekle).
-  Site key 0x4AAAAAAGwkqILIKXhvULoL (giris_page.js). Secret YALNIZ Supabase Auth > Attack Protection > CAPTCHA (Turnstile) — kullanıcı yapıştıracak. erkam.js magic(email, captcha) captchaToken gönderir.
+  Site key 0x4AAAAAAGwkqILIKXhvULoL (giris_page.js). Secret Supabase Auth > Attack Protection > CAPTCHA (Turnstile) — KULLANICI YAPIŞTIRDI, KAYDEDİLDİ (12:10). E-postayla giriş denemesi henüz yapılmadı.
+  'Prevent use of leaked passwords' KAPALI kalır (Pro özelliği; sitede şifre yok, gerek yok). Ana sayfadaki eski e-posta giriş kutusu captcha göndermez (giriş butonları zaten giris.html'e gider). erkam.js magic(email, captcha) captchaToken gönderir.
   CSP: script/frame/connect-src challenges.cloudflare.com. Google OAuth captcha'dan etkilenmez.
 - PLAN (kullanıcı): geliştiriciler için ayrı ANALİTİK tasarımı var elinde — EN SON eklenecek (her şey bitince).
 - SIRADAKİ: kanıt yüklemeyi denemek için SQL ile 15 kişilik deneme (geri alınarak). Katıl adımındaki "Google Grubu" düğmesi hâlâ sahte (grup adresi gerekli).
