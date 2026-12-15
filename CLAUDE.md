@@ -12,21 +12,48 @@ Telefon numarası sitede ASLA olmayacak. İletişim: e-posta + Instagram @erkam.
 - 1. aşama BİTTİ: ana sayfa (uygulama atölyesi, uygulamalar, Erkam kapalı test, SSS, teklif formu → mailto, TR/EN), yasal.html (6 belge, #kvkk gibi), imece.html (yakında sayfası), 404, sitemap.
 - İmece grafiği `static/data/imece.js` ile örnek sayı gösteriyor (`ornek: true` → "Örnek görünüm").
 
-## >>> DEVİR NOTU (2026-12-15 13:15) — BURADAN BAŞLA <<<
-Durum: Faz 1 BİTTİ ve CANLI (main = faz1, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince faz1 → main birleştir (kullanıcı yayın izni verdi).
-Mobil kontrol (375px, tüm sayfalar) yapıldı: yatay taşma yok (Hesabım puan kartı düğmeleri alt satıra kayacak şekilde düzeltildi).
-Canlıda gerçek veri: 3 hesap (erkamsocialmedya=yonetici, Sadullah Google, 1 eski deneme e-posta hesabı), Erkam uygulaması + testi 'kayit' (1 üye Sadullah), puanlar 0.
-Gizli değerler: system_settings (cron_anahtar, tuz) artık YALNIZ sunucu okur — istemciden okunmaz; Edge Function secrets: SMTP_PASS, GEMINI_API_KEY, GOOGLE_SA_JSON.
-Cron işleri: imece-gunluk (00:30), imece-oto-onay (saatlik), imece-gunluk-rapor (07:00), imece-eposta (2 dk), imece-kanit-tekrar (5 dk), imece-itiraz-sure, imece-cihaz-temizle, yonetici-oturum-temizle.
+## >>> DEVİR NOTU (2026-12-15 14:40) — BURADAN BAŞLA <<<
+Durum: Faz 1 + **Telegram Botu (`@ErkamImeceBot`)** + **Hesabım Telegram kartı** + **Geliştirici paneli mobil/TR-EN** BİTTİ ve CANLI (`main = faz1`, https://erkam-web.vercel.app). Çalışma dalı `faz1`; her iş bitince `faz1` → `main` birleştir (yayın izni verildikçe).
+
+### Antigravity'de bunları yaptım (2026-12-15, Claude'a devir özeti)
+1. **TELEGRAM BOTU (`@ErkamImeceBot`, kullanıcı adı onaylı, profil resmi `erkam-simge.png`):**
+   - **Secret:** Kullanıcı `TELEGRAM_TOKEN` değerini Supabase › Edge Functions › Secrets'a koydu (kodda/sohbette asla yok).
+   - **Supabase Migration `023_telegram_bot.sql` (UYGULANDI):**
+     - `profiles` yeni sütunları: `telegram_id bigint unique`, `telegram_ad text`, `telegram_bagli_at timestamptz`, `tg_kod_hash text` (yalnız SHA-256 özet; ham kod saklanmaz), `tg_kod_bitis timestamptz` (15 dk tek kullanımlık), `tg_hatirlatma boolean default true`, `tg_onay boolean default true`. Kısmi indeksler: `profiles_tg_kod_idx`, `profiles_tg_aktif_idx`.
+     - `system_settings`: `telegram_webhook_secret text` eklendi (32 bayt rastgele hex; `system_settings` hâlâ RLS açık ve herkese tamamen kapalı!).
+     - Yeni sunucu tabloları (RLS açık, politika yok → yalnız `service_role`/sunucu): `telegram_kuyrugu` (kısmi indeks + FK indeksli), `telegram_hiz` (dakikada 20 kullanıcı hız sınırı, `_tg_hiz_kontrol`).
+     - İstemci RPC'leri (`authenticated` only, `auth.uid()` + `_hiz_siniri` korumalı): `telegram_kod_olustur()` (15 dk URL-safe kod + hash), `telegram_kaldir()`, `telegram_ayar(p_hatirlatma, p_onay)`.
+     - Ek `AFTER` tetikleyiciler (mevcut e-posta kuyruğu/iş mantığına dokunulmadı): `tg_profil` (sıradan çıktın/kayıt açıldı), `tg_test` (test yarın başlıyor testçi+geliştirici, test bitti özet), `tg_kanit` (kanıt red, kanıt onay +1), `tg_uye` (testten çıkarıldın 3 gün kaçırma, yedekten aktife geçiş).
+     - `pg_cron`: `imece-telegram` (`* * * * *`, bekleyen varsa `telegram_gonder` çağırır) ve `imece-telegram-hatirlatma` (`0 17 * * *` = her akşam **20:00 Europe/Istanbul**, `_tg_aksam_hatirlatma()` ile eksik aktif testçilere kullanıcı başına tek toplu hatırlatma yazar + eski `telegram_hiz` kayıtlarını temizler).
+   - **Supabase Migration `024_telegram_dil.sql` (UYGULANDI):**
+     - `telegram_dil (tg_id bigint primary key, dil text check in ('tr','en'), updated_at timestamptz)` (RLS açık, yalnız sunucu). Bağlı olmayan kullanıcıların seçtiği dili kalıcı tutar (böylece İngilizce seçince sonraki mesajda telefon diline geri dönmez).
+   - **Edge Function `telegram` (v2, `verify_jwt=false`, DEPLOY EDİLDİ):**
+     - Webhook doğrulaması: `X-Telegram-Bot-Api-Secret-Token` sabit-zamanlı kontrol (`system_settings.telegram_webhook_secret`), eşleşmezse `401`.
+     - Korumalı kurulum ucu: `POST /functions/v1/telegram?kurulum=1` + `x-cron-anahtar` (`setWebhook`, `setMyName`, `setMyShortDescription`, `setMyDescription` TR+EN "Bu bot ne yapabilir?", `setMyCommands` TR + default EN) — çalıştırıldı ve tümü `ok:true`.
+     - Akıllı dil: İlk `/start`'ta çift dilli (TR/EN) seçici; dil değişince hem `telegram_dil` + `profiles.dil` güncellenir hem de `setMyCommands` (`scope: chat`) ile o kullanıcının `/` komut menüsü anında yeni dile geçer; İngilizce modda puan hareket nedenleri de çevrilir.
+     - Komutlar (TR & EN): `/start`, `/durum` (`/status`), `/bugun` (`/today`), `/puan` (`/points` — bakiye, borç, güven, rol, kıdemli şartı, son 5 hareket), `/vitrin` (`/explore`), `/dil` (`/language`), `/yardim` (`/help`), `/bagla_kaldir` (`/unlink`). Satır içi düğmeler: siteye giden `Kanıt yükle`, `Teste katıl`, `İtiraz et`, `Geliştirici paneli`, bot içi `🔕 Kapat / 🔔 Aç`.
+   - **Edge Function `telegram_gonder` (`verify_jwt=false`, `x-cron-anahtar` korumalı, DEPLOY EDİLDİ):**
+     - `telegram_kuyrugu` göndericisi (TR/EN, güncel puan/güven profilden okunur, 403 engelleyen bağlantıyı temizler, 429 `retry_after` bekler, 3 denemede `hata`).
+   - **Gerçek deneme yapıldı ve temizlendi:** Kullanıcının kendi Telegram hesabı `@Atrres06` (`erkamsocialmedya` profiline bağlı bırakıldı), 8 bildirim tipinin hepsi gerçek kuyruktan gönderildi (`gonderildi`), deneme kuyruk satırları silindi (`kuyruk = 0`).
+2. **HESABIM SAYFASI (`build.py` → `site/hesap.html`):**
+   - Genel bakışta bağlı değilken ince Telegram hatırlatma şeridi (`Telegram'a bağla →`).
+   - Ayarlar › Bildirimler'in altında yeni `#telegram` bölümü: bağlı değilken "Telegram'a bağla" düğmesi → `telegram_kod_olustur` RPC → `t.me/ErkamImeceBot?start=<kod>` + 15 dk geri sayım + 4 sn & odaklanınca otomatik yenileme → bağlıyken `@kullanici` + tarih + **Akşam hatırlatması (20:00)** ve **Kanıt onaylandı (+1 puan)** switchleri (`telegram_ayar`) + onay pencereli **"Bağlantıyı kaldır"** (`telegram_kaldir`). TR/EN, masaüstü + 375px mobil Playwright sıfır hata/taşma.
+3. **GELİŞTİRİCİ PANELİ (`build.py` → `site/gelistirici.html`, kullanıcı B tasarımını seçti):**
+   - Boş ekranda (`Henüz uygulaman yok`) menünün Türkçe ve eski tasarım öğeleriyle çıkması düzeltildi (`v.menu` artık boş durumdan önce hesaplanır).
+   - TR/EN dil düğmesi eklendi (masaüstünde sağ üstte, mobilde sol menünün dibinde).
+   - Mobil görünüm (≤820px): tam ekran (`min-height: calc(100vh - 24px)`) tek cam kart içinde solda orantılı dikey menü (`132px`, `erkam` + 4 menü öğesi + en altta TR/EN) ve sağda içerik yan yana. 375px mobil ve masaüstü Playwright sıfır hata/taşma.
+4. **CANLI VERİTABANI DURUMU:**
+   - Eski deneme **Erkam** uygulaması ve testi (kullanıcının isteğiyle) silindi (`apps = 0`, `tests = 0`); kullanıcı şimdi gerçek Erkam uygulamasını yeniden ekleyecek.
+   - 3 hesap duruyor (`erkamsocialmedya` = yonetici, `@Atrres06` Telegram bağlı; `Sadullah Akça` = uye; `AHMET Akbmit` = uye), puanlar `0`.
+   - Gizli değerler: `system_settings` (`cron_anahtar`, `tuz`, `telegram_webhook_secret`) YALNIZ sunucu okur; Edge Function secrets: `SMTP_PASS`, `GEMINI_API_KEY`, `GOOGLE_SA_JSON`, `TELEGRAM_TOKEN`.
+   - Cron işleri (10 adet): `imece-gunluk` (00:30 TR), `imece-oto-onay` (saatlik), `imece-gunluk-rapor` (07:00 TR), `imece-eposta` (2 dk), `imece-kanit-tekrar` (5 dk), `imece-itiraz-sure`, `imece-cihaz-temizle`, `yonetici-oturum-temizle`, `imece-telegram` (1 dk), `imece-telegram-hatirlatma` (20:00 TR).
+   - Dokunulmayanlar: giriş (Google + sihirli bağlantı + Turnstile), İmece akışı, Gemini kanıt kontrolü, itiraz, e-postalar (`eposta_kuyrugu` + `eposta_gonder`), yönetim paneli.
 
 SIRADAKİ İŞLER (sırayla):
-1. TELEGRAM BOTU (Faz 3/2): BotFather'dan bot (kullanıcı token'ı Supabase secret TELEGRAM_TOKEN olarak koyar). Öneri: Edge Function `telegram` (webhook, verify_jwt false,
-   gizli yol/secret_token başlığı), profiles.telegram_id + bağlama kodu (Hesabım'da "Telegram'a bağla" → t.me/<bot>?start=<kod>), bildirimler: notifications tablosundan
-   (test başladı, günlük kanıt hatırlatması 20:00, kanıt reddedildi, sıra geldi). eposta_kuyrugu gibi `telegram_kuyrugu` + pg_cron. Komutlar: /durum /puan /bugun. Önce tasarım/metin onayı.
-2. INSTAGRAM (@erkam.app): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
-3. Kalan küçükler: sahiplik_kontrol SSRF filtresi; _kayit_sirasi kilit; Supabase panelinden sa_test + ornek_yukle_gecici fonksiyonlarını sil; 2 yetim Storage dosyası;
-   indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde).
-Not: Gemini zaman zaman 503 (yoğun) — kanit_kontrol yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
+1. Kullanıcı yeni **Erkam** uygulamasını ekleyecek (İmece'den gerçek akışla).
+2. INSTAGRAM (`@erkam.app`): şimdilik Meta Business Suite ücretsiz otomatik yanıtlar (kullanıcı ayarlar). Graph API otomasyonu EN SON (Meta uygulama incelemesi gerekir).
+3. Kalan küçükler: `sahiplik_kontrol` SSRF filtresi; `_kayit_sirasi` kilit; Supabase panelinden `sa_test` + `ornek_yukle_gecici` fonksiyonlarını sil; 2 yetim Storage dosyası (+ silinen eski Erkam'ın 3 örnek görseli); indekssiz FK'ler (advisor); gerçek Turnstile ile e-posta girişini telefondan dene; geliştirici ANALİTİK tasarımı (kullanıcıda, en son); alan adı alınınca (aşağıdaki 1. madde).
+Not: Gemini zaman zaman 503 (yoğun) — `kanit_kontrol` yedek modelleri dener, 6 kez yeniden dener, olmazsa geliştirici/24 saat onayına kalır. Bu normal.
 
 ## Kararlar
 - Film stüdyosu ve Taslak kaldırıldı; site = "Uygulama atölyesi". Kredi sistemi kaldırıldı. Sadece İmece puanı var (satılmaz, paraya çevrilmez).

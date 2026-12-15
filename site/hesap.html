@@ -85,7 +85,7 @@ td{color:#F2F4F1;padding:16px 16px 16px 0;border-bottom:1px solid rgba(242,244,2
         <div style="flex:1 1 180px;padding:24px;border-left:1px solid rgba(242,244,241,.14)"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:48px;font-weight:600;letter-spacing:-0.03em;line-height:1">{{nDone}}</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k9}}</div></div>
         <div style="flex:1 1 180px;padding:24px;border-left:1px solid rgba(242,244,241,.14)"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:48px;font-weight:600;letter-spacing:-0.03em;line-height:1">{{nRun}}</div><div style="margin-top:6px;font-size:16px;color:rgba(242,244,241,.65)">{{tx.k10}}</div></div>
       </div>
-      <div style="margin-top:44px;display:flex;align-items:baseline;justify-content:space-between;gap:16px"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.02em">{{tx.k11}}</h2><a class="lnk" href="imece.html" style="color:rgba(242,244,241,.75);font-family:'Bricolage Grotesque',sans-serif;font-size:15px">{{tx.k12}}</a></div>
+      <sc-if value="{{tgBanner}}" hint-placeholder-val="{{ false }}"><div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 18px;border-radius:14px;background:rgba(42,171,238,.09);border:1px solid rgba(42,171,238,.28)"><div style="display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(242,244,241,.85)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg><span>{{tgBanTxt}}</span></div><button type="button" onClick="{{goTelegram}}" style="height:38px;padding:0 16px;border-radius:999px;border:0;background:#2AABEE;color:#04121C;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgBanBtn}}</button></div></sc-if><div style="margin-top:44px;display:flex;align-items:baseline;justify-content:space-between;gap:16px"><h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.02em">{{tx.k11}}</h2><a class="lnk" href="imece.html" style="color:rgba(242,244,241,.75);font-family:'Bricolage Grotesque',sans-serif;font-size:15px">{{tx.k12}}</a></div>
       <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
         <sc-for list="{{tests}}" as="d" hint-placeholder-count="2">
           <a href="imece.html" style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:14px;background:#0F1B30;border:1px solid rgba(242,244,241,.08)">
@@ -134,7 +134,7 @@ td{color:#F2F4F1;padding:16px 16px 16px 0;border-bottom:1px solid rgba(242,244,2
           </sc-for>
         </div>
       </section>
-      <p style="margin:0 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p><section style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(242,244,241,.12)">
+      <section id="telegram" style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(242,244,241,.12)"><h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg>Telegram</h3><sc-if value="{{tgUnlinked}}" hint-placeholder-val="{{ false }}"><p style="margin:10px 0 0;font-size:16px;line-height:1.55;color:rgba(242,244,241,.68);max-width:560px">{{tgDesc}}</p><div style="margin-top:18px"><button type="button" disabled="{{tgBusy}}" onClick="{{tgConnect}}" style="display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;border:0;background:#2AABEE;color:#04121C;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{tgBtn}}</button></div></sc-if><sc-if value="{{tgWaiting}}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px;display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:16px;background:rgba(42,171,238,.08);border:1px solid rgba(42,171,238,.3)"><span aria-hidden="true" style="margin-top:6px;flex:none;width:12px;height:12px;border-radius:50%;background:#2AABEE;box-shadow:0 0 0 6px rgba(42,171,238,.18)"></span><div style="min-width:0"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:600">{{tgWaitTitle}}</div><div style="margin-top:4px;font-size:15px;line-height:1.5;color:rgba(242,244,241,.7)">{{tgWaitSub}}</div><div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><a href="{{tgUrl}}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#2AABEE;color:#04121C;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;text-decoration:none">{{tgReopen}}</a><button type="button" onClick="{{tgCancel}}" style="height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgCancelL}}</button></div></div></div></sc-if><sc-if value="{{tgLinked}}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px"><span style="color:#34D399">●</span><span>{{tgLinkedLbl}}</span><strong style="font-family:'Bricolage Grotesque',sans-serif">{{tgHandle}}</strong><span style="color:rgba(242,244,241,.5)">{{tgSince}}</span></div><button type="button" onClick="{{tgAskUnlink}}" style="height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55);background:transparent;color:#FCA5A5;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgUnlinkBtn}}</button></div><div style="margin-top:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(242,244,241,.08)"><div><div style="font-size:18px">{{tgHatT}}</div><div style="margin-top:2px;font-size:15px;color:rgba(242,244,241,.55)">{{tgHatD}}</div></div><button type="button" role="switch" aria-checked="{{tgHatOn}}" aria-label="{{tgHatT}}" onClick="{{tgFlipHat}}" style="{{tgHatTrack}}"><span style="{{tgHatKnob}}"></span></button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(242,244,241,.08)"><div><div style="font-size:18px">{{tgOnayT}}</div><div style="margin-top:2px;font-size:15px;color:rgba(242,244,241,.55)">{{tgOnayD}}</div></div><button type="button" role="switch" aria-checked="{{tgOnayOn}}" aria-label="{{tgOnayT}}" onClick="{{tgFlipOnay}}" style="{{tgOnayTrack}}"><span style="{{tgOnayKnob}}"></span></button></div></div><div style="margin-top:12px;font-size:14px;line-height:1.5;color:rgba(242,244,241,.52)">{{tgAlwaysNote}}</div></sc-if></section><p style="margin:24px 0 24px"><button type="button" onClick="{{signOut}}" class="lnk" style="border:0;background:none;color:rgba(242,244,241,.8);font:inherit;font-size:16px;cursor:pointer;padding:0">{{outL}}</button></p><section style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(242,244,241,.12)">
         <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600">{{tx.k36}}</h3>
         <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:rgba(242,244,241,.65);max-width:560px">{{tx.k37}} <a class="lnk" href="yasal.html#kvkk">{{tx.k38}}</a>.</p>
         <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px">
@@ -147,7 +147,7 @@ td{color:#F2F4F1;padding:16px 16px 16px 0;border-bottom:1px solid rgba(242,244,2
 </section>
 
 
-<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{tgConfirm}}" hint-placeholder-val="{{ false }}"><div class="cm-back" style="position:fixed;inset:0;z-index:95;background:rgba(4,8,16,.72);display:flex;align-items:center;justify-content:center;padding:20px"><div role="dialog" aria-modal="true" class="cm-card" style="width:100%;max-width:440px;padding:26px;border-radius:18px;background:#0F1B30;border:1px solid rgba(242,244,241,.14);color:#F2F4F1"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:600">{{tgConfTitle}}</div><p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:rgba(242,244,241,.72)">{{tgConfBody}}</p><div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><button type="button" disabled="{{tgBusy}}" onClick="{{tgDoUnlink}}" style="height:42px;padding:0 20px;border-radius:999px;border:0;background:#F87171;color:#2A0A0A;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgConfYes}}</button><button type="button" onClick="{{tgCloseUnlink}}" style="height:42px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.35);background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;cursor:pointer">{{tgCancelL}}</button></div></div></div></sc-if><sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
   <div role="status" style="position:fixed;left:50%;bottom:32px;z-index:96;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:#F2F4F1;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:fd .3s ease both">{{toastMsg}}</div>
 </sc-if>
 
@@ -238,13 +238,88 @@ class Component extends DCLogic {
 class Page extends Component {
   componentDidMount() {
     try { const l = localStorage.getItem('erkam-lang'); if (l === 'en' || l === 'tr') this.setState({ lang: l }); } catch (e) {}
+    if (location.hash === '#telegram') this.setState({ tab: 'ayar' });
+    this._onVis = () => { if (!document.hidden && this.state.tgWait) this.checkTg(); };
+    document.addEventListener('visibilitychange', this._onVis);
+    window.addEventListener('focus', this._onVis);
     Erkam.onChange(async (a) => {
       if (!a.user) { location.replace('giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash)); return; }
       const p = a.profile || {};
-      this.setState({ me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } });
+      const wasWait = !!this.state.tgWait;
+      const nowLinked = !!p.telegram_id;
+      const patch = { me: a.user, pr: p, notif: { mail: p.hatirlatma !== false, news: false } };
+      if (wasWait && nowLinked) {
+        this.stopTgPoll();
+        patch.tgWait = null;
+        this.toast(this.state.lang === 'en' ? 'Telegram connected!' : 'Telegram bağlandı!');
+      }
+      this.setState(patch);
       const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
       this.setState({ my: r.data || [] });
     });
+  }
+  componentWillUnmount() {
+    super.componentWillUnmount();
+    this.stopTgPoll();
+    if (this._onVis) {
+      document.removeEventListener('visibilitychange', this._onVis);
+      window.removeEventListener('focus', this._onVis);
+    }
+  }
+  stopTgPoll() {
+    clearInterval(this._tgTick); clearInterval(this._tgPoll);
+    this._tgTick = null; this._tgPoll = null;
+  }
+  async checkTg() {
+    try { await Erkam.refresh(); } catch (e) {}
+  }
+  async startTg() {
+    if (this.state.tgBusy) return;
+    this.setState({ tgBusy: true });
+    try {
+      const d = await Erkam.rpc('telegram_kod_olustur');
+      const url = 'https://t.me/' + (d.bot || 'ErkamImeceBot') + '?start=' + encodeURIComponent(d.kod);
+      const exp = new Date(d.bitis).getTime();
+      this.setState({ tgBusy: false, tgWait: { url, exp }, tgNow: Date.now() });
+      window.open(url, '_blank', 'noopener,noreferrer');
+      this.stopTgPoll();
+      this._tgTick = setInterval(() => {
+        const w = this.state.tgWait;
+        if (!w) { this.stopTgPoll(); return; }
+        if (Date.now() >= w.exp) { this.stopTgPoll(); this.setState({ tgWait: null }); return; }
+        this.setState({ tgNow: Date.now() });
+      }, 1000);
+      this._tgPoll = setInterval(() => this.checkTg(), 4000);
+    } catch (e) {
+      this.setState({ tgBusy: false });
+      this.toast(Erkam.msg(e));
+    }
+  }
+  async flipTg(key) {
+    const p = this.state.pr; if (!p) return;
+    const hat = key === 'hat' ? !(p.tg_hatirlatma !== false) : (p.tg_hatirlatma !== false);
+    const onay = key === 'onay' ? !(p.tg_onay !== false) : (p.tg_onay !== false);
+    this.setState({ pr: Object.assign({}, p, { tg_hatirlatma: hat, tg_onay: onay }) });
+    try {
+      await Erkam.rpc('telegram_ayar', { p_hatirlatma: hat, p_onay: onay });
+    } catch (e) {
+      this.setState({ pr: p });
+      this.toast(Erkam.msg(e));
+    }
+  }
+  async unlinkTg() {
+    if (this.state.tgBusy) return;
+    this.setState({ tgBusy: true });
+    try {
+      await Erkam.rpc('telegram_kaldir');
+      this.stopTgPoll();
+      const pr = Object.assign({}, this.state.pr || {}, { telegram_id: null, telegram_ad: null, telegram_bagli_at: null });
+      this.setState({ pr, tgBusy: false, tgConfirm: false, tgWait: null });
+      this.toast(this.state.lang === 'en' ? 'Telegram unlinked.' : 'Telegram bağlantısı kaldırıldı.');
+    } catch (e) {
+      this.setState({ tgBusy: false });
+      this.toast(Erkam.msg(e));
+    }
   }
   setState(p) {
     if (p && p.lang) { try { localStorage.setItem('erkam-lang', p.lang); } catch (e) {} document.documentElement.lang = p.lang; }
@@ -282,6 +357,66 @@ class Page extends Component {
         day: d ? T('14 günün ' + d + '. günü', 'Day ' + d + ' of 14') : T('Henüz başlamadı', 'Not started yet'),
         held: T(m.kazanilan + ' puan kazandın', m.kazanilan + ' points earned') };
     });
+    // Telegram durumu ve metinleri
+    const linked = !!p.telegram_id;
+    const wait = !linked && s.tgWait && Date.now() < s.tgWait.exp ? s.tgWait : null;
+    const remSec = wait ? Math.max(0, Math.ceil((wait.exp - Date.now()) / 1000)) : 0;
+    const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+    const ss = String(remSec % 60).padStart(2, '0');
+    const sw = (on) => ({
+      track: 'position:relative;flex:none;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;transition:background .2s;background:' + (on ? '#10B981' : 'rgba(242,244,241,.18)'),
+      knob: 'position:absolute;top:3px;left:' + (on ? 25 : 3) + 'px;width:24px;height:24px;border-radius:50%;background:#F2F4F1;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.3)'
+    });
+    const hatOn = p.tg_hatirlatma !== false;
+    const onayOn = p.tg_onay !== false;
+    const hatSw = sw(hatOn), onaySw = sw(onayOn);
+    let sinceTxt = '';
+    if (p.telegram_bagli_at) {
+      try {
+        const dt = new Intl.DateTimeFormat(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p.telegram_bagli_at));
+        sinceTxt = en ? '· since ' + dt : '· ' + dt + '’dan beri';
+      } catch (e) {}
+    }
+    v.tgBanner = !!(s.pr && !linked);
+    v.tgBanTxt = T('Hatırlatmaları kaçırma — kanıt ve puan bildirimlerini Telegram’dan al.', 'Don’t miss reminders — get proof & point alerts on Telegram.');
+    v.tgBanBtn = T('Telegram’a bağla →', 'Connect Telegram →');
+    v.goTelegram = () => { this.setState({ tab: 'ayar' }); setTimeout(() => { const el = document.getElementById('telegram'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); };
+    v.tgLinked = linked;
+    v.tgWaiting = !!wait;
+    v.tgUnlinked = !linked && !wait;
+    v.tgBusy = !!s.tgBusy;
+    v.tgDesc = T('Akşam hatırlatması, kanıt sonuçları, puan durumu, test başlıyor ve sıra geldi bildirimleri Telegram’dan gelsin. Telefon numaran bize gelmez; bağlantıyı istediğin an kaldırabilirsin.', 'Get the evening reminder, proof results, points updates, test-starting and your-turn alerts on Telegram. We never see your phone number; you can unlink any time.');
+    v.tgBtn = s.tgBusy ? T('Bağlantı hazırlanıyor…', 'Preparing link…') : T('Telegram’a bağla', 'Connect Telegram');
+    v.tgConnect = () => this.startTg();
+    v.tgUrl = wait ? wait.url : '#';
+    v.tgWaitTitle = T('Telegram’da “Başlat”a bas', 'Tap “Start” in Telegram');
+    v.tgWaitSub = T('Bağlantı tek kullanımlık ve 15 dakika geçerli · kalan ' + mm + ':' + ss + '. Bağlanınca bu sayfa kendiliğinden güncellenir.', 'The link is single-use and valid for 15 minutes · ' + mm + ':' + ss + ' left. This page updates automatically once linked.');
+    v.tgReopen = T('Telegram’ı yeniden aç', 'Open Telegram again');
+    v.tgCancelL = T('Vazgeç', 'Cancel');
+    v.tgCancel = () => { this.stopTgPoll(); this.setState({ tgWait: null }); };
+    v.tgLinkedLbl = T('Bağlı:', 'Linked:');
+    v.tgHandle = p.telegram_ad || ('#' + String(p.telegram_id || ''));
+    v.tgSince = sinceTxt;
+    v.tgUnlinkBtn = T('Bağlantıyı kaldır', 'Unlink');
+    v.tgAskUnlink = () => this.setState({ tgConfirm: true });
+    v.tgCloseUnlink = () => this.setState({ tgConfirm: false });
+    v.tgDoUnlink = () => this.unlinkTg();
+    v.tgConfirm = !!s.tgConfirm;
+    v.tgConfTitle = T('Telegram bağlantısı kaldırılsın mı?', 'Unlink Telegram?');
+    v.tgConfBody = T('Bot artık sana mesaj göndermez. E-postalar gelmeye devam eder. İstediğin zaman yeniden bağlayabilirsin.', 'The bot will stop messaging you. Emails keep coming. You can reconnect any time.');
+    v.tgConfYes = T('Kaldır', 'Unlink');
+    v.tgHatT = T('Akşam hatırlatması (20:00)', 'Evening reminder (20:00)');
+    v.tgHatD = T('O gün kanıt yüklemediysen', 'If you haven’t uploaded that day’s proof');
+    v.tgHatOn = hatOn ? 'true' : 'false';
+    v.tgHatTrack = hatSw.track; v.tgHatKnob = hatSw.knob;
+    v.tgFlipHat = () => this.flipTg('hat');
+    v.tgOnayT = T('Kanıt onaylandı, +1 puan', 'Proof approved, +1 point');
+    v.tgOnayD = T('Her onaylı günde kısa mesaj', 'A short message for each approved day');
+    v.tgOnayOn = onayOn ? 'true' : 'false';
+    v.tgOnayTrack = onaySw.track; v.tgOnayKnob = onaySw.knob;
+    v.tgFlipOnay = () => this.flipTg('onay');
+    v.tgAlwaysNote = T('Kanıt reddi, testten çıkarılma, test başlıyor/bitti ve sıra bildirimleri her zaman gelir.', 'Rejections, removals, test start/end and queue alerts always come through.');
+
     v.outL = T('Çıkış yap', 'Sign out');
     v.yon = !!(this.state.pr && this.state.pr.rol === 'yonetici');
     v.signOut = () => Erkam.signOut();
