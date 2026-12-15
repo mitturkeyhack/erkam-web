@@ -286,6 +286,9 @@ def build_account():
     i = body.index('<div style="margin-top:44px', body.index('{{tests}}'))
     j = body.index('</article>', i) + len('</article>')
     body = body[:i] + '<sc-if value="{{hasOffer}}" hint-placeholder-val="{{ false }}">' + body[i:j] + '</sc-if>' + body[j:]
+    # İmece'deki testlerin: uygulama logosu varsa gerçek görsel, yoksa baş harf yedeği
+    sub('<span aria-hidden="true" style="width:44px;height:44px;border-radius:12px;background:{{d.col}};color:#fff;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:20px;font-weight:700">{{d.L}}</span>',
+        '<sc-if value="{{d.img}}" hint-placeholder-val="{{ false }}"><img src="{{d.ic}}" alt="" width="44" height="44" style="flex:none;width:44px;height:44px;border-radius:23%;object-fit:cover;display:block"></sc-if><sc-if value="{{d.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:23%;background:{{d.col}};color:#fff;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:20px;font-weight:700">{{d.L}}</span></sc-if>')
     # Veri düğmeleri: e-postayla talep
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)', '<button type="button" onClick="{{askData}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,244,241,.4)')
     sub('<button type="button" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)', '<button type="button" onClick="{{askDelete}}" style="height:46px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(248,113,113,.55)')
@@ -376,7 +379,7 @@ class Page extends Component {
         this.toast(this.state.lang === 'en' ? 'Telegram connected!' : 'Telegram bağlandı!');
       }
       this.setState(patch);
-      const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad))').eq('uye', a.user.id);
+      const r = await Erkam.sb.from('test_members').select('durum,kazanilan,test:tests(durum,baslangic,app:apps(ad,simge))').eq('uye', a.user.id);
       this.setState({ my: r.data || [] });
     });
   }
@@ -473,8 +476,9 @@ class Page extends Component {
     const COLS = ['#2563EB', '#C2410C', '#7C3AED', '#0E7490', '#15803D', '#B45309'];
     v.tests = run.map((m, i) => {
       const n = (m.test.app && m.test.app.ad) || '';
+      const ic = Erkam.simgeUrl(m.test.app && m.test.app.simge);
       const d = m.test.baslangic ? Math.min(14, Math.max(1, Math.floor((Date.now() - new Date(m.test.baslangic)) / 864e5) + 1)) : 0;
-      return { n, dev: m.durum === 'yedek' ? T('Yedektesin', 'You are a spare') : (d ? T('Test sürüyor', 'Test running') : T('15 kişi bekleniyor', 'Waiting for 15 people')),
+      return { n, ic, img: !!ic, letter: !ic, dev: m.durum === 'yedek' ? T('Yedektesin', 'You are a spare') : (d ? T('Test sürüyor', 'Test running') : T('15 kişi bekleniyor', 'Waiting for 15 people')),
         col: COLS[i % COLS.length], L: (n[0] || '?').toLocaleUpperCase('tr'), pct: Math.round(d / 14 * 100) + '%',
         day: d ? T('14 günün ' + d + '. günü', 'Day ' + d + ' of 14') : T('Henüz başlamadı', 'Not started yet'),
         held: T(m.kazanilan + ' puan kazandın', m.kazanilan + ' points earned') };
@@ -573,7 +577,18 @@ def build_imece():
         body = body[:s] + '<sc-if value="{{%s}}" hint-placeholder-val="{{ false }}">' % cond + body[s:e] + '</sc-if>' + body[e:]
 
     sub('>M</a>', '>{{meIni}}</a>')
-    # Uygulama ekle formu: alanlara kimlik, örnek değerleri kaldır
+    # Vitrin, detay çekmecesi ve Testlerim: uygulama logosu varsa gerçek <img>, yoksa baş harf yedeği
+    sub('<span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span>',
+        '<sc-if value="{{a.img}}" hint-placeholder-val="{{ false }}"><img src="{{a.ic}}" alt="" width="60" height="60" style="flex:none;width:60px;height:60px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 18px rgba(10,18,32,.14),0 0 0 1px rgba(10,18,32,.06)"></sc-if><sc-if value="{{a.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:60px;height:60px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;background:{{a.col}}">{{a.L}}</span></sc-if>')
+    sub('<img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;box-shadow:0 12px 28px rgba(10,18,32,.18)">',
+        '<img src="{{ap.ic}}" alt="" width="80" height="80" style="flex:none;width:80px;height:80px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 12px 28px rgba(10,18,32,.18)">')
+    sub('<span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span>',
+        '<sc-if value="{{m.img}}" hint-placeholder-val="{{ false }}"><img src="{{m.ic}}" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(10,18,32,.12)"></sc-if><sc-if value="{{m.letter}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:24px;font-weight:700;color:#FFFFFF;background:{{m.col}}">{{m.L}}</span></sc-if>')
+    # Uygulama ekle formu: zorunlu simge seçici, alanlara kimlik, örnek değerleri kaldır
+    sub('<div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">{{tx.k42}}</span><button type="button" style="width:120px;height:120px;border-radius:23%;border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>512×512</button></div>',
+        '<div style="flex:none;display:flex;flex-direction:column;gap:8px"><span style="font-family:\'Bricolage Grotesque\',sans-serif;font-size:15px;font-weight:600">{{tx.k42}} <span style="font-weight:500;color:#047857">{{iconReq}}</span></span><button id="f-icon-btn" type="button" onClick="{{pickIcon}}" aria-label="{{iconAria}}" style="position:relative;overflow:hidden;padding:0;width:120px;height:120px;border-radius:23%;{{iconBtnSt}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:\'Bricolage Grotesque\',sans-serif;font-size:14px"><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{iconPrev}}" alt="" width="120" height="120" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{noIcon}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>256×256</span></sc-if></button><sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pickIcon}}" style="border:0;background:transparent;padding:0;color:#047857;font-family:\'Bricolage Grotesque\',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">{{iconChg}}</button></sc-if></div>')
+    sub('<span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:23%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:30px;font-weight:700">H</span>',
+        '<sc-if value="{{hasIcon}}" hint-placeholder-val="{{ false }}"><img src="{{iconPrev}}" alt="" width="64" height="64" style="flex:none;width:64px;height:64px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 16px rgba(10,18,32,.14)"></sc-if><sc-if value="{{noIcon}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:23%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-size:30px;font-weight:700">{{fL}}</span></sc-if>')
     sub('<input class="fld" type="text" placeholder="{{tx.a4}}"', '<input id="f-ad" class="fld" type="text" maxlength="60" value="{{fAd}}" placeholder="{{tx.a4}}"')
     sub('<textarea class="fld" rows="3" placeholder="{{tx.a6}}"', '<textarea id="f-soru" class="fld" rows="3" maxlength="200" placeholder="{{tx.a6}}"')
     sub('type="url" value="https://play.google.com/apps/testing/com.mehmetk.hesapdefteri"', 'id="f-opt" type="url" value="{{fOpt}}" placeholder="https://play.google.com/apps/testing/..."')
@@ -582,7 +597,7 @@ def build_imece():
     i = body.index('<sc-if value="{{s3}}"'); j = body.index('<sc-if value="{{s4}}"')
     body = body[:i] + open(ROOT / 'src' / 'imece_s3.html', encoding='utf-8').read() + '\n\n      ' + body[j:]
     sub('<div style="display:flex;gap:12px;flex-wrap:wrap"><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#1E3A5F,#0A1220)"></span><span style="width:96px;height:180px;border-radius:14px;background:linear-gradient(170deg,#0E7A5A,#06281F)"></span><button type="button" style="', '<div style="display:flex;gap:12px;flex-wrap:wrap"><sc-for list="{{refs}}" as="r"><span style="width:96px;height:180px;border-radius:14px;background:#0A1220 center/cover no-repeat;background-image:url({{r.u}});position:relative"><button type="button" onClick="{{r.del}}" aria-label="Sil" style="position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:12px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer">×</button></span></sc-for><button type="button" onClick="{{pickRef}}" hidden="{{refFull}}" style="')
-    body += '<input type="file" id="own-file" accept="image/*" hidden><input type="file" id="ref-file" accept="image/*" multiple hidden>'
+    body += '<input type="file" id="icon-file" accept="image/*" hidden><input type="file" id="own-file" accept="image/*" hidden><input type="file" id="ref-file" accept="image/*" multiple hidden>'
     sub('>Hesap Defteri</span><span', '>{{fAd}}</span><span')
     sub('>com.mehmetk.hesapdefteri</span>', '>{{fPkg}}</span>')
     # Testlerim
@@ -591,7 +606,7 @@ def build_imece():
     wrap_article('>8/15<', 'never')
     wrap_article('{{tx.k102}}', 'hasMyApp')
     sub('<img src="/_blob/b706b63c8629d38ffc5a1c1279bbc6dc" alt="" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:23%">',
-        '<span aria-hidden="true" style="flex:none;width:56px;height:56px;border-radius:23%;background:#10B981;color:#0A1220;display:flex;align-items:center;justify-content:center;font:700 24px \'Bricolage Grotesque\',sans-serif">{{myL}}</span>')
+        '<sc-if value="{{myImg}}" hint-placeholder-val="{{ false }}"><img src="{{myIc}}" alt="" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 18px rgba(0,0,0,.3)"></sc-if><sc-if value="{{myNoImg}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex:none;width:56px;height:56px;border-radius:23%;background:#10B981;color:#0A1220;display:flex;align-items:center;justify-content:center;font:700 24px \'Bricolage Grotesque\',sans-serif">{{myL}}</span></sc-if>')
     sub('font-size:22px;font-weight:600">Erkam</span><span style="font-size:15px;color:rgba(242,244,241,.65)">{{tx.k102}}', 'font-size:22px;font-weight:600">{{myAd}}</span><span style="font-size:15px;color:rgba(242,244,241,.65)">{{myState}}')
     wrap_article('{{nx.ferS}}', 'never')
     # Kanıt: gerçek dosya seçimi ve cevap alanı
@@ -606,6 +621,18 @@ def build_imece():
 const COLS = ['#2563EB', '#C2410C', '#7C3AED', '#0E7490', '#15803D', '#B45309', '#BE185D'];
 const gunu = (b) => b ? Math.floor((Date.now() - new Date(b + 'T00:00:00+03:00')) / 864e5) + 1 : 0;
 async function sha256(buf) { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function kucultSimge(file) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(bmp.width, bmp.height);
+  const sx = Math.round((bmp.width - s) / 2), sy = Math.round((bmp.height - s) / 2);
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  c.getContext('2d').drawImage(bmp, sx, sy, s, s, 0, 0, 256, 256);
+  if (bmp.close) bmp.close();
+  let q = 0.85, blob;
+  do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.1; } while (blob && blob.size > 100000 && q > 0.2);
+  if (!blob) throw new Error('Simge okunamadı.');
+  return { blob, type: blob.type || 'image/webp', sha: await sha256(await blob.arrayBuffer()) };
+}
 async function kucult(file) {
   const bmp = await createImageBitmap(file);
   const r = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
@@ -615,6 +642,7 @@ async function kucult(file) {
   do { blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', q)); q -= 0.15; } while (blob && blob.size > 150000 && q > 0.2);
   // Algısal özet (8x8 ortalama özeti): aynı ekranın tekrar gönderilmesini yakalar
   const s = document.createElement('canvas'); s.width = 8; s.height = 8; const g = s.getContext('2d'); g.drawImage(bmp, 0, 0, 8, 8);
+  if (bmp.close) bmp.close();
   const px = g.getImageData(0, 0, 8, 8).data, gr = [];
   for (let i = 0; i < 64; i++) gr.push(px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114);
   const ort = gr.reduce((a, b) => a + b, 0) / 64;
@@ -630,6 +658,18 @@ class Page extends Component {
     Erkam.onChange((a) => {
       if (a.profile && a.profile.bekleme) { location.replace('sira.html'); return; }
       this.setState({ user: a.user, prof: a.profile }); this.load();
+    });
+    const icf = document.getElementById('icon-file');
+    icf.addEventListener('change', async () => {
+      const file = icf.files && icf.files[0]; icf.value = '';
+      if (!file) return;
+      try {
+        const k = await kucultSimge(file);
+        if (this._icon && this._icon.u) try { URL.revokeObjectURL(this._icon.u); } catch (e) {}
+        k.u = URL.createObjectURL(k.blob);
+        this._icon = k;
+        this.setState({ iconPrev: k.u });
+      } catch (e) { this.err(this.state.lang === 'en' ? 'Could not read the icon image. Choose a PNG, JPG, or WebP file.' : 'Simge görseli okunamadı. PNG, JPG veya WebP bir görsel seç.'); }
     });
     const of = document.getElementById('own-file');
     of.addEventListener('change', async () => {
@@ -667,11 +707,11 @@ class Page extends Component {
       const m = await Erkam.sb.from('test_members').select('test,durum,kazanilan,geri_bildirim_tamam,sira').eq('uye', u.id);
       mem = m.data || [];
       const ids = mem.map((x) => x.test);
-      const ex = ids.length ? (await Erkam.sb.from('tests').select('id,durum,baslangic,app:apps(ad,gunluk_soru)').in('id', ids)).data || [] : [];
+      const ex = ids.length ? (await Erkam.sb.from('tests').select('id,durum,baslangic,app:apps(ad,gunluk_soru,simge)').in('id', ids)).data || [] : [];
       mem.forEach((x) => { x.t = ex.find((t) => t.id === x.test) || {}; });
       const p = await Erkam.sb.from('proofs').select('test,gun,durum').eq('uye', u.id);
       prf = p.data || [];
-      const a = await Erkam.sb.from('apps').select('id,ad,package_name,sahiplik_kodu,sahiplik_onay,tests(id,durum,baslangic)').eq('sahip', u.id).order('created_at', { ascending: false }).limit(1);
+      const a = await Erkam.sb.from('apps').select('id,ad,package_name,simge,sahiplik_kodu,sahiplik_onay,tests(id,durum,baslangic)').eq('sahip', u.id).order('created_at', { ascending: false }).limit(1);
       my = (a.data || [])[0] || null;
       if (my) { const t = (my.tests || []).find((x) => ['kayit', 'suruyor', 'durdu'].includes(x.durum)); my.test = t || null;
         if (my.test) { const c = rows.find((r) => r.test === my.test.id); my.kisi = c ? c.kisi : 0; } }
@@ -683,14 +723,20 @@ class Page extends Component {
     const rows = S.vit || [];
     // Vitrin verisini tasarımın beklediği biçime çevir
     COMM.length = 0;
-    rows.forEach((r, i) => COMM.push({ id: r.test, n: r.ad, d: r.gelistirici || 'Erkam', c: '', col: COLS[i % COLS.length], L: (r.ad[0] || '?').toLocaleUpperCase('tr'),
-      t: r.durum === 'suruyor' ? 15 : r.kisi, day: Math.max(1, Math.min(14, gunu(r.baslangic))), what: r.gunluk_soru || T('Uygulamayı her gün aç, bir ekran görüntüsü yükle.', 'Open the app daily and upload a screenshot.') }));
+    rows.forEach((r, i) => {
+      const ic = Erkam.simgeUrl(r.simge);
+      COMM.push({ id: r.test, n: r.ad, d: r.gelistirici || 'Erkam', c: '', col: COLS[i % COLS.length], L: (r.ad[0] || '?').toLocaleUpperCase('tr'),
+        ic, img: !!ic, letter: !ic,
+        t: r.durum === 'suruyor' ? 15 : r.kisi, day: Math.max(1, Math.min(14, gunu(r.baslangic))), what: r.gunluk_soru || T('Uygulamayı her gün aç, bir ekran görüntüsü yükle.', 'Open the app daily and upload a screenshot.') });
+    });
     const mem = S.mem || [];
     const joined = {}; COMM.forEach((c, i) => { if (mem.some((m) => m.test === c.id)) joined[6 + i] = true; });
     this.state.joined = joined;
     const v = super.renderVals();
     v.cats = []; v.erkam = [];
     v.comm = (v.comm || []).filter((c) => c.n);
+    const ap = COMM[S.dr - 6];
+    if (ap && v.ap) v.ap = Object.assign({}, v.ap, { ic: ap.ic, img: ap.img, letter: ap.letter });
     const u = S.user || {}, p = S.prof || {};
     const ad = p.ad || (u.email || '').split('@')[0] || '';
     v.meIni = (ad[0] || '?').toLocaleUpperCase('tr');
@@ -709,7 +755,6 @@ class Page extends Component {
       return super.renderVals().kNext();
     };
     // Teste katıl
-    const ap = COMM[S.dr - 6];
     v.join = () => {
       if (!S.user) { location.href = 'giris.html?sonra=' + encodeURIComponent(location.pathname.slice(1) + location.hash); return; }
       if (!S.consent) { this.setState({ consentWarn: true }); return; }
@@ -720,7 +765,13 @@ class Page extends Component {
     };
     // Uygulama ekle
     const step = S.step, val = (id) => ((document.getElementById(id) || {}).value || '').trim();
-    v.fAd = S.fAd || ''; v.fOpt = S.fOpt || ''; v.fPkg = S.fPkg || ''; v.fGiz = S.fGiz || ''; v.kod = S.kod || '…';
+    v.fAd = S.fAd || ''; v.fL = ((S.fAd || '')[0] || '?').toLocaleUpperCase('tr'); v.fOpt = S.fOpt || ''; v.fPkg = S.fPkg || ''; v.fGiz = S.fGiz || ''; v.kod = S.kod || '…';
+    v.hasIcon = !!S.iconPrev; v.noIcon = !S.iconPrev; v.iconPrev = S.iconPrev || '';
+    v.iconReq = T('zorunlu', 'required');
+    v.iconAria = S.iconPrev ? T('Uygulama logosunu değiştir', 'Change app icon') : T('Uygulama logosu seç', 'Choose app icon');
+    v.iconChg = T('Logoyu değiştir', 'Change icon');
+    v.iconBtnSt = S.iconPrev ? 'border:1.5px solid rgba(16,185,129,.55);background:#0A1220;box-shadow:0 8px 20px rgba(10,18,32,.14)' : 'border:1.5px dashed rgba(10,18,32,.35);background:#F7F8F6;color:rgba(10,18,32,.7)';
+    v.pickIcon = () => document.getElementById('icon-file').click();
     const yon = S.own || 0, YON = ['sayfa', 'play', 'gorsel'];
     v.own = [[T('Gizlilik sayfasına kod', 'Code on privacy page'), T('Kodu yapıştır, biz okuyalım', 'Paste the code, we read it'), T('Önerilen', 'Recommended')],
              [T('Play Console’a robot ekle', 'Add our robot to Play Console'), T('Salt okunur izin, en sağlam yol', 'Read-only access, the strongest way'), T('Otomatik', 'Automatic')],
@@ -770,20 +821,33 @@ class Page extends Component {
     };
     v.next = () => {
       if (step === 1) {
+        if (!this._icon) { this.err(T('Uygulamanın logosunu (simge) ekle.', 'Add your app icon (logo).')); return; }
         const a = val('f-ad'); if (a.length < 2) { this.err(T('Uygulamanın adını yaz.', 'Enter the app name.')); return; }
         if (RF.length < 2) { this.err(T('Uygulamanın içinden en az 2 ekran görüntüsü ekle. Testçilerin kanıtları bunlarla karşılaştırılır.', 'Add at least 2 screenshots from inside the app. Testers\' proofs are compared with them.')); return; }
         this.setState({ fAd: a, fSoru: val('f-soru'), step: 2 }); return;
       }
       if (step === 2) {
+        if (this._subApp) return;
+        if (!this._icon) { this.err(T('Uygulamanın logosunu (simge) ekle.', 'Add your app icon (logo).')); this.setState({ step: 1 }); return; }
         const o = val('f-opt'), k = val('f-pkg'), g = val('f-giz');
         if (!/^https:\/\/play\.google\.com\/apps\/testing\//.test(o)) { this.err(T('Katılma bağlantısı https://play.google.com/apps/testing/ ile başlamalı.', 'The opt-in link must start with https://play.google.com/apps/testing/')); return; }
         if (!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$/.test(k)) { this.err(T('Paket adı com.ornek.uygulama gibi olmalı.', 'Package name should look like com.example.app.')); return; }
         if (o.indexOf(k) < 0) { this.err(T('Paket adı bağlantıdakiyle aynı olmalı.', 'The package name must match the link.')); return; }
         if (g && !/^https:\/\//.test(g)) { this.err(T('Gizlilik bağlantısı https:// ile başlamalı.', 'Privacy link must start with https://')); return; }
         this.setState({ fOpt: o, fPkg: k, fGiz: g });
-        Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null })
-          .then(async (d) => { const r = d && d[0]; try { await refYukle(r.app); } catch (e) {} this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' }); })
-          .catch((e) => this.err(Erkam.msg(e)));
+        this._subApp = true;
+        (async () => {
+          try {
+            const ext = this._icon.type === 'image/png' ? 'png' : 'webp';
+            const simgePath = S.user.id + '/simge-' + this._icon.sha.slice(0, 16) + '.' + ext;
+            const up = await Erkam.sb.storage.from('simgeler').upload(simgePath, this._icon.blob, { contentType: this._icon.type, upsert: true });
+            if (up.error) throw up.error;
+            const d = await Erkam.rpc('uygulama_ekle', { p_ad: S.fAd, p_package: k, p_opt_in_link: o, p_gizlilik_link: g || null, p_gunluk_soru: S.fSoru || null, p_simge: simgePath });
+            const r = d && d[0];
+            try { await refYukle(r.app); } catch (e) {}
+            this.setState({ kod: r.kod, appId: r.app, step: 3, v: 'idle' });
+          } catch (e) { this.err(Erkam.msg(e)); } finally { this._subApp = false; }
+        })();
         return;
       }
       if (step === 3) { if (S.v === 'ok' || S.v === 'wait') this.setState({ step: 4 }); return; }
@@ -803,6 +867,7 @@ class Page extends Component {
     v.emanet = v.puan < 0 ? -v.puan : 0;
     const mine = run.map((m, k) => {
       const t = m.t || {}, n = (t.app && t.app.ad) || '', d = t.durum === 'suruyor' ? gunu(t.baslangic) : 0;
+      const ic = Erkam.simgeUrl(t.app && t.app.simge);
       const ps = prf.filter((x) => x.test === m.test);
       const today = d >= 1 && d <= 14 && ps.some((x) => x.gun === d);
       const cells = Array.from({ length: 14 }, (_, i) => {
@@ -813,7 +878,7 @@ class Page extends Component {
         return { n: g, tip: T(g + '. gün', 'Day ' + g), st: 'background:#F2F4F1;color:rgba(10,18,32,.45)' };
       });
       const can = m.durum === 'aktif' && d >= 1 && d <= 14 && !today;
-      return { n, L: (n[0] || '?').toLocaleUpperCase('tr'), col: COLS[k % COLS.length], cells, test: m.test, day: d, q: (t.app && t.app.gunluk_soru) || '',
+      return { n, L: (n[0] || '?').toLocaleUpperCase('tr'), col: COLS[k % COLS.length], ic, img: !!ic, letter: !ic, cells, test: m.test, day: d, q: (t.app && t.app.gunluk_soru) || '',
         sub: d ? T('14 günün ' + Math.min(d, 14) + '. günü', 'Day ' + Math.min(d, 14) + ' of 14') : (m.durum === 'yedek' ? T('Yedektesin · 15 kişi bekleniyor', 'Spare · waiting for 15') : T('15 kişi bekleniyor', 'Waiting for 15 people')),
         emL: T('+' + m.kazanilan + ' kazanıldı', '+' + m.kazanilan + ' earned'), aria: n, upd: false, rej: false, canAppeal: false,
         checked: !can, checkLabel: today ? T('Bugünkü kanıt yüklendi', 'Today’s proof uploaded') : T('Bugünün kanıtını yükle', 'Upload today’s proof'),
@@ -838,8 +903,10 @@ class Page extends Component {
     // Benim uygulamam
     const my = S.my;
     v.hasMyApp = !!(my && my.test); v.never = false;
+    v.myIc = ''; v.myImg = false; v.myNoImg = true;
     if (my) {
       v.myAd = my.ad; v.myL = (my.ad[0] || '?').toLocaleUpperCase('tr');
+      v.myIc = Erkam.simgeUrl(my.simge); v.myImg = !!v.myIc; v.myNoImg = !v.myIc;
       v.myState = !my.sahiplik_onay ? T('Sahiplik onayı bekleniyor', 'Waiting for ownership check') : (my.test && my.test.durum === 'suruyor' ? T('Test sürüyor', 'Test running') : T('Kayıt toplanıyor', 'Gathering sign-ups'));
       const ok = my.test && my.test.durum === 'suruyor' ? 15 : (my.kisi || 0);
       v.ok = ok;
@@ -1082,8 +1149,10 @@ def build_dev():
          '<a href="{{k.img}}" target="_blank" rel="noopener" style="width:54px;aspect-ratio:9/16;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(170deg,#1E3A5F,#0A1220);display:block"><sc-if value="{{k.img}}" hint-placeholder-val="{{ false }}"><img src="{{k.img}}" alt="Kanıt ekran görüntüsü" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></a>'),
         ('<button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#10B981;', '<button type="button" class="btn" onClick="{{k.onay}}" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#10B981;'),
         ('<button type="button" class="btn" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #F87171;', '<button type="button" class="btn" onClick="{{k.red}}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #F87171;'),
-        ('<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857">Geliştirici paneli</p>',
-         '<p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857"><a href="index.html" style="color:inherit">Erkam</a> · <a href="imece.html" style="color:inherit">İmece</a> · Geliştirici paneli</p>'),
+        ('<div><p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857">Geliştirici paneli</p>\n      <h1 style="margin:2px 0 0;font:700 34px \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em">{{baslik}}</h1></div>',
+         '<div style="display:flex;align-items:center;gap:14px;min-width:0"><sc-if value="{{appImg}}" hint-placeholder-val="{{ false }}"><img src="{{appIc}}" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:23%;object-fit:cover;display:block;box-shadow:0 6px 18px rgba(10,18,32,.14)"></sc-if><sc-if value="{{appNoImg}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:23%;background:#0A1220;color:#F2F4F1;display:flex;align-items:center;justify-content:center;font:700 24px \'Bricolage Grotesque\',sans-serif">{{appL}}</span></sc-if><div style="min-width:0"><p style="margin:0;font:600 14px \'Bricolage Grotesque\',sans-serif;color:#047857"><a href="index.html" style="color:inherit">Erkam</a> · <a href="imece.html" style="color:inherit">İmece</a> · Geliştirici paneli</p>\n      <h1 style="margin:2px 0 0;font:700 clamp(22px,3vw,34px) \'Bricolage Grotesque\',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere">{{baslik}}</h1></div></div>'),
+        ('<button type="button" class="btn" onClick="{{s.git}}" style="min-height:40px;padding:0 16px;border-radius:999px;border:0;font:600 14px \'Bricolage Grotesque\',sans-serif;{{s.st}}">{{s.l}}</button>',
+         '<button type="button" class="btn" onClick="{{s.git}}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;font:600 14px \'Bricolage Grotesque\',sans-serif;{{s.st}}"><sc-if value="{{s.img}}" hint-placeholder-val="{{ false }}"><img src="{{s.ic}}" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:23%;object-fit:cover;display:block"></sc-if>{{s.l}}</button>'),
     ]
     for a, b in rep:
         assert a in body, a[:60]
@@ -1172,9 +1241,13 @@ class Page extends Component {
     v.menu = [['▦', T('Genel bakış', 'Overview'), '', 'top'], ['✓', T('Kanıtlar', 'Proofs'), bekleyen0.length ? String(bekleyen0.length) : '', 'kanitlar'], ['◎', 'İmece', '', 'imece.html'], ['⌂', T('Hesabım', 'My account'), '', 'hesap.html']]
       .map((m, i) => ({ i: m[0], l: m[1], rozet: m[2], st: i === (S.m || 0) ? 'background:#0A1220;color:#F2F4F1' : 'background:transparent;color:#0A1220',
         git: () => { if (m[3].endsWith('.html')) location.href = m[3]; else { this.setState({ m: i }); const el = document.getElementById(m[3]); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
-    v.sekmeler = D.map((t, i) => ({ l: t.ad, git: () => this.setState({ s: i }),
-      st: t === TS ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' }));
-    if (!TS) { v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = T('Geliştirici paneli', 'Developer panel'); return v; }
+    v.sekmeler = D.map((t, i) => {
+      const ic = Erkam.simgeUrl(t.simge);
+      return { l: t.ad, ic, img: !!ic, git: () => this.setState({ s: i }),
+        st: t === TS ? 'background:#0A1220;color:#F2F4F1' : 'background:#fff;color:#0A1220;box-shadow:inset 0 0 0 1px rgba(10,18,32,.12)' };
+    });
+    if (!TS) { v.appIc = ''; v.appImg = false; v.appNoImg = false; v.appL = ''; v.ozet = []; v.kuyruk = []; v.isi = []; v.baslik = T('Geliştirici paneli', 'Developer panel'); return v; }
+    v.appIc = Erkam.simgeUrl(TS.simge); v.appImg = !!v.appIc; v.appNoImg = !v.appIc; v.appL = ((TS.ad || '')[0] || '?').toLocaleUpperCase('tr');
     const gun = TS.gun || 0, U = TS.uyeler, K = TS.kanitlar;
     const aktif = U.filter((u) => u.durum === 'aktif' || u.durum === 'bitirdi').length, yedek = U.filter((u) => u.durum === 'yedek').length;
     const onayli = K.filter((k) => k.durum === 'onay' || k.durum === 'oto_onay');
